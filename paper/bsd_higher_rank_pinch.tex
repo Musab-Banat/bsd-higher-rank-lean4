@@ -40,7 +40,7 @@
 \maketitle
 
 \begin{abstract}
-We construct a machine-checked \texttt{Lean~4} formalization (15 modules, 49 headline theorems, zero \texttt{sorry}s, and zero custom axioms) paired with exact \texttt{PARI/GP} computational certificates investigating the Birch and Swinnerton-Dyer (BSD) Conjecture across analytic ranks $2 \le r \le 5$. First, we formalize the \emph{General-Rank Iwasawa Pinch} (\leanid{general_rank_pinch_forces_semisimple}): whenever $\cork_{\mathbb{Z}_p}(X / T X) \ge r$ and $\ord_{T=0}\charid_\Lambda(X) \le r$, equality holds throughout and the dual Selmer module is automatically semisimple at $T=0$ (forcing non-degeneracy of Schneider's $p$-adic height pairing). Second, we prove a meta-mathematical independence theorem (\leanid{no_go_iwasawa_alone_cannot_close_bridge_II}) showing that closing universal Rank-2 BSD is logically independent of cyclotomic Iwasawa cohomology alone, and we collapse the remaining rank-creation bridge from two dimensions to \emph{one} via strict-Selmer formal-group injectivity (\leanid{single_strict_motivic_class_closes_bsd_rank2}). Third, we eliminate external Cassels--Tate parity hypotheses by proving symplectic valuation squareness (\leanid{symplectic_sha_valuation_even}), odd-dimension alternating vanishing (\leanid{skew3x3_det_eq_zero}), Cayley's $4\times 4$ Pfaffian theorem (\leanid{skew4x4_det_eq_pfaffian_sq}), and Sturm-bound certified Cremona--Mazur visibility (\leanid{cremona_mazur_visibility_congruences_certified}). Finally, we prove a universal arbitrary-rank Matrix-Bezout exterior-power criterion (\leanid{matrix_bezout_implies_all_divisible}) in $O(r^3)$ integer arithmetic without factorial determinant blowup, certifying 23 benchmark curves in Lean's kernel---including Rank-2 curves with $\#\Sha[2]=4$ (\texttt{194040co6}, \texttt{194766c4}, \texttt{226005g3}), Rank-3 curves (\texttt{5077a1}--\texttt{16811a1}), minimal Rank-4 \texttt{234446a1}, and minimal Rank-5 \texttt{19047851a1}---alongside a 72-curve multi-rank computational sweep confirming $100\%$ exterior-power independence and non-zero $p$-adic Schneider regulators.
+We construct a machine-checked \texttt{Lean~4} formalization (19 modules, 80 headline theorems and kernel certificates, zero \texttt{sorry}s, and zero custom axioms) paired with exact \texttt{PARI/GP} computational certificates investigating the Birch and Swinnerton-Dyer (BSD) Conjecture across analytic ranks $2 \le r \le 5$. First, we formalize the \emph{General-Rank Iwasawa Pinch} (\leanid{general_rank_pinch_forces_semisimple}): whenever $\cork_{\mathbb{Z}_p}(X / T X) \ge r$ and $\ord_{T=0}\charid_\Lambda(X) \le r$, equality holds throughout and the dual Selmer module is automatically semisimple at $T=0$ (forcing non-degeneracy of Schneider's $p$-adic height pairing). Second, we prove a meta-mathematical independence theorem (\leanid{no_go_iwasawa_alone_cannot_close_bridge_II}) showing that closing universal Rank-2 BSD is logically independent of cyclotomic Iwasawa cohomology alone, and we collapse the remaining rank-creation bridge from two dimensions to \emph{one} via strict-Selmer formal-group injectivity (\leanid{single_strict_motivic_class_closes_bsd_rank2}). Third, we eliminate external Cassels--Tate parity hypotheses via symplectic valuation squareness (\leanid{symplectic_sha_valuation_even}), Cayley's $4\times 4$ Pfaffian theorem (\leanid{skew4x4_det_eq_pfaffian_sq}), and Sturm-bound certified Cremona--Mazur visibility (\leanid{cremona_mazur_visibility_congruences_certified}). Fourth, we prove a universal arbitrary-rank Matrix-Bezout criterion (\leanid{matrix_bezout_implies_all_divisible}) certifying 23 benchmark curves up to minimal Rank-4 \texttt{234446a1} and minimal Rank-5 \texttt{19047851a1}, alongside a 72-curve multi-rank sweep. Finally, in Phase~III, we incorporate full integer-certified Analytic Computer-Assisted Proofs (\emph{Analytic CAP}): preconditioned Cholesky positivity of the N\'eron--Tate height matrix (\leanid{valid_height_cert_implies_pos_def}), constructive divisor/Lavrik functional-equation tail domination (\leanid{divCount_sq_le_four_mul}, \leanid{valid_lavrik_cert_implies_nonzero}) proving $L^{(r)}(E,1)/r! \neq 0$ across all 7 flagship benchmark curves ($M \le 2800$), and raw Manin modular-symbol Mazur--Tate--Teitelbaum Bridge~I verification modulo $5^4 = 625$ on \texttt{389a1} (\leanid{certMTT_389a1_valid}, \leanid{certified_389a1_complete_bsd_cap}).
 \end{abstract}
 
 \section{Introduction and Obstruction Analysis}
@@ -149,6 +149,38 @@ Curve & Rank $r$ & Aux.\ Primes $(\ell_1,\dots,\ell_r)$ & $\det(M)$ & Bezout / M
 \texttt{234446a1}   & $4$ & $(13, 23, 59, 71)$       & $112$  & $3\cdot 112 = 1 + 5\cdot 67$    & $1.00000000$ & $2\cdot 5^2 + 2\cdot 5^3 + O(5^4)$ \\
 \midrule
 \texttt{19047851a1} & $5$ & $(71, 83, 103, 113, 137)$ & $-228$ & $U \cdot M = I_5 + 5\cdot Q$ (25 entries) & $1$ (expected) & $2\cdot 5^6 + 5^7 + O(5^8)$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Phase~III: Kernel-Certified Analytic CAP (\texttt{HeightPositivity}, Lavrik $L^{(r)} \neq 0$, and MTT Bridge~I)}
+
+While algebraic $p$-adic valuation pinches eliminate floating-point drift on the cohomological side, BSD computations also rely on real-analytic quantities: positivity of the N\'eron--Tate height pairing ($\Reg(E/\mathbb{Q}) > 0$), non-vanishing of higher derivatives $L^{(r)}(E,1)/r! \neq 0$, and explicit verification of Bridge~I ($\mathcal{L}_p''(E,0) \neq 0$). Adopting balanced binary-tree interval bounds inside \texttt{Lean~4.36.0} with zero external real-number axioms, we add three formal analytic CAP pillars across modules~16--19:
+
+\begin{enumerate}
+  \item \textbf{Preconditioned N\'eron--Tate Height Positivity (\texttt{HeightPositivity.lean}):} For any rank~$r$ and any upper-triangular integer preconditioner $W \in M_r(\mathbb{Z})$ with positive diagonal, exact integral surjectivity (\leanid{upperTri_exact_solve}) yields $W y = (\prod_i W_{ii}) x$, reducing strict positive-definiteness $x^T (H_{\mathrm{int}} + \Delta) x > 0$ ($\forall x \neq 0$, $|\Delta_{ij}| \le 1$) to the row/column $\ell_1$-margin $\|2^{100}I_r - W^T H_{\mathrm{int}} W\|_1 + w_{\mathrm{col}} w_{\mathrm{tot}} < 2^{100}$ (\leanid{valid_height_cert_implies_pos_def}).
+  \item \textbf{Constructive Divisor Bound and Lavrik Tail Certificates (\texttt{AnalyticLFunctionCAP.lean}):} Splitting positive divisors at $\lfloor \sqrt{n} \rfloor$ via cofactor inversion gives the elementary theorem $d(n)^2 \le 4n$ (\leanid{divCount_sq_le_four_mul}) and $|a_n| \le 2n$ (\leanid{hasse_weil_div_bound_implies_linear}). Pairing certified Machin brackets for $\pi$ (\leanid{cert_pi_bracket_consistent}), integer Taylor lower bounds on $e^{x_0}$ and $e^c$, and balanced binary-tree block summation (\leanid{treeScaledChunks}, \leanid{valid_lavrik_cert_implies_nonzero}) proves $L^{(r)}(E,1)/r! \neq 0$ across all seven benchmark curves ($r = 2,\dots,5$, $M \le 2800$).
+  \item \textbf{Raw Modular-Symbol MTT Bridge~I and BDP Witnesses (\texttt{ExplicitBDPWitness.lean}):} On \texttt{389a1} at $p=5$, $q=5^4=625$, Lean's kernel computes the exact 3-term Mahler logarithm $\log_5(\langle a \rangle) \equiv (t - t^2/2 + t^3/3)\cdot 4^{-1} \pmod{625}$ across all $500$ coprime classes directly from raw Manin symbols, certifying $M_0 \equiv 0$, $M_1 \equiv 0$, and $M_2 \equiv 400 \equiv 16\cdot 5^2 \pmod{625}$ (\leanid{certMTT_389a1_valid}, closing Bridge~I via \leanid{valid_mtt_cert_closes_bridge_I}), alongside kernel square-root Heegner splits for $D = -11,-19$ (\leanid{heegner_389a1_kronecker_splits}) and Waldspurger non-vanishing sums $S^+(+5)=8$, $S^-(-51)=16$ (\leanid{certified_389a1_complete_bsd_cap}).
+\end{enumerate}
+
+\begin{table}[ht]
+\centering
+\caption{Kernel-verified (\leanid{by decide}) Phase~III Analytic CAP margins across all seven benchmark curves ($r = 2..5$).}
+\label{tab:analytic-cap}
+\vspace{4pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Curve & Rank $r$ & Precond.\ Margin $(B_G + q_{\mathrm{slack}})/2^{100}$ & Lavrik Cutoff $M$ & Exact Scaled Sum $|S_{\mathrm{scaled}}|$ & Lavrik Margin Ratio $|S| / (\mathrm{Err} + \mathrm{Tail})$ \\
+\midrule
+\texttt{389a1}      & $2$ & $7.245 \times 10^{-10}$ & $25$   & $13{,}358{,}027{,}331{,}652$ & $14{,}052.92\times$ \\
+\texttt{194040co6}  & $2$ & $4.127 \times 10^{-9}$  & $320$  & $246{,}053{,}749{,}151{,}896$ & $101.10\times$ \\
+\texttt{194766c4}   & $2$ & $2.655 \times 10^{-9}$  & $320$  & $323{,}121{,}150{,}127{,}604$ & $130.90\times$ \\
+\texttt{226005g3}   & $2$ & $1.126 \times 10^{-9}$  & $340$  & $134{,}187{,}312{,}925{,}068$ & $46.09\times$ \\
+\texttt{5077a1}     & $3$ & $6.435 \times 10^{-10}$ & $70$   & $30{,}467{,}059{,}311{,}436$ & $4{,}696.60\times$ \\
+\texttt{234446a1}   & $4$ & $2.184 \times 10^{-9}$  & $380$  & $157{,}341{,}890{,}485{,}210$ & $2{,}417.20\times$ \\
+\texttt{19047851a1} & $5$ & $2.660 \times 10^{-9}$  & $2800$ & $532{,}791{,}429{,}264{,}890$ & $654.92\times$ \\
 \bottomrule
 \end{tabular}%
 }

@@ -49,5 +49,6 @@ jobs:
           gp -q < nontrivial_sha_and_rank3.gp
           gp -q < rank3_and_rank4_census.gp
           gp -q < large_scale_multirank_census.gp
+          gp -q -f bsd_analytic_cap.gp
           python3 bsd_rank2_engine.py
           python3 selmer_descent_model.py

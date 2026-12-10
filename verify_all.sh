@@ -17,9 +17,9 @@ if rg -n '^\s*axiom\s+' "${ROOT_DIR}/lean_formalization/BSDRank2" "${ROOT_DIR}/l
   echo "ERROR: Found custom 'axiom' declaration in Lean formalization!"
   exit 1
 fi
-echo "      PASS: 0 sorrys, 0 custom axioms across all 15 Lean modules."
+echo "      PASS: 0 sorrys, 0 custom axioms across all 19 Lean modules."
 
-echo "[2/5] Building, auditing #print axioms, and running Lean 4 formalization (15 modules, 49 theorems)..."
+echo "[2/5] Building, auditing #print axioms, and running Lean 4 formalization (19 modules, 80 theorems)..."
 "${LEAN_BIN}/lake" -d "${ROOT_DIR}/lean_formalization" build
 AXIOM_LOG="$("${LEAN_BIN}/lake" -d "${ROOT_DIR}/lean_formalization" env lean "${ROOT_DIR}/lean_formalization/BSDRank2.lean" 2>&1)"
 if echo "${AXIOM_LOG}" | rg -q 'sorryAx|declaration uses .sorry.'; then
@@ -27,7 +27,7 @@ if echo "${AXIOM_LOG}" | rg -q 'sorryAx|declaration uses .sorry.'; then
   echo "${AXIOM_LOG}"
   exit 1
 fi
-echo "      PASS: Kernel #print axioms confirmed ZERO sorryAx across all 49 headline theorems."
+echo "      PASS: Kernel #print axioms confirmed ZERO sorryAx across all 80 headline theorems."
 "${LEAN_BIN}/lake" -d "${ROOT_DIR}/lean_formalization" exe bsdrank2
 
 echo "[3/5] Running Python Selmer & p-adic drift verification models..."
@@ -40,7 +40,8 @@ gp -q -f "${ROOT_DIR}/projective_triangle_389a1.gp" >/dev/null
 gp -q -f "${ROOT_DIR}/nontrivial_sha_and_rank3.gp" >/dev/null
 gp -q -f "${ROOT_DIR}/rank3_and_rank4_census.gp" >/dev/null
 gp -q -f "${ROOT_DIR}/large_scale_multirank_census.gp" >/dev/null
-echo "      PASS: All PARI/GP suites (including 72-curve multi-rank sweep) verified."
+gp -q -f "${ROOT_DIR}/bsd_analytic_cap.gp" >/dev/null
+echo "      PASS: All PARI/GP suites (including Phase III Analytic CAP & 72-curve sweep) verified."
 
 echo "[5/5] Compiling LaTeX research monograph (bsd_higher_rank_pinch.pdf)..."
 if command -v pdflatex >/dev/null 2>&1; then

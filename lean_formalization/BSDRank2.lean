@@ -13,8 +13,12 @@ import BSDRank2.ExplicitReciprocityBridge
 import BSDRank2.CasselsTatePairing
 import BSDRank2.VisibilityTheory
 import BSDRank2.ArbitraryRankGeneralization
+import BSDRank2.HeightPositivity
+import BSDRank2.AnalyticLFunctionCAP
+import BSDRank2.ExplicitBDPWitness
+import BSDRank2.AnalyticCAPCertificates
 
--- Kernel Axiom Audit for all Headline Theorems:
+-- Kernel Axiom Audit for all 80 Headline Theorems:
 #print axioms BSDRank2.rank2_pinch_forces_semisimple_and_exact_corank
 #print axioms BSDRank2.kato_unit_ratio_kills_sha
 #print axioms BSDRank2.exact_finite_sha_order_from_padic_excess
@@ -64,3 +68,35 @@ import BSDRank2.ArbitraryRankGeneralization
 #print axioms BSDRank2.complete_bsd_arbitrary_rank_resolution
 #print axioms BSDRank2.valid_matrix_bezout_cert_implies_divisible
 #print axioms BSDRank2.curve_19047851a1_rank5_wedge_certified
+-- Phase III Analytic CAP & Explicit BDP/MTT Theorems (50..80):
+#print axioms BSDRank2.upperTri_exact_solve
+#print axioms BSDRank2.quadForm_abs_bound
+#print axioms BSDRank2.precond_height_pos_def
+#print axioms BSDRank2.valid_height_cert_implies_pos_def
+#print axioms BSDRank2.divCount_sq_le_four_mul
+#print axioms BSDRank2.hasse_weil_div_bound_implies_linear
+#print axioms BSDRank2.cert_pi_bracket_consistent
+#print axioms BSDRank2.valid_lavrik_cert_implies_nonzero
+#print axioms BSDRank2.heegner_389a1_kronecker_splits
+#print axioms BSDRank2.valid_mtt_cert_closes_bridge_I
+#print axioms BSDRank2.valid_waldspurger_cert_nonzero
+#print axioms BSDRank2.certified_cap_chain_closes_bsd_rank2
+#print axioms BSDRank2.explicit_389a1_bsd_rank2_closed_under_castella_stark
+#print axioms BSDRank2.certHeight_389a1_pos_def
+#print axioms BSDRank2.certHeight_194040co6_pos_def
+#print axioms BSDRank2.certHeight_194766c4_pos_def
+#print axioms BSDRank2.certHeight_226005g3_pos_def
+#print axioms BSDRank2.certHeight_5077a1_pos_def
+#print axioms BSDRank2.certHeight_234446a1_pos_def
+#print axioms BSDRank2.certHeight_19047851a1_pos_def
+#print axioms BSDRank2.certLavrik_389a1_nonzero
+#print axioms BSDRank2.certLavrik_194040co6_nonzero
+#print axioms BSDRank2.certLavrik_194766c4_nonzero
+#print axioms BSDRank2.certLavrik_226005g3_nonzero
+#print axioms BSDRank2.certLavrik_5077a1_nonzero
+#print axioms BSDRank2.certLavrik_234446a1_nonzero
+#print axioms BSDRank2.certLavrik_19047851a1_nonzero
+#print axioms BSDRank2.certMTT_389a1_valid
+#print axioms BSDRank2.certWaldspurger_389a1_pos5_valid
+#print axioms BSDRank2.certWaldspurger_389a1_neg51_valid
+#print axioms BSDRank2.certified_389a1_complete_bsd_cap

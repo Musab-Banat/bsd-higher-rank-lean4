@@ -4,8 +4,8 @@
 
 A machine-checked formal and computational laboratory investigating the **Birch and Swinnerton-Dyer (BSD) Conjecture** at analytic ranks $r \ge 2$ (tested explicitly across $r = 2, 3, 4, 5$).
 
-- **Formal Verification (`lean_formalization/`):** **15 `Lean 4` modules**, **49 headline theorems & kernel certificates**, **`0 sorry`s**, and **`0` custom axioms**.
-- **Computational Verification (`*.gp`, `*.py`):** Exact $p$-adic BSD valuations, 93-prime regulator sweep & projective triangle on `389a1`, Rank-2 non-trivial `#Ш[2] = 4` 2-descent audit (`194040co6`, `194766c4`, `226005g3`), Sturm-bound Cremona–Mazur visibility (`571a1 ≡ 571b1 mod 2`, `681b1 ≡ 681c1 mod 3`), and a **72-curve multi-rank sweep** up to minimal Rank-4 (`234446a1`) and minimal Rank-5 (`19047851a1`).
+- **Formal Verification (`lean_formalization/`):** **19 `Lean 4` modules**, **80 headline theorems & kernel certificates**, **`0 sorry`s**, and **`0` custom axioms**.
+- **Computational Verification (`*.gp`, `*.py`):** Exact $p$-adic BSD valuations, 93-prime regulator sweep & projective triangle on `389a1`, Rank-2 non-trivial `#Ш[2] = 4` 2-descent audit (`194040co6`, `194766c4`, `226005g3`), Sturm-bound Cremona–Mazur visibility (`571a1 ≡ 571b1 mod 2`, `681b1 ≡ 681c1 mod 3`), a **72-curve multi-rank sweep** up to minimal Rank-4 (`234446a1`) and minimal Rank-5 (`19047851a1`), and **Phase III Kernel-Certified Analytic CAP (`HeightPositivity`, Lavrik $L^{(r)}(E,1)/r! \neq 0$, MTT `q=625`)**.
 - **Interactive Dashboard & Monograph:** Standalone visual explorer (`bsd_multirank_explorer.html`) and self-contained `LaTeX` monograph (`paper/bsd_higher_rank_pinch.tex`, `paper/bsd_higher_rank_pinch.pdf`).
 
 ---
@@ -42,6 +42,10 @@ Entrypoint: `BSDRank2.lean` (kernel `#print axioms` audit) and `Main.lean` (`bsd
 | `CasselsTatePairing.lean` | `symplectic_sha_valuation_even`, `skew3x3_det_eq_zero`, `skew4x4_det_eq_pfaffian_sq` (Cayley's $4 \times 4$ Pfaffian theorem) |
 | `VisibilityTheory.lean` | `visibility_forces_nontrivial_sha_dim`, `cremona_mazur_visibility_congruences_certified` (Sturm bounds $95$ and $152$) |
 | `ArbitraryRankGeneralization.lean` | `matrix_bezout_implies_all_divisible` ($U \cdot M = I_r + p \cdot Q$ for arbitrary $r \in \mathbb{N}$), `complete_bsd_arbitrary_rank_resolution`, `curve_19047851a1_rank5_wedge_certified` |
+| `HeightPositivity.lean` | `upperTri_exact_solve`, `precond_height_pos_def`, `valid_height_cert_implies_pos_def` (arbitrary-rank Néron–Tate $\mathrm{Reg} > 0$) |
+| `AnalyticLFunctionCAP.lean` | `divCount_sq_le_four_mul` ($d(n)^2 \le 4n$), `hasse_weil_div_bound_implies_linear`, `cert_pi_bracket_consistent`, `valid_lavrik_cert_implies_nonzero` |
+| `ExplicitBDPWitness.lean` | `heegner_389a1_kronecker_splits`, `valid_mtt_cert_closes_bridge_I`, `valid_waldspurger_cert_nonzero`, `explicit_389a1_bsd_rank2_closed_under_castella_stark` |
+| `AnalyticCAPCertificates.lean` | Kernel-certified (`by decide`) 7-curve `HeightPosCert` & `LavrikTailCert` ($M$ up to $2800$), `certMTT_389a1_valid` ($q=625$), `certified_389a1_complete_bsd_cap` |
 
 ### 2. Computational Scripts (`PARI/GP` & `Python`)
 - `audit_and_pinch.gp` & `heegner_tower_collapse.gp`: Audits $p$-adic tower drift vs. exact Iwasawa valuation pinches and Rank-2 trace Heegner collapse.
@@ -49,4 +53,5 @@ Entrypoint: `BSDRank2.lean` (kernel `#print axioms` audit) and `Main.lean` (`bsd
 - `regulator_sweep_389a1.gp` & `projective_triangle_389a1.gp`: Sweeps all 92 ordinary primes $5 \le p \le 500$ on `389a1` and verifies the pairwise-transverse projective triangle $(L_{\mathrm{str}}, L_{-11}, L_{-19})$ modulo $125$.
 - `nontrivial_sha_and_rank3.gp`: Certifies Rank-2 `#Ш = 4 = 2²` curves (`194040co6`, `194766c4`, `226005g3`), `3`-adic excess `v_3 = 2` on `182b3`, supersingular `p = 3` $D_{\mathrm{cris}}$ pinch on `5077a1`, and supersingular `p = 107` on `389a1`.
 - `rank3_and_rank4_census.gp` & `large_scale_multirank_census.gp`: Verifies 50 Rank-2 curves, 20 Rank-3 curves, Rank-4 `234446a1`, and Rank-5 `19047851a1` (`72/72` exterior-power & Schneider regulator pass).
+- `bsd_analytic_cap.gp` & `generate_analytic_cap_lean.gp`: Generates and verifies the 7-curve Cholesky height preconditioners, Lavrik $L^{(r)}(E,1)/r! \neq 0$ tail certificates ($M$ up to $2800$), and exact $p=5, q=625$ MTT modular-symbol witnesses exported to `AnalyticCAPCertificates.lean`.
 - `bsd_rank2_engine.py` & `selmer_descent_model.py`: Python models for $p$-adic error propagation vs. finite-precision Selmer descent.
