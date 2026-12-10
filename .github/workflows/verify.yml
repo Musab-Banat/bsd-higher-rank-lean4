@@ -1,0 +1,53 @@
+name: Verify BSD Higher-Rank Formalization
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  lean-and-pari:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install system dependencies (PARI/GP)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pari-gp
+
+      - name: Install elan (Lean toolchain manager)
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Cache Lake build artifacts
+        uses: actions/cache@v4
+        with:
+          path: |
+            lean_formalization/.lake
+          key: ${{ runner.os }}-lake-${{ hashFiles('lean_formalization/lean-toolchain', 'lean_formalization/lake-manifest.json') }}
+          restore-keys: |
+            ${{ runner.os }}-lake-
+
+      - name: Build Lean 4 formalization and verify zero sorrys
+        working-directory: lean_formalization
+        run: |
+          lake build 2>&1 | tee build.log
+          if grep -q "uses 'sorry'" build.log; then
+            echo "ERROR: Lean compiler reported sorry usage!"
+            exit 1
+          fi
+          rm -f build.log
+          lake exe bsdrank2
+
+      - name: Run PARI/GP & Python verification suite
+        run: |
+          gp -q < nontrivial_sha_and_rank3.gp
+          gp -q < rank3_and_rank4_census.gp
+          gp -q < large_scale_multirank_census.gp
+          python3 bsd_rank2_engine.py
+          python3 selmer_descent_model.py
