@@ -1,0 +1,17 @@
+# Lean 4 build artifacts
+lean_formalization/.lake/
+lean_formalization/build/
+
+# LaTeX auxiliary files (keep .tex and .pdf)
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.synctex.gz
+
+# Python & OS
+__pycache__/
+*.pyc
+.DS_Store

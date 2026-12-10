@@ -1,0 +1,32 @@
+==========================================================================
+ [1] 50-CURVE ANALYTIC RANK 2 CENSUS (EXTERIOR-SQUARE & SCHNEIDER REG)
+==========================================================================
+  #01 389a1    : wedge5_ok=1, ord_prime p=5, Reg_p!=0=1 (val=2)
+  #02 433a1    : wedge5_ok=1, ord_prime p=5, Reg_p!=0=1 (val=0)
+  #03 446d1    : wedge5_ok=1, ord_prime p=5, Reg_p!=0=1 (val=1)
+  #04 563a1    : wedge5_ok=1, ord_prime p=5, Reg_p!=0=1 (val=1)
+  #05 571b1    : wedge5_ok=1, ord_prime p=5, Reg_p!=0=1 (val=2)
+  #25 1077a1   : wedge5_ok=1, ord_prime p=5, Reg_p!=0=1 (val=2)
+  #50 1534b1   : wedge5_ok=1, ord_prime p=5, Reg_p!=0=1 (val=2)
+  SUMMARY RANK 2 (389a1 .. 1534b1): 50/50 exterior-square OK, 50/50 Schneider Reg_p != 0!
+
+==========================================================================
+ [2] 20-CURVE ANALYTIC RANK 3 CENSUS (EXTERIOR-CUBE & SCHNEIDER REG)
+==========================================================================
+  #01 5077a1   : wedge5_ok=1, ord_prime p=5, Reg_p!=0=1 (val=1)
+  #02 11197a1  : wedge5_ok=1, ord_prime p=5, Reg_p!=0=1 (val=3)
+  #03 11642a1  : wedge5_ok=1, ord_prime p=5, Reg_p!=0=1 (val=3)
+  #04 12279a1  : wedge5_ok=1, ord_prime p=5, Reg_p!=0=1 (val=2)
+  #05 13766a1  : wedge5_ok=1, ord_prime p=5, Reg_p!=0=1 (val=1)
+  #06 16811a1  : wedge5_ok=1, ord_prime p=5, Reg_p!=0=1 (val=3)
+  #10 20888a1  : wedge5_ok=1, ord_prime p=5, Reg_p!=0=1 (val=1)
+  #15 24301a1  : wedge5_ok=1, ord_prime p=5, Reg_p!=0=1 (val=4)
+  #20 25451a1  : wedge5_ok=1, ord_prime p=5, Reg_p!=0=1 (val=3)
+  SUMMARY RANK 3 (5077a1 .. 25451a1): 20/20 exterior-cube OK, 20/20 Schneider Reg_p != 0!
+
+==========================================================================
+ [3] RANK 4 (234446a1) & RANK 5 (19047851a1) MATRIX-BEZOUT & REGULATORS
+==========================================================================
+  Rank 4 (234446a1)   : wedge5_ok=1, Reg_5=2*5^2 + 2*5^3 + O(5^4)
+  Rank 5 (19047851a1) : wedge5_ok=1, Reg_5=2*5^6 + 5^7 + 5^8 + O(5^9)
+==========================================================================

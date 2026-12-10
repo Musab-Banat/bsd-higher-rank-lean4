@@ -1,0 +1,66 @@
+import BSDRank2.IwasawaStructure
+import BSDRank2.PadicValuationPinch
+import BSDRank2.KolyvaginKimDescent
+import BSDRank2.WedgeIndependence
+import BSDRank2.ShadowLines
+import BSDRank2.CensusCertificates
+import BSDRank2.MasterTheorem
+import BSDRank2.BridgeReduction
+import BSDRank2.StrictSelmerOneClassPinch
+import BSDRank2.Rank3Generalization
+import BSDRank2.Rank4Generalization
+import BSDRank2.ExplicitReciprocityBridge
+import BSDRank2.CasselsTatePairing
+import BSDRank2.VisibilityTheory
+import BSDRank2.ArbitraryRankGeneralization
+
+-- Kernel Axiom Audit for all Headline Theorems:
+#print axioms BSDRank2.rank2_pinch_forces_semisimple_and_exact_corank
+#print axioms BSDRank2.kato_unit_ratio_kills_sha
+#print axioms BSDRank2.exact_finite_sha_order_from_padic_excess
+#print axioms BSDRank2.odd_padic_excess_impossible
+#print axioms BSDRank2.supersingular_dcris_unit_kills_sha
+#print axioms BSDRank2.kim_rank2_sha_trivial_iff_descent
+#print axioms BSDRank2.kim_coboundary_obstruction_vanishes
+#print axioms BSDRank2.finite_field_local_global_sha_certificate
+#print axioms BSDRank2.wedge_det_invertible_implies_divisible
+#print axioms BSDRank2.shadow_vectors_lie_on_shadow_lines
+#print axioms BSDRank2.shadow_basis_reconstruction
+#print axioms BSDRank2.shadow_lines_transverse
+#print axioms BSDRank2.shadow_lines_integral_direct_sum_mod
+#print axioms BSDRank2.all_12_rank2_curves_wedge_certified
+#print axioms BSDRank2.curve_389a1_shadow_lines_certified
+#print axioms BSDRank2.complete_bsd_rank2_resolution_from_two_bridges
+#print axioms BSDRank2.biquadratic_shadow_pins_both_directions
+#print axioms BSDRank2.analytic_rank2_forces_padic_order_ge_two
+#print axioms BSDRank2.banwait_kato_su_cyclotomic_criterion
+#print axioms BSDRank2.no_go_iwasawa_alone_cannot_close_bridge_II
+#print axioms BSDRank2.injective_hom_preserves_nontorsion
+#print axioms BSDRank2.single_strict_motivic_class_forces_rank_ge_two
+#print axioms BSDRank2.single_strict_motivic_class_closes_bsd_rank2
+#print axioms BSDRank2.curve_389a1_projective_triangle_certified
+#print axioms BSDRank2.general_rank_pinch_forces_semisimple
+#print axioms BSDRank2.cramer3x3_elimination_identity
+#print axioms BSDRank2.wedge3_det_invertible_implies_divisible
+#print axioms BSDRank2.complete_bsd_rank3_resolution
+#print axioms BSDRank2.curve_5077a1_rank3_wedge_certified
+#print axioms BSDRank2.all_6_rank3_curves_wedge_certified
+#print axioms BSDRank2.curve_5077a1_supersingular_sha3_vanishes
+#print axioms BSDRank2.all_3_rank2_nontrivial_sha4_certified
+#print axioms BSDRank2.padic_excess_two_certifies_sha_order_p_squared
+#print axioms BSDRank2.cramer4x4_elimination_identity
+#print axioms BSDRank2.wedge4_det_invertible_implies_divisible
+#print axioms BSDRank2.complete_bsd_rank4_resolution
+#print axioms BSDRank2.curve_234446a1_rank4_wedge_certified
+#print axioms BSDRank2.bdp_castella_stark_chain_closes_bsd_rank2
+#print axioms BSDRank2.symplectic_sha_valuation_eq_twice_half
+#print axioms BSDRank2.symplectic_sha_valuation_even
+#print axioms BSDRank2.skew3x3_det_eq_zero
+#print axioms BSDRank2.skew4x4_det_eq_pfaffian_sq
+#print axioms BSDRank2.upgrade_ordinary_to_symplectic_main_conjecture
+#print axioms BSDRank2.visibility_forces_nontrivial_sha_dim
+#print axioms BSDRank2.cremona_mazur_visibility_congruences_certified
+#print axioms BSDRank2.matrix_bezout_implies_all_divisible
+#print axioms BSDRank2.complete_bsd_arbitrary_rank_resolution
+#print axioms BSDRank2.valid_matrix_bezout_cert_implies_divisible
+#print axioms BSDRank2.curve_19047851a1_rank5_wedge_certified
