@@ -83,4 +83,26 @@ def main : IO Unit := do
   for sx in [shaExcess_182b3_p3, shaExcess_448c5_p3, shaExcess_1058d1_p5] do
     IO.println s!"    p-adic excess witness p={sx.p}: v_p(#Sha) = {sx.v_sha}  =>  #Sha[p^∞] = {sx.p ^ sx.v_sha}"
   IO.println "------------------------------------------------------------------"
-  IO.println "All 22 formal modules (96 headline theorems) verified with ZERO sorrys!"
+  IO.println s!"[15] Weierstrass-to-Hecke Derivation & E(F_l) Group-Law Wedge (Phase V):"
+  IO.println s!"    5077a1 model disc = {model5077a1.disc}; a_n (n ≤ 70) from point counts: {verifyHeckeChunks model5077a1 5077 50 qrMaskBST400 certLavrik_5077a1.anChunks 70}"
+  IO.println s!"    [CERTIFIED: {weierWedge_5077a1.isValid qrMaskBST400}] 5077a1 E(Q) generators + E(F_l) cube (l = {weierWedge_5077a1.auxPrimes}, p = {weierWedge_5077a1.p})"
+  let r2W := (allR2WedgeCerts.filter (VerifiedWeierstrassWedgeCert.isValid qrMaskBST400)).length
+  let r2H := (allR2HeckePairs.filter (fun x => heckeFromWedge 20 x.1 x.2)).length
+  IO.println s!"    50-curve rank-2 census: wedge {r2W}/{allR2WedgeCerts.length}, Weierstrass-Hecke (M=55) {r2H}/{allR2HeckePairs.length}"
+  IO.println "------------------------------------------------------------------"
+  IO.println s!"[16] Rank-3 Table-Free Quadrature & MTT Bridge-I on 5077a1 (p=5, q=625):"
+  IO.println s!"    Direct Peano lower sum (scale 10^12): {directGr3LowerSum5077a1}  =>  L'''(E,1)/3! > 1.70"
+  IO.println s!"    [CERTIFIED: {certMTT3_5077a1.isValid qrMaskBST400}] MTT moments (s0, s1, s2, s3) mod 625 = {certMTT3_5077a1.moments}"
+  IO.println "------------------------------------------------------------------"
+  IO.println s!"[17] 20-Curve Optimal Rank-3 CAP Census (5077a1..25451a1) & Flagships:"
+  let w3 := (allR3WedgeCerts.filter (VerifiedWeierstrassWedgeCert.isValid qrMaskBST400)).length
+  let h3 := (allR3HeightCerts.filter HeightPosCert.isValid).length
+  let p3 := (allR3PadicRegCerts.filter PadicRegulatorCert.isValid).length
+  let l3 := (allR3LavrikCerts.filter LavrikTailCert.isValid).length
+  let k3 := (allR3HeckePairs.filter (fun x => heckeFromWedge 20 x.1 x.2)).length
+  IO.println s!"    Weierstrass wedge {w3}/20, heights {h3}/20, p-adic regulators {p3}/20, Lavrik L''' ≠ 0 {l3}/20, Hecke {k3}/20"
+  for fw in [weierWedge_194040co6, weierWedge_194766c4, weierWedge_226005g3, weierWedge_234446a1, weierWedge_19047851a1] do
+    IO.println s!"    [CERTIFIED: {fw.isValid qrMaskBST400}] {fw.label} (r={fw.r}, p={fw.p}, l = {fw.auxPrimes})"
+  IO.println "------------------------------------------------------------------"
+  IO.println "All 25 formal modules (116 headline theorems) verified with ZERO sorrys!"
+

@@ -20,8 +20,11 @@ import BSDRank2.AnalyticCAPCertificates
 import BSDRank2.ExactQuadratureCAP
 import BSDRank2.PadicRegulatorCAP
 import BSDRank2.AnalyticCAP50Census
+import BSDRank2.WeierstrassHeckeCAP
+import BSDRank2.Rank3QuadratureMTTCAP
+import BSDRank2.Rank3Weierstrass20Census
 
--- Kernel Axiom Audit for all 96 Headline Theorems:
+-- Kernel Axiom Audit for all 116 Headline Theorems:
 #print axioms BSDRank2.rank2_pinch_forces_semisimple_and_exact_corank
 #print axioms BSDRank2.kato_unit_ratio_kills_sha
 #print axioms BSDRank2.exact_finite_sha_order_from_padic_excess
@@ -120,3 +123,23 @@ import BSDRank2.AnalyticCAP50Census
 #print axioms BSDRank2.all_50_rank2_lavrik_l2_nonzero_certified
 #print axioms BSDRank2.all_12_rank2_mtt_bridge_I_certified
 #print axioms BSDRank2.nontrivial_sha_padic_excess_family_certified
+#print axioms BSDRank2.valid_rat_point_satisfies_scaled_weierstrass
+#print axioms BSDRank2.valid_qr_prime_cert_iff_square_mod
+#print axioms BSDRank2.completing_square_weierstrass_bijection_mod_odd
+#print axioms BSDRank2.qrCerts400_all_valid
+#print axioms BSDRank2.valid_hecke_prefix_certifies_dirichlet_coeffs
+#print axioms BSDRank2.valid_weierstrass_wedge_cert_implies_divisible
+#print axioms BSDRank2.general_quadrature_specializes_to_389a1
+#print axioms BSDRank2.cert5077a1_direct_quadrature_gt_170
+#print axioms BSDRank2.analytic_rank3_forces_padic_order_ge_three
+#print axioms BSDRank2.valid_mtt3_cert_closes_rank3_bridge_I
+#print axioms BSDRank2.certMTT3_5077a1_valid
+#print axioms BSDRank2.certified_5077a1_complete_bsd_rank3_cap
+#print axioms BSDRank2.all_20_rank3_weierstrass_wedge_certified
+#print axioms BSDRank2.all_20_rank3_height_pos_certified
+#print axioms BSDRank2.all_20_rank3_padic_reg_certified
+#print axioms BSDRank2.all_20_rank3_lavrik_l3_nonzero_certified
+#print axioms BSDRank2.all_20_rank3_hecke_from_weierstrass_certified
+#print axioms BSDRank2.all_50_rank2_hecke_from_weierstrass_certified
+#print axioms BSDRank2.all_50_rank2_weierstrass_wedge_certified
+#print axioms BSDRank2.high_rank_and_sha4_weierstrass_hecke_wedge_certified
