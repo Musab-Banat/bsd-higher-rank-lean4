@@ -17,8 +17,11 @@ import BSDRank2.HeightPositivity
 import BSDRank2.AnalyticLFunctionCAP
 import BSDRank2.ExplicitBDPWitness
 import BSDRank2.AnalyticCAPCertificates
+import BSDRank2.ExactQuadratureCAP
+import BSDRank2.PadicRegulatorCAP
+import BSDRank2.AnalyticCAP50Census
 
--- Kernel Axiom Audit for all 80 Headline Theorems:
+-- Kernel Axiom Audit for all 96 Headline Theorems:
 #print axioms BSDRank2.rank2_pinch_forces_semisimple_and_exact_corank
 #print axioms BSDRank2.kato_unit_ratio_kills_sha
 #print axioms BSDRank2.exact_finite_sha_order_from_padic_excess
@@ -100,3 +103,20 @@ import BSDRank2.AnalyticCAPCertificates
 #print axioms BSDRank2.certWaldspurger_389a1_pos5_valid
 #print axioms BSDRank2.certWaldspurger_389a1_neg51_valid
 #print axioms BSDRank2.certified_389a1_complete_bsd_cap
+-- Phase IV Exact Quadrature, p-adic Regulator CAP & 50-Curve Census (81..96):
+#print axioms BSDRank2.peano_trapezoid_panel_identity
+#print axioms BSDRank2.six_mul_peano_weight_sum
+#print axioms BSDRank2.panel_trapezoid_abs_error_bound
+#print axioms BSDRank2.composite_trapezoid_refinement_bound
+#print axioms BSDRank2.valid_lavrik_cert_uniform_cauchy_nonzero
+#print axioms BSDRank2.cert389a1_direct_quadrature_positive
+#print axioms BSDRank2.scaled_matrix_bezout_mod_divisible
+#print axioms BSDRank2.scaled_matrix_bezout_kernel_trivial
+#print axioms BSDRank2.valid_padic_reg_cert_implies_nonsingular
+#print axioms BSDRank2.all_7_flagship_padic_regulators_certified
+#print axioms BSDRank2.all_3_rank2_sha4_complete_analytic_padic_certified
+#print axioms BSDRank2.all_50_rank2_height_pos_certified
+#print axioms BSDRank2.all_50_rank2_padic_reg_certified
+#print axioms BSDRank2.all_50_rank2_lavrik_l2_nonzero_certified
+#print axioms BSDRank2.all_12_rank2_mtt_bridge_I_certified
+#print axioms BSDRank2.nontrivial_sha_padic_excess_family_certified

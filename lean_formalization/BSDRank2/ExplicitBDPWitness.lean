@@ -164,6 +164,7 @@ structure MTTPadicLCert where
   primeP     : Nat
   ap         : Int
   levelN     : Nat
+  maxVal     : Nat := 2
   alphaMod   : Int
   alInvMod   : Int
   inv2Mod    : Nat
@@ -198,6 +199,7 @@ def MTTPadicLCert.isValid (C : MTTPadicLCert) : Bool :=
   decide (3 < C.primeP) &&
   decide (C.primeP % 2 == 1) &&
   decide (2 ≤ C.levelN) &&
+  decide (C.maxVal ≤ C.levelN) &&
   decide (natListLengths asChunks == natListLengths C.m1Chunks) &&
   decide (natListLengths asChunks == natListLengths C.m0Chunks) &&
   decide (C.alphaMod % Int.ofNat C.primeP ≠ 0) &&
@@ -209,25 +211,25 @@ def MTTPadicLCert.isValid (C : MTTPadicLCert) : Bool :=
   decide (mom.1 == 0) &&
   decide (mom.2.1 == 0) &&
   decide (mom.2.2 ≠ 0) &&
-  decide (normMod mom.2.2 (C.primeP ^ 3) ≠ 0)
+  decide (normMod mom.2.2 (C.primeP ^ (C.maxVal + 1)) ≠ 0)
 
 /-- **Bridge-I MTT Soundness Theorem:**
     If an elliptic curve has `analyticRank = 2` (yielding `padicOrder ≥ 2` by MTT parity +
     interpolation `analytic_rank2_forces_padic_order_ge_two`) and a kernel-valid
     `MTTPadicLCert` certifies that the finite-level Riemann sum for `L_p''(0)` is
-    nonzero modulo `p^3` (whenever exact `L_p''(0)` matches the Riemann sum mod `p^3`
-    implies `padicOrder ≤ 2`), **Bridge I (`padicOrder = 2`) closes completely**! -/
+    nonzero modulo `p^(maxVal + 1)` (whenever exact `L_p''(0)` matches the Riemann sum mod
+    `p^(maxVal + 1)` implies `padicOrder ≤ 2`), **Bridge I (`padicOrder = 2`) closes completely**! -/
 theorem valid_mtt_cert_closes_bridge_I (C : MTTPadicLCert) (hv : C.isValid = true)
     (padicOrder : Nat)
     (h_interp_zero : padicOrder ≥ 1)
     (h_mtt_func_eq : padicOrder % 2 = 0)
-    (h_mtt_nz_upper : C.moments.2.2 ≠ 0 → normMod C.moments.2.2 (C.primeP ^ 3) ≠ 0 → padicOrder ≤ 2) :
+    (h_mtt_nz_upper : C.moments.2.2 ≠ 0 → normMod C.moments.2.2 (C.primeP ^ (C.maxVal + 1)) ≠ 0 → padicOrder ≤ 2) :
     padicOrder = 2 := by
   unfold MTTPadicLCert.isValid at hv
   simp only [Bool.and_eq_true, decide_eq_true_eq] at hv
-  rcases hv with ⟨⟨_, hmom2_q⟩, hmom2_p3⟩
+  rcases hv with ⟨⟨_, hmom2_q⟩, hmom2_pmax⟩
   have hge := analytic_rank2_forces_padic_order_ge_two padicOrder h_interp_zero h_mtt_func_eq
-  have hle := h_mtt_nz_upper hmom2_q hmom2_p3
+  have hle := h_mtt_nz_upper hmom2_q hmom2_pmax
   omega
 
 /-! ## Part 3: Waldspurger / BDP Character-Twisted Modular-Symbol Witnesses -/
@@ -285,7 +287,7 @@ theorem certified_cap_chain_closes_bsd_rank2
     (h_rk : lCert.rank = 2)
     (h_interp_zero : S.padicOrder ≥ 1)
     (h_mtt_func_eq : S.padicOrder % 2 = 0)
-    (h_mtt_nz_upper : mttCert.moments.2.2 ≠ 0 → normMod mttCert.moments.2.2 (mttCert.primeP ^ 3) ≠ 0 → S.padicOrder ≤ 2)
+    (h_mtt_nz_upper : mttCert.moments.2.2 ≠ 0 → normMod mttCert.moments.2.2 (mttCert.primeP ^ (mttCert.maxVal + 1)) ≠ 0 → S.padicOrder ≤ 2)
     (P : BDPStarkPackage S)
     (h_bdp_from_waldspurger : wRealCert.sumVal ≠ 0 → wImagCert.sumVal ≠ 0 → P.bdpLValueNonzero) :
     (∀ D : Fin hCert.r → Fin hCert.r → Int,

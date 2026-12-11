@@ -17,9 +17,9 @@ if rg -n '^\s*axiom\s+' "${ROOT_DIR}/lean_formalization/BSDRank2" "${ROOT_DIR}/l
   echo "ERROR: Found custom 'axiom' declaration in Lean formalization!"
   exit 1
 fi
-echo "      PASS: 0 sorrys, 0 custom axioms across all 19 Lean modules."
+echo "      PASS: 0 sorrys, 0 custom axioms across all 22 Lean modules."
 
-echo "[2/5] Building, auditing #print axioms, and running Lean 4 formalization (19 modules, 80 theorems)..."
+echo "[2/5] Building, auditing #print axioms, and running Lean 4 formalization (22 modules, 96 theorems)..."
 "${LEAN_BIN}/lake" -d "${ROOT_DIR}/lean_formalization" build
 AXIOM_LOG="$("${LEAN_BIN}/lake" -d "${ROOT_DIR}/lean_formalization" env lean "${ROOT_DIR}/lean_formalization/BSDRank2.lean" 2>&1)"
 if echo "${AXIOM_LOG}" | rg -q 'sorryAx|declaration uses .sorry.'; then
@@ -27,7 +27,7 @@ if echo "${AXIOM_LOG}" | rg -q 'sorryAx|declaration uses .sorry.'; then
   echo "${AXIOM_LOG}"
   exit 1
 fi
-echo "      PASS: Kernel #print axioms confirmed ZERO sorryAx across all 80 headline theorems."
+echo "      PASS: Kernel #print axioms confirmed ZERO sorryAx across all 96 headline theorems."
 "${LEAN_BIN}/lake" -d "${ROOT_DIR}/lean_formalization" exe bsdrank2
 
 echo "[3/5] Running Python Selmer & p-adic drift verification models..."
@@ -35,6 +35,9 @@ python3 "${ROOT_DIR}/bsd_rank2_engine.py" >/dev/null
 python3 "${ROOT_DIR}/selmer_descent_model.py" >/dev/null
 echo "      PASS: Python models executed cleanly."
 
+# Note: `generate_50curve_cap_lean.gp` deterministically regenerates `AnalyticCAP50Census.lean`
+# and is intentionally not re-run on every invocation of `verify_all.sh` (all generated
+# certificates are compiled and kernel-checked in step [2/5]).
 echo "[4/5] Running PARI/GP computational verification suites..."
 gp -q -f "${ROOT_DIR}/projective_triangle_389a1.gp" >/dev/null
 gp -q -f "${ROOT_DIR}/nontrivial_sha_and_rank3.gp" >/dev/null
