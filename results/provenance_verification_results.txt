@@ -1,0 +1,81 @@
+=== 1. P^1(F_N) Modular Symbol Provenance, Regeneration & Manin/T_2 Audit ===
+  [OK] 433a1 (N=433, sc=2, a2=-1): byte-for-byte MATCH (59d73ee5407907dd276c17906c302bc09a2ea48728ce4819b73b9acd5d68e537) | err2=0, err3=0, erri=0, errT2=0
+  [OK] 563a1 (N=563, sc=2, a2=-1): byte-for-byte MATCH (6426f0a489537b575c8a409bc7901c3f7d3542fb91cfb5103868d4785efb6ed3) | err2=0, err3=0, erri=0, errT2=0
+  [OK] 571b1 (N=571, sc=2, a2=-2): byte-for-byte MATCH (aa66d6211b3bc5d442f7f4b022094b24ebe530ad31b6d6beab1a42d57e9d318b) | err2=0, err3=0, erri=0, errT2=0
+  [OK] 997c1 (N=997, sc=1, a2=-2): byte-for-byte MATCH (8adc387e5420d9248bc4c2474161143de521f89146571b19e4a42fdd6034b765) | err2=0, err3=0, erri=0, errT2=0
+
+=== 2. 28 Supersingular Primes of 389a1 < 100,000 vs supersing_all.cpp & PARI ===
+  [OK] ss # 1 p=  107: divpoly Reg/p^2 mod p =    43 == PARI    43 == C++    43
+  [OK] ss # 2 p=  599: divpoly Reg/p^2 mod p =   571 == PARI   571 == C++   571
+  [OK] ss # 3 p= 1049: divpoly Reg/p^2 mod p =   101 == PARI   101 == C++   101
+  [OK] ss # 4 p= 2957: divpoly Reg/p^2 mod p =   205 == C++   205
+  [OK] ss # 5 p= 6661: divpoly Reg/p^2 mod p =  4828 == C++  4828
+  [OK] ss # 6 p= 8263: divpoly Reg/p^2 mod p =  2367 == C++  2367
+  [OK] ss # 7 p= 9397: divpoly Reg/p^2 mod p =  6095 == C++  6095
+  [OK] ss # 8 p= 9551: divpoly Reg/p^2 mod p =  8422 == C++  8422
+  [OK] ss # 9 p=14633: divpoly Reg/p^2 mod p =  3080 == C++  3080
+  [OK] ss #10 p=15101: divpoly Reg/p^2 mod p = 12880 == C++ 12880
+  [OK] ss #11 p=28591: divpoly Reg/p^2 mod p = 20205 == C++ 20205
+  [OK] ss #12 p=30671: divpoly Reg/p^2 mod p = 29136 == C++ 29136
+  [OK] ss #13 p=30869: divpoly Reg/p^2 mod p = 26317 == C++ 26317
+  [OK] ss #14 p=31799: divpoly Reg/p^2 mod p = 17362 == C++ 17362
+  [OK] ss #15 p=34781: divpoly Reg/p^2 mod p = 21311 == C++ 21311
+  [OK] ss #16 p=36263: divpoly Reg/p^2 mod p = 10465 == C++ 10465
+  [OK] ss #17 p=45161: divpoly Reg/p^2 mod p = 43704 == C++ 43704
+  [OK] ss #18 p=58631: divpoly Reg/p^2 mod p =  5508 == C++  5508
+  [OK] ss #19 p=61751: divpoly Reg/p^2 mod p =  7600 == C++  7600
+  [OK] ss #20 p=62801: divpoly Reg/p^2 mod p = 51559 == C++ 51559
+  [OK] ss #21 p=65003: divpoly Reg/p^2 mod p = 52300 == C++ 52300
+  [OK] ss #22 p=66571: divpoly Reg/p^2 mod p =  2384 == C++  2384
+  [OK] ss #23 p=66851: divpoly Reg/p^2 mod p = 14811 == C++ 14811
+  [OK] ss #24 p=75431: divpoly Reg/p^2 mod p = 55487 == C++ 55487
+  [OK] ss #25 p=79979: divpoly Reg/p^2 mod p = 33557 == C++ 33557
+  [OK] ss #26 p=88651: divpoly Reg/p^2 mod p = 67801 == C++ 67801
+  [OK] ss #27 p=90227: divpoly Reg/p^2 mod p = 27386 == C++ 27386
+  [OK] ss #28 p=94343: divpoly Reg/p^2 mod p = 76065 == C++ 76065
+
+=== 3. Extension [48,859 .. 50,000) on 389a1: 109 Primes (0 Supersingular, 0 Anomalous) ===
+  #  1 p=48859 a_p=  96
+  #  2 p=48869 a_p=-400
+  #  3 p=48871 a_p= 203
+  #  4 p=48883 a_p=-178
+  #  5 p=48889 a_p=-237
+  #  6 p=48907 a_p=-226
+  #  7 p=48947 a_p=-135
+  #  8 p=48953 a_p=  90
+  #  9 p=48973 a_p= 119
+  # 10 p=48989 a_p= 322
+  #100 p=49919 a_p=-351
+  #101 p=49921 a_p=-258
+  #102 p=49927 a_p=-160
+  #103 p=49937 a_p= 348
+  #104 p=49939 a_p=-208
+  #105 p=49943 a_p= 178
+  #106 p=49957 a_p=  98
+  #107 p=49991 a_p= 278
+  #108 p=49993 a_p= 286
+  #109 p=49999 a_p= 386
+  [OK] Verified 109 primes in [48859..50000): 0 supersingular, 0 anomalous; pi(50000)=5133, nextprime(50000)=50021
+
+=== 4. Exact Mazur-Tate-Teitelbaum (MTT) & 563a1 E(Q_5)[5] = 0 ===
+  [OK] 709a1 @ p=11 (n=3, ap=-1, Q_n=121): L0=0, L1=0, L2= 75 == rhs= 75 (mod 121)
+  [OK] 709a1 @ p= 5 (n=4, ap=-3, Q_n=125): L0=0, L1=0, L2= 60 == rhs= 60 (mod 125)
+  [OK] 709a1 @ p= 7 (n=4, ap=-4, Q_n=343): L0=0, L1=0, L2= 98 == rhs= 98 (mod 343)
+  [OK] 563a1 @ p= 5 (n=4, ap=-4, Q_n=125): L0=0, L1=0, L2=110 == rhs=110 (mod 125)
+  [OK] 563a1@5 torsion check: 5*[1,1] = [29732569/11799225, ...] has v_5(x) = -2 (in E_1 \ E_2) ==> E_563(Q_5)[5] = 0
+
+=== 5. All 12 expected_c2_mod_p2 Targets for ps_general Verified Against PARI ===
+  [OK] 433a1 @ p=    7 (a_p=  -3): c_2 mod p^2 =       20 (=     2 * p) == expected
+  [OK] 433a1 @ p=   11 (a_p=  -4): c_2 mod p^2 =       17 (=     1 * p) == expected
+  [OK] 433a1 @ p=   13 (a_p=  -5): c_2 mod p^2 =       39 (=     3 * p) == expected
+  [OK] 997c1 @ p=    5 (a_p=  -2): c_2 mod p^2 =        1 (=     0 * p) == expected
+  [OK] 997c1 @ p=    7 (a_p=  -4): c_2 mod p^2 =       18 (=     2 * p) == expected
+  [OK] 997c1 @ p=   37 (a_p=   4): c_2 mod p^2 =      666 (=    18 * p) == expected
+  [OK] 997c1 @ p=  811 (a_p=  -8): c_2 mod p^2 =   637446 (=   786 * p) == expected
+  [OK] 571b1 @ p=    7 (a_p=  -4): c_2 mod p^2 =       18 (=     2 * p) == expected
+  [OK] 571b1 @ p= 4211 (a_p=-105): c_2 mod p^2 = 15509113 (=  3683 * p) == expected
+  [OK] 563a1 @ p=    7 (a_p=  -5): c_2 mod p^2 =       19 (=     2 * p) == expected
+  [OK] 563a1 @ p= 4723 (a_p=  70): c_2 mod p^2 = 22117809 (=  4683 * p) == expected
+  [OK] 563a1 @ p=15773 (a_p=-113): c_2 mod p^2 = 43596572 (=  2764 * p) == expected
+
+ALL PROVENANCE & INDEPENDENT PARI CHECKS PASSED (0 failures)!

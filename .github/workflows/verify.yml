@@ -1,54 +1,38 @@
-name: Verify BSD Higher-Rank Formalization
+name: Verify BSD Higher-Rank Non-CM Lab (v5.0.0)
 
 on:
   push:
     branches: [ main ]
-    tags: [ 'v*' ]
   pull_request:
     branches: [ main ]
+  workflow_dispatch:
 
 jobs:
-  lean-and-pari:
+  verify:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install system dependencies (PARI/GP)
+      - name: Install PARI/GP & LaTeX toolchain
         run: |
           sudo apt-get update
-          sudo apt-get install -y pari-gp
+          sudo apt-get install -y pari-gp texlive-latex-base texlive-latex-recommended texlive-latex-extra
 
-      - name: Install elan (Lean toolchain manager)
-        run: |
-          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
-          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Install Lean 4 via elan
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean_formalization
+          use-github-cache: false
 
-      - name: Cache Lake build artifacts
+      - name: Cache Lean build outputs
         uses: actions/cache@v4
         with:
           path: |
             lean_formalization/.lake
-          key: ${{ runner.os }}-lake-${{ hashFiles('lean_formalization/lean-toolchain', 'lean_formalization/lake-manifest.json') }}
+          key: ${{ runner.os }}-lake-v5-${{ hashFiles('lean_formalization/lean-toolchain', 'lean_formalization/lakefile.toml', 'lean_formalization/**/*.lean') }}
           restore-keys: |
-            ${{ runner.os }}-lake-
+            ${{ runner.os }}-lake-v5-
 
-      - name: Build Lean 4 formalization and verify zero sorrys
-        working-directory: lean_formalization
-        run: |
-          lake build 2>&1 | tee build.log
-          if grep -q "uses 'sorry'" build.log; then
-            echo "ERROR: Lean compiler reported sorry usage!"
-            exit 1
-          fi
-          rm -f build.log
-          lake exe bsdrank2
-
-      - name: Run PARI/GP & Python verification suite
-        run: |
-          gp -q < nontrivial_sha_and_rank3.gp
-          gp -q < rank3_and_rank4_census.gp
-          gp -q < large_scale_multirank_census.gp
-          gp -q -f bsd_analytic_cap.gp
-          python3 bsd_rank2_engine.py
-          python3 selmer_descent_model.py
+      - name: Run Fast End-to-End Verification Gate (scripts/verify_fast.sh)
+        run: bash scripts/verify_fast.sh

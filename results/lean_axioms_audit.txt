@@ -1,0 +1,162 @@
+'BSD2Certs.tables_and_manin_T2_certified' does not depend on any axioms
+'BSD2Certs.supersing_p107_kernel_certified' depends on axioms: [propext]
+'BSD2Certs.hasse_pins_m_107' depends on axioms: [propext, Quot.sound]
+'BSD2Certs.kurihara_p7_kernel_certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSD2Certs.hasse_pins_m_673' depends on axioms: [propext, Quot.sound]
+'BSD2Certs.prime_113' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSD2Certs.prime_673' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSD2.prime_389' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSD2.prime_709' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSD2.prime_809' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSD2.prime_16231' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSD2.prime_48869' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSD2.prime_49003' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSD2.prime_49043' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSD2.prime_50021' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSD2.prime_32667367' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSD2.unique_multiple_in_hasse_window' depends on axioms: [propext, Quot.sound]
+'BSD2.shaFin_of_Zero' does not depend on any axioms
+'BSD2.shaFin_of_ord' depends on axioms: [propext, Quot.sound]
+'BSD2.shaZero_of_padic_bsd' does not depend on any axioms
+'BSD2.shaZero_of_kurihara_pair' depends on axioms: [propext, Quot.sound]
+'BSD2.heegner_cannot_upper_bound_rank2' depends on axioms: [propext, Quot.sound]
+'BSD2.kim_higher_gz_forces_both_sha_zero' depends on axioms: [propext, Quot.sound]
+'BSD2.no_finite_mirror_set_uniform' depends on axioms: [propext, Quot.sound]
+'BSD2.exterior_square_rank_over_Q_vs_real_quad' does not depend on any axioms
+'BSD2.mock_plectic_only_bad_primes' depends on axioms: [propext]
+'BSD2.plecticDet_split_signature_1_1' depends on axioms: [propext, Quot.sound]
+'BSD2.plecticDet_rational_rank2_vanishes' depends on axioms: [propext]
+'BSD2.galois_equivariant_wedge_to_rational_zero' depends on axioms: [propext, Quot.sound]
+'BSD2.sha_finite_of_rank2_system' depends on axioms: [propext, Quot.sound]
+'BSD2.kernel_curve389_generators_and_disc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSD2.kernel_reg_small_primes' does not depend on any axioms
+'BSD2.kernel_16231_regulator_degeneracy' does not depend on any axioms
+'BSD2.hasse_pins_m_16231' depends on axioms: [propext, Quot.sound]
+'BSD2.sibling_32667367_regulator_degeneracy' does not depend on any axioms
+'BSD2.hasse_pins_m_32667367' depends on axioms: [propext, Quot.sound]
+'BSD2.manin_and_hecke_T2_certified' does not depend on any axioms
+'BSD2.kurihara_p5_kernel_certified' depends on axioms: [propext]
+'BSD2.l3_kernel_certified' does not depend on any axioms
+'BSD2.kernel_reg_48859_48869' does not depend on any axioms
+'BSD2.kernel_709a1_simultaneous_degeneracy_5_and_7' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSD2.hasse_pins_m_809' depends on axioms: [propext, Quot.sound]
+'BSD2.kolyvagin_d7_p5_l19_kernel_certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSD2.primes_in_48859_50000_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDRank2.all_7_prime_conductors_lt1000_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDRank2.prime_conductor_8_census_heights_valid' depends on axioms: [propext]
+'BSDRank2.prime_conductor_8_census_padic_regs_valid' depends on axioms: [propext]
+'BSDRank2.prime_conductor_8_census_lavrik_valid' depends on axioms: [propext]
+'BSDRank2.prime_conductor_8_census_weierstrass_wedge_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDRank2.prime_conductor_8_census_hecke_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDRank2.all_9_settled_degenerate_ordinary_regs_certified' depends on axioms: [propext]
+'BSDRank2.double_zero_709a1_p7_nonsingular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDRank2.all_11_exceptional_atlas_entries_consistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDRank2.phase_vi_atlas_and_deep_389a1_kernel_certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDRank2.certified_389a1_analytic_cap_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDRank2.certified_389a1_complete_bsd_cap_conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDRank2.consistency_389a1_complete_bsd_cap_schema' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSD2.sha389_zero_3' depends on axioms: [BSD2.E389, BSD2.l3Bridge389]
+'BSD2.sha389_zero_107' depends on axioms: [propext, BSD2.E389, BSD2.supersingBridge_p107]
+'BSD2.sha389_zero_kurihara' depends on axioms: [propext,
+ BSD2.E389,
+ BSD2.K389,
+ BSD2.Kim389,
+ BSD2.kuriharaBridge_p5,
+ BSD2.kuriharaBridge_p7,
+ BSD2.kuriharaComputed389,
+ BSD2.manin389,
+ BSD2.rank389,
+ BSD2.surj389,
+ Classical.choice,
+ Quot.sound]
+'BSD2.sha389_zero_16231' depends on axioms: [propext,
+ BSD2.E389,
+ BSD2.K389,
+ BSD2.ord16231_389,
+ BSD2.ordLp16231,
+ BSD2.rank389,
+ BSD2.reg16231_nz,
+ BSD2.surj389,
+ BSD2.unit16231_389,
+ Classical.choice,
+ Quot.sound]
+'BSD2.skinner_urban_implies_p2_divides_c2_Lp' depends on axioms: [propext,
+ BSD2.E389,
+ BSD2.K389,
+ BSD2.ord32667367_389,
+ BSD2.ordReg32667367,
+ BSD2.ramMult389,
+ BSD2.rank389,
+ BSD2.reg32667367_nz,
+ BSD2.surj389,
+ Classical.choice,
+ Quot.sound]
+'BSD2.skinner_urban_p2_leading_if_shaFin' depends on axioms: [propext,
+ BSD2.E389,
+ BSD2.K389,
+ BSD2.ord32667367_389,
+ BSD2.ordReg32667367,
+ BSD2.ramMult389,
+ BSD2.rank389,
+ BSD2.reg32667367_nz,
+ BSD2.surj389,
+ Classical.choice,
+ Quot.sound]
+'BSD2.sha389_zero_all_below_48859' depends on axioms: [propext,
+ BSD2.E389,
+ BSD2.K389,
+ BSD2.excludedSettled389,
+ BSD2.l3Bridge389,
+ BSD2.ord16231_389,
+ BSD2.ordLp16231,
+ BSD2.rank389,
+ BSD2.reg16231_nz,
+ BSD2.sha2_389,
+ BSD2.steinWuthrich389,
+ BSD2.supersingBridge_p107,
+ BSD2.surj389,
+ BSD2.unit16231_389,
+ Classical.choice,
+ Quot.sound]
+'BSD2.sha389_zero_all_below_50000' depends on axioms: [propext,
+ BSD2.E389,
+ BSD2.K389,
+ BSD2.excludedSettled389,
+ BSD2.l3Bridge389,
+ BSD2.ord16231_389,
+ BSD2.ordLp16231,
+ BSD2.ordinary50kSettled389,
+ BSD2.rank389,
+ BSD2.reg16231_nz,
+ BSD2.sha2_389,
+ BSD2.steinWuthrich389,
+ BSD2.supersingBridge_p107,
+ BSD2.surj389,
+ BSD2.unit16231_389,
+ Classical.choice,
+ Quot.sound]
+'BSD2.e389_satisfies_section6' depends on axioms: [BSD2.E389,
+ BSD2.K389,
+ BSD2.Kim389,
+ BSD2.excludedSettled389,
+ BSD2.kuriharaBridge_p5,
+ BSD2.kuriharaBridge_p7,
+ BSD2.kuriharaComputed389,
+ BSD2.l3Bridge389,
+ BSD2.manin389,
+ BSD2.ord16231_389,
+ BSD2.ord32667367_389,
+ BSD2.ordLp16231,
+ BSD2.ordReg32667367,
+ BSD2.ordinary50kSettled389,
+ BSD2.ramMult389,
+ BSD2.rank389,
+ BSD2.reg16231_nz,
+ BSD2.reg32667367_nz,
+ BSD2.sha2_389,
+ BSD2.steinWuthrich389,
+ BSD2.supersingBridge_p107,
+ BSD2.surj389,
+ BSD2.unit16231_389]
+'BSD2.section6_axioms_consistent' does not depend on any axioms
+'BSD2.section6_axioms_independent_of_shaFinite' depends on axioms: [propext, Classical.choice, Quot.sound]

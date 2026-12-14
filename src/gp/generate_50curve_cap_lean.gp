@@ -2,7 +2,7 @@
    generate_50curve_cap_lean.gp
    --------------------------------------------------------------------------
    Phase IV Deterministic Certificate Generator (PARI/GP 2.15.4 -> Lean 4):
-   Emits `/home/antigravity/bsd_rank2_lab/lean_formalization/BSDRank2/AnalyticCAP50Census.lean`
+   Emits `lean_formalization/BSDRank2/AnalyticCAP50Census.lean`
    containing:
      1. 7 Multi-Rank Flagship `PadicRegulatorCert`s (Ranks 2..5) +
         complete analytic + p-adic Sha4 bundle for {194040co6, 194766c4, 226005g3}.
@@ -20,7 +20,7 @@
 default(parisizemax, 1024000000);
 default(realprecision, 115);
 
-OUT = "/home/antigravity/bsd_rank2_lab/lean_formalization/BSDRank2/AnalyticCAP50Census.lean";
+OUT = "lean_formalization/BSDRank2/AnalyticCAP50Census.lean";
 FD = 0;
 
 w(s) = filewrite1(FD, s);

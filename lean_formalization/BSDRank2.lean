@@ -23,8 +23,9 @@ import BSDRank2.AnalyticCAP50Census
 import BSDRank2.WeierstrassHeckeCAP
 import BSDRank2.Rank3QuadratureMTTCAP
 import BSDRank2.Rank3Weierstrass20Census
+import BSDRank2.PrimeConductorAtlasCAP
 
--- Kernel Axiom Audit for all 116 Headline Theorems:
+-- Kernel Axiom Audit for all 125+ Headline Theorems across Phases I–VI:
 #print axioms BSDRank2.rank2_pinch_forces_semisimple_and_exact_corank
 #print axioms BSDRank2.kato_unit_ratio_kills_sha
 #print axioms BSDRank2.exact_finite_sha_order_from_padic_excess
@@ -74,7 +75,7 @@ import BSDRank2.Rank3Weierstrass20Census
 #print axioms BSDRank2.complete_bsd_arbitrary_rank_resolution
 #print axioms BSDRank2.valid_matrix_bezout_cert_implies_divisible
 #print axioms BSDRank2.curve_19047851a1_rank5_wedge_certified
--- Phase III Analytic CAP & Explicit BDP/MTT Theorems (50..80):
+-- Phase III Analytic CAP & Explicit BDP/MTT Theorems:
 #print axioms BSDRank2.upperTri_exact_solve
 #print axioms BSDRank2.quadForm_abs_bound
 #print axioms BSDRank2.precond_height_pos_def
@@ -87,7 +88,8 @@ import BSDRank2.Rank3Weierstrass20Census
 #print axioms BSDRank2.valid_mtt_cert_closes_bridge_I
 #print axioms BSDRank2.valid_waldspurger_cert_nonzero
 #print axioms BSDRank2.certified_cap_chain_closes_bsd_rank2
-#print axioms BSDRank2.explicit_389a1_bsd_rank2_closed_under_castella_stark
+#print axioms BSDRank2.certified_389a1_heegner_splits_kernel
+#print axioms BSDRank2.consistency_389a1_schema_satisfiable
 #print axioms BSDRank2.certHeight_389a1_pos_def
 #print axioms BSDRank2.certHeight_194040co6_pos_def
 #print axioms BSDRank2.certHeight_194766c4_pos_def
@@ -105,8 +107,10 @@ import BSDRank2.Rank3Weierstrass20Census
 #print axioms BSDRank2.certMTT_389a1_valid
 #print axioms BSDRank2.certWaldspurger_389a1_pos5_valid
 #print axioms BSDRank2.certWaldspurger_389a1_neg51_valid
-#print axioms BSDRank2.certified_389a1_complete_bsd_cap
--- Phase IV Exact Quadrature, p-adic Regulator CAP & 50-Curve Census (81..96):
+#print axioms BSDRank2.certified_389a1_analytic_cap_kernel
+#print axioms BSDRank2.certified_389a1_complete_bsd_cap_conditional
+#print axioms BSDRank2.consistency_389a1_complete_bsd_cap_schema
+-- Phase IV Exact Quadrature, p-adic Regulator CAP & 50-Curve Census:
 #print axioms BSDRank2.peano_trapezoid_panel_identity
 #print axioms BSDRank2.six_mul_peano_weight_sum
 #print axioms BSDRank2.panel_trapezoid_abs_error_bound
@@ -123,6 +127,7 @@ import BSDRank2.Rank3Weierstrass20Census
 #print axioms BSDRank2.all_50_rank2_lavrik_l2_nonzero_certified
 #print axioms BSDRank2.all_12_rank2_mtt_bridge_I_certified
 #print axioms BSDRank2.nontrivial_sha_padic_excess_family_certified
+-- Phase V Weierstrass-to-Hecke, E(F_l) Wedge & 20-Curve Rank-3 Census:
 #print axioms BSDRank2.valid_rat_point_satisfies_scaled_weierstrass
 #print axioms BSDRank2.valid_qr_prime_cert_iff_square_mod
 #print axioms BSDRank2.completing_square_weierstrass_bijection_mod_odd
@@ -143,3 +148,14 @@ import BSDRank2.Rank3Weierstrass20Census
 #print axioms BSDRank2.all_50_rank2_hecke_from_weierstrass_certified
 #print axioms BSDRank2.all_50_rank2_weierstrass_wedge_certified
 #print axioms BSDRank2.high_rank_and_sha4_weierstrass_hecke_wedge_certified
+-- Phase VI Unified Prime-Conductor Atlas, Degenerate Regulators & Deep 389a1 Bridge:
+#print axioms BSDRank2.all_7_prime_conductors_lt1000_prime
+#print axioms BSDRank2.prime_conductor_8_census_heights_valid
+#print axioms BSDRank2.prime_conductor_8_census_padic_regs_valid
+#print axioms BSDRank2.prime_conductor_8_census_lavrik_valid
+#print axioms BSDRank2.prime_conductor_8_census_weierstrass_wedge_valid
+#print axioms BSDRank2.prime_conductor_8_census_hecke_valid
+#print axioms BSDRank2.all_9_settled_degenerate_ordinary_regs_certified
+#print axioms BSDRank2.double_zero_709a1_p7_nonsingular
+#print axioms BSDRank2.all_11_exceptional_atlas_entries_consistent
+#print axioms BSDRank2.phase_vi_atlas_and_deep_389a1_kernel_certified

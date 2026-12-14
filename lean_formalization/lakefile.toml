@@ -1,9 +1,18 @@
 name = "BSDRank2"
-version = "4.0.0"
-defaultTargets = ["bsdrank2"]
+version = "5.0.0"
+defaultTargets = ["bsdrank2", "Audit"]
+
+[[lean_lib]]
+name = "BSD2"
 
 [[lean_lib]]
 name = "BSDRank2"
+
+[[lean_lib]]
+name = "Audit"
+
+[[lean_lib]]
+name = "OpenConjecture"
 
 [[lean_exe]]
 name = "bsdrank2"

@@ -1,0 +1,17 @@
+   realprecision = 231 significant digits (220 digits displayed)
+=== 1. Exact Algebraic Identities in F_5 = Q[x]/(x^5 - 19*x^2 + 38*x - 95) and H_19^(5) = F_5(sqrt(-7)) ===
+Defining polynomial T_5(x) : x^5 - 19*x^2 + 38*x - 95
+Field discriminant disc(F5): [7, 2; 19, 4] = 7^2 * 19^4
+Exact Weierstrass check on 389a1 in H_19^(5): 1
+Exact cyclic K-automorphism check T_5(sigma(x)) == 0: 1
+
+=== 2. 220-Digit Analytic Agreement Across All 5 Conjugate CM Points ===
+Max |P_analytic - P_algebraic| across all 5 conjugates r = 0..4: 4.876725274459841192 E-226
+
+=== 3. Exact Non-5-Divisibility Proof of P_19^Kol in E(H_19^(5)) via Split Prime q = 809 ===
+Split prime q = 809 (#E(F_q) = 800 = 5 * 160, sqrt(-7) mod q = 301, root r_0 = 520)
+Conjugate points U_0..U_4 mod 809 = [[609, 277], [588, 255], [55, 148], [264, 411], [476, 648]]
+Trace check U_0 + U_1 + U_2 + U_3 + U_4 == O in E(F_809): 1
+P_19^Kol = sum_{r=1}^4 r*U_r mod 809  = [503, 262]
+[160] * P_19^Kol mod 809              = [126, 472] != O  (exact 5-torsion test = 1)
+CONCLUSION: P_19^Kol not in 5*E(H_19^(5)) => kappa_19^Heeg != 0 in H^1(Q, E[5]) => d^(1)(kappa^Heeg) = 0!

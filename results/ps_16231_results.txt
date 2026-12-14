@@ -1,0 +1,27 @@
+[p=16231] Built 6330480 cosets and m0_tab in 2.52 s
+[p=16231] Peeling reduced 6330480 cosets -> 527544 seed roots (1055076 triangle steps) in 3.68 s
+[p=16231] Evaluated seeds [0, 135000) (135000 computed) in 396.75 s -> saved ps_seeds_16231.bin
+[p=16231] Checkpoint partial run complete: 392544 / 527544 seeds remaining.
+[p=16231] Built 6330480 cosets and m0_tab in 2.53 s
+[p=16231] Peeling reduced 6330480 cosets -> 527544 seed roots (1055076 triangle steps) in 3.63 s
+[p=16231] Evaluated seeds [135000, 270000) (135000 computed) in 397.61 s -> saved ps_seeds_16231.bin
+[p=16231] Checkpoint partial run complete: 257544 / 527544 seeds remaining.
+[p=16231] Built 6330480 cosets and m0_tab in 2.49 s
+[p=16231] Peeling reduced 6330480 cosets -> 527544 seed roots (1055076 triangle steps) in 3.71 s
+[p=16231] Evaluated seeds [270000, 405000) (135000 computed) in 394.06 s -> saved ps_seeds_16231.bin
+[p=16231] Checkpoint partial run complete: 122544 / 527544 seeds remaining.
+[p=16231] Built 6330480 cosets and m0_tab in 2.53 s
+[p=16231] Peeling reduced 6330480 cosets -> 527544 seed roots (1055076 triangle steps) in 3.64 s
+[p=16231] Evaluated seeds [405000, 527543) (122543 computed) in 357.18 s -> saved ps_seeds_16231.bin
+[p=16231] Checkpoint partial run complete: 1 / 527544 seeds remaining.
+[p=16231] Built 6330480 cosets and m0_tab in 2.53 s
+[p=16231] Peeling reduced 6330480 cosets -> 527544 seed roots (1055076 triangle steps) in 3.88 s
+[p=16231] Evaluated seeds [0, 527544) (1 computed) in 0.01 s -> saved ps_seeds_16231.bin
+[p=16231] Self-check on 200 cosets across full table: 0 errors!
+[p=16231] Built 6330480 cosets and m0_tab in 2.54 s
+[p=16231] Peeling reduced 6330480 cosets -> 527544 seed roots (1055076 triangle steps) in 3.17 s
+[p=16231] Self-check on 200 cosets across full table: 0 errors!
+[p=16231] c in [1, 8116) RESULT (347.85 s): L_p(E, T) mod (p^2=263445361, T^3):
+  c0 mod p^2 = 0
+  c1 mod p^2 = 0
+  c2 mod p^2 = 154746354  (= 0 + 9534 * 16231)

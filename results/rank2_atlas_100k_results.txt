@@ -1,0 +1,35 @@
+=== 1. Cross-Check of Universal Katz-Ramanujan + Formal-Group p^3 Formula vs PARI ===
+  389a1  p=16231: e2= 4150, c3_fast= 1930, c3_pari= 1930  [match=1]
+  433a1  p=   13: e2=    5, c3_fast=    1, c3_pari=    1  [match=1]
+  709a1  p=    5: e2=    3, c3_fast=    3, c3_pari=    3  [match=1]
+  709a1  p=    7: e2=    3, c3_fast=    0, c3_pari=    0  [match=1]
+  997c1  p=   37: e2=   33, c3_fast=   32, c3_pari=   32  [match=1]
+  997c1  p=  811: e2=  639, c3_fast=  591, c3_pari=  591  [match=1]
+
+=== 2. Complete Scan of All 8 Prime-Conductor Rank-2 Curves (N < 1000) Over 5 <= p <= 100,000 ===
+389a1  (N=389, #iso=1, |Sha|_an=1.000000000000): #ss(<100k)=28, #anom(<100k)= 9
+   Exceptional p=16231 (a_p= 128): e2 mod p =  4150, Reg_p/p^3 mod p =  1930  ==> ord_p(Reg_p) = 3, 16231^1 | c_2(L_p(E,T)) UNCONDITIONAL (and | L_p^*(0) if Sha[p^oo] finite)!
+433a1  (N=433, #iso=1, |Sha|_an=1.000000000000): #ss(<100k)=36, #anom(<100k)=14
+   Exceptional p=   13 (a_p=  -5): e2 mod p =     5, Reg_p/p^3 mod p =     1  ==> ord_p(Reg_p) = 3, 13^1 | c_2(L_p(E,T)) UNCONDITIONAL (and | L_p^*(0) if Sha[p^oo] finite)!
+   Exceptional p=78467 (a_p=-424): e2 mod p = 16799, Reg_p/p^3 mod p = 42477  ==> ord_p(Reg_p) = 3, 78467^1 | c_2(L_p(E,T)) UNCONDITIONAL (and | L_p^*(0) if Sha[p^oo] finite)!
+563a1  (N=563, #iso=1, |Sha|_an=1.000000000000): #ss(<100k)=30, #anom(<100k)=11
+   Exceptional p= 4723 (a_p=  70): e2 mod p =  1744, Reg_p/p^3 mod p =   808  ==> ord_p(Reg_p) = 3, 4723^1 | c_2(L_p(E,T)) UNCONDITIONAL (and | L_p^*(0) if Sha[p^oo] finite)!
+   Exceptional p=15773 (a_p=-113): e2 mod p = 13064, Reg_p/p^3 mod p = 10760  ==> ord_p(Reg_p) = 3, 15773^1 | c_2(L_p(E,T)) UNCONDITIONAL (and | L_p^*(0) if Sha[p^oo] finite)!
+571b1  (N=571, #iso=1, |Sha|_an=1.000000000000): #ss(<100k)=36, #anom(<100k)=16
+   Exceptional p= 4211 (a_p=-105): e2 mod p =  3172, Reg_p/p^3 mod p =  2708  ==> ord_p(Reg_p) = 3, 4211^1 | c_2(L_p(E,T)) UNCONDITIONAL (and | L_p^*(0) if Sha[p^oo] finite)!
+643a1  (N=643, #iso=1, |Sha|_an=1.000000000000): #ss(<100k)=35, #anom(<100k)=16
+   Exceptional p=91513 (a_p= 226): e2 mod p = 82687, Reg_p/p^3 mod p = 42861  ==> ord_p(Reg_p) = 3, 91513^1 | c_2(L_p(E,T)) UNCONDITIONAL (and | L_p^*(0) if Sha[p^oo] finite)!
+709a1  (N=709, #iso=1, |Sha|_an=1.000000000000): #ss(<100k)=35, #anom(<100k)= 8
+   Exceptional p=    5 (a_p=  -3): e2 mod p =     3, Reg_p/p^3 mod p =     3  ==> ord_p(Reg_p) = 3, 5^1 | c_2(L_p(E,T)) UNCONDITIONAL (and | L_p^*(0) if Sha[p^oo] finite)!
+   Exceptional p=    7 (a_p=  -4): e2 mod p =     3, Reg_p/p^3 mod p =     0  ==> ord_p(Reg_p) = 4, 7^2 | c_2(L_p(E,T)) UNCONDITIONAL (and | L_p^*(0) if Sha[p^oo] finite)!
+997b1  (N=997, #iso=1, |Sha|_an=1.000000000000): #ss(<100k)=29, #anom(<100k)=17
+   Exceptional ordinary primes < 100,000: NONE (0 exceptions)
+997c1  (N=997, #iso=1, |Sha|_an=1.000000000000): #ss(<100k)=31, #anom(<100k)=14
+   Exceptional p=   37 (a_p=   4): e2 mod p =    33, Reg_p/p^3 mod p =    32  ==> ord_p(Reg_p) = 3, 37^1 | c_2(L_p(E,T)) UNCONDITIONAL (and | L_p^*(0) if Sha[p^oo] finite)!
+   Exceptional p=  811 (a_p=  -8): e2 mod p =   639, Reg_p/p^3 mod p =   591  ==> ord_p(Reg_p) = 3, 811^1 | c_2(L_p(E,T)) UNCONDITIONAL (and | L_p^*(0) if Sha[p^oo] finite)!
+
+=== 3. Double-Degenerate 709a1 (ord_7(Reg_7) = 4) & Path B Kurihara Resolutions ===
+  [563a1, p= 5, m=10==0 mod 5, ord_5(Reg_5)=1] Kurihara (151,  251) => delta_37901   mod  5 = 3 != 0 ==> Sha(563a1/Q)[5^oo] = 0
+  [709a1, p= 5, ord_5(Reg_5)=3]                Kurihara ( 71,  101) => delta_7171    mod  5 = 3 != 0 ==> Sha(709a1/Q)[5^oo] = 0
+  [709a1, p= 7, ord_7(Reg_7)=4 DOUBLE ZERO!]   Kurihara ( 43,  757) => delta_32551   mod  7 = 4 != 0 ==> Sha(709a1/Q)[7^oo] = 0
+  [433a1, p=13, ord_13(Reg_13)=3]              Kurihara (2081,3433) => delta_7144073 mod 13 = 3 != 0 ==> Sha(433a1/Q)[13^oo] = 0

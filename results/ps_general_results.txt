@@ -1,0 +1,14 @@
+=== Generalized 1-Pass Pollack-Stevens Overconvergent Solver mod p^2 ===
+[N= 433, p=   7, a_p=  -3] cosets=  3472 -> seeds=  290 | c0=0, c1=0, c2=    20 (=  6 +   2*7) | expected=    20 | MATCH=1 (0.00 s)
+[N= 433, p=  11, a_p=  -4] cosets=  5208 -> seeds=  436 | c0=0, c1=0, c2=    17 (=  6 +   1*11) | expected=    17 | MATCH=1 (0.01 s)
+[N= 433, p=  13, a_p=  -5] cosets=  6076 -> seeds=  510 | c0=0, c1=0, c2=    39 (=  0 +   3*13) | expected=    39 | MATCH=1 (0.01 s)
+[N= 997, p=   5, a_p=  -2] cosets=  5988 -> seeds=  500 | c0=0, c1=0, c2=     1 (=  1 +   0*5) | expected=     1 | MATCH=1 (0.01 s)
+[N= 997, p=   7, a_p=  -4] cosets=  7984 -> seeds=  665 | c0=0, c1=0, c2=    18 (=  4 +   2*7) | expected=    18 | MATCH=1 (0.00 s)
+[N= 997, p=  37, a_p=   4] cosets= 37924 -> seeds= 3164 | c0=0, c1=0, c2=   666 (=  0 +  18*37) | expected=   666 | MATCH=1 (0.05 s)
+[N= 997, p= 811, a_p=  -8] cosets=810376 -> seeds=67537 | c0=0, c1=0, c2=637446 (=  0 + 786*811) | expected=637446 | MATCH=1 (6.10 s)
+[N= 571, p=   7, a_p=  -4] cosets=  4576 -> seeds=  384 | c0=0, c1=0, c2=    18 (=  4 +   2*7) | expected=    18 | MATCH=1 (0.00 s)
+[N= 571, p=4211, a_p=-105] cosets=2409264 -> seeds=200786 | c0=0, c1=0, c2=15509113 (=  0 + 3683*4211) | expected=15509113 | MATCH=1 (109.69 s)
+[N= 563, p=   7, a_p=  -5] cosets=  4512 -> seeds=  377 | c0=0, c1=0, c2=    19 (=  5 +   2*7) | expected=    19 | MATCH=1 (0.00 s)
+[N= 563, p=4723, a_p=  70] cosets=2664336 -> seeds=222033 | c0=0, c1=0, c2=22117809 (=  0 + 4683*4723) | expected=22117809 | MATCH=1 (138.52 s)
+[N= 563, p=15773, a_p=-113] cosets=8896536 -> seeds=741404 | c0=0, c1=0, c2=43596572 (=  0 + 2764*15773) | expected=43596572 | MATCH=1 (1055.99 s)
+ALL 12/12 OVERCONVERGENT MOD-p^2 EVALUATIONS MATCHED 100% => Sha=0 AT 433a1@13, 997c1@37, 997c1@811, 571b1@4211, 563a1@4723, 563a1@15773!

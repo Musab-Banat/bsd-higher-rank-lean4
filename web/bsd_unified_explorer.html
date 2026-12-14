@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مختبر BSD للرتب العليا والأطلس غير المعقد v5.0.0 | Lean 4.36</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-3 sm:p-5 m-0">
+  <div class="max-w-7xl mx-auto space-y-4 min-w-0">
+
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div class="space-y-1 min-w-0">
+          <div class="text-xs font-mono text-[var(--muted-foreground)]" dir="ltr">
+            Musab-Banat/bsd-higher-rank-lean4 · v5.0.0 (Phase VI) · Lean 4.36.0 + C++17 + PARI/GP 2.15.4
+          </div>
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight">
+            المستكشف الموحّد لحدسية بيرتش وسوينرتون-داير للرتب العليا (Non-CM Atlas + Weierstrass CAP 2–5)
+          </h1>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            الباحث: مصعب بنات (Mus'ab Banat — Independent Researcher · ORCID: <span class="font-mono" dir="ltr">0000-0001-9132-3849</span> · <span class="font-mono" dir="ltr">mossab748@gmail.com</span>)
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2 text-xs font-mono shrink-0" dir="ltr">
+          <span class="px-2.5 py-1 rounded-md bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">
+            35 Lean Files · 0 ofReduceBool
+          </span>
+          <span class="px-2.5 py-1 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">
+            4-Tier TCB Audited
+          </span>
+        </div>
+      </div>
+
+      <!-- KPI Strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 pt-2 border-t border-[var(--card-border)] text-xs">
+        <div class="p-2.5 rounded-lg bg-[var(--secondary)] border border-[var(--border)]">
+          <div class="text-[var(--muted-foreground)]">تغطية 389a1 (&lt; 50k)</div>
+          <div class="font-mono font-bold text-sm mt-0.5" dir="ltr">5,133 / 5,133</div>
+          <div class="text-[var(--muted-foreground)]">+ 28 SS (&lt;100k)</div>
+        </div>
+        <div class="p-2.5 rounded-lg bg-[var(--secondary)] border border-[var(--border)]">
+          <div class="text-[var(--muted-foreground)]">مسح 389a1 (≤ 62M)</div>
+          <div class="font-mono font-bold text-sm mt-0.5" dir="ltr">p₂ = 32,667,367</div>
+          <div class="text-[var(--muted-foreground)]">195 شاذ (0 تدهور)</div>
+        </div>
+        <div class="p-2.5 rounded-lg bg-[var(--secondary)] border border-[var(--border)]">
+          <div class="text-[var(--muted-foreground)]">الأطلس الأولي (&lt;100k)</div>
+          <div class="font-mono font-bold text-sm mt-0.5" dir="ltr">9 / 11 Settled</div>
+          <div class="text-[var(--muted-foreground)]">incl. 709a1@7 (v=4)</div>
+        </div>
+        <div class="p-2.5 rounded-lg bg-[var(--secondary)] border border-[var(--border)]">
+          <div class="text-[var(--muted-foreground)]">تعداد فايرشتراس (CAP)</div>
+          <div class="font-mono font-bold text-sm mt-0.5" dir="ltr">75 / 75 Curves</div>
+          <div class="text-[var(--muted-foreground)]">50 R2 + 20 R3 + 5 Flags</div>
+        </div>
+        <div class="p-2.5 rounded-lg bg-[var(--secondary)] border border-[var(--border)]">
+          <div class="text-[var(--muted-foreground)]">تدقيق نواة Lean 4</div>
+          <div class="font-mono font-bold text-sm mt-0.5" dir="ltr">68 Audited</div>
+          <div class="text-[var(--muted-foreground)]">1 isolated sorry (T4)</div>
+        </div>
+        <div class="p-2.5 rounded-lg bg-[var(--secondary)] border border-[var(--border)]">
+          <div class="text-[var(--muted-foreground)]">تقاطع أدبيات 2026</div>
+          <div class="font-mono font-bold text-sm mt-0.5" dir="ltr">0 Scooping</div>
+          <div class="text-[var(--muted-foreground)]">2026 preprints CM-only</div>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="flex gap-2 overflow-x-auto whitespace-nowrap pt-2 border-t border-[var(--card-border)] pb-1">
+        <button onclick="switchTab('deep389')" id="btn-deep389" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] transition">
+          1. المنحنى 389a1 (50k / 62M / P₁₉ᴷᵒˡ)
+        </button>
+        <button onclick="switchTab('atlas')" id="btn-atlas" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] transition">
+          2. أطلس النواقل الأولية (&lt; 100k)
+        </button>
+        <button onclick="switchTab('tcb')" id="btn-tcb" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] transition">
+          3. بنية الثقة الرباعية (4-Tier TCB)
+        </button>
+        <button onclick="switchTab('multirank')" id="btn-multirank" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] transition">
+          4. المثلث الإسقاطي والرتب 2–5 (#Ш=4)
+        </button>
+        <button onclick="switchTab('lit')" id="btn-lit" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] transition">
+          5. مقارنة سباق 2026 (CM vs Non-CM)
+        </button>
+      </nav>
+    </header>
+
+    <!-- TAB 1: Deep 389a1 & P_19^Kol -->
+    <section id="tab-deep389" class="space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <!-- Left: Class breakdown + p2 -->
+        <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 min-w-0">
+          <h2 class="text-sm font-bold pb-2 border-b border-[var(--card-border)]">
+            التحقق الكامل للمنحنى غير المعقد الأصغر 389a1 ([0,1,1,-2,0], Δ = 389)
+          </h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+            <div class="p-3 rounded-lg bg-[var(--secondary)] border border-[var(--border)] space-y-1">
+              <div class="font-semibold">الأوليات العادية الجيدة &lt; 50,000 (عدا p₁)</div>
+              <div class="font-mono" dir="ltr">5,101 primes · [48859..50000) = 109 primes</div>
+              <div class="text-[var(--muted-foreground)]">ord_p(Reg_p) = 2 و c₂(L_p) ≢ 0 (mod p) · #Ш_an ≡ 1</div>
+            </div>
+            <div class="p-3 rounded-lg bg-[var(--secondary)] border border-[var(--border)] space-y-1">
+              <div class="font-semibold">الأوليات فائقة التفرد (a_p = 0) &lt; 100,000</div>
+              <div class="font-mono" dir="ltr">28 / 28 primes (107 .. 94,343)</div>
+              <div class="text-[var(--muted-foreground)]">Pollack L_p⁺: c₀=0, c₁≡0, -c₂⁺ ≡ Reg_γ[w_E] ≠ 0</div>
+            </div>
+            <div class="p-3 rounded-lg bg-[var(--secondary)] border border-[var(--border)] space-y-1">
+              <div class="font-semibold">الأولي المتدهور الأول p₁ = 16,231 (a_p = 128)</div>
+              <div class="font-mono" dir="ltr">c₂ ≡ 154,746,354 = 9,534·16231 (mod p₁²)</div>
+              <div class="text-[var(--muted-foreground)]">حل Pollack–Stevens أحادي التمرير (6.33M ← 527k جذور)</div>
+            </div>
+            <div class="p-3 rounded-lg bg-[var(--secondary)] border border-[var(--border)] space-y-1">
+              <div class="font-semibold">الأولي المتدهور الثاني p₂ = 32,667,367 (≤ 62M)</div>
+              <div class="font-mono" dir="ltr">e₂ ≡ 5,365,795 | Reg_p₂ = 20,362,221·p₂³ + O(p₂⁴)</div>
+              <div class="text-[var(--muted-foreground)]">برهان غير مشروط mod p₂³ عبر E'=[2,-3,3,-4,0] في Lean</div>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-lg bg-[var(--secondary)] border border-[var(--border)] space-y-2 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-semibold">جداول الأوليات الشاذة والرديئة والمقيمة بالثلاثي:</span>
+              <span class="font-mono text-[var(--muted-foreground)]" dir="ltr">195 Anomalous [5..62M]: 0 degeneracies</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 font-mono" dir="ltr">
+              <div class="p-2 rounded bg-[var(--card)] border border-[var(--card-border)]">
+                <div class="font-semibold">p = 3 (ordinary, a₃=-2)</div>
+                <div class="text-[var(--muted-foreground)]">L₃* = ε₃Reg = 2+2·3+2·3²+3³</div>
+              </div>
+              <div class="p-2 rounded bg-[var(--card)] border border-[var(--card-border)]">
+                <div class="font-semibold">p = 389 (split mult.)</div>
+                <div class="text-[var(--muted-foreground)]">P₂ ≡ 355·T³ (mod 389,T⁴)</div>
+              </div>
+              <div class="p-2 rounded bg-[var(--card)] border border-[var(--card-border)]">
+                <div class="font-semibold">p = 859..61,759,601</div>
+                <div class="text-[var(--muted-foreground)]">195 anomalous, ord_p(Reg)=0</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: P_19^Kol & Supersingular sample -->
+        <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 min-w-0">
+          <h2 class="text-sm font-bold pb-2 border-b border-[var(--card-border)]">
+            نقطة كوليفاجين الصريحة P₁₉ᴷᵒˡ (D = -7, ℓ = 19, p = 5)
+          </h2>
+          <div class="p-3 rounded-lg bg-[var(--secondary)] border border-[var(--border)] space-y-1.5 text-xs font-mono" dir="ltr">
+            <div><span class="font-semibold">Quintic T₅(x):</span> x⁵ - 19x² + 38x - 95</div>
+            <div><span class="font-semibold">disc(F₅):</span> 7² · 19⁴ | Twist: 63·d_X³ = 2375·d_W²</div>
+            <div class="text-[var(--muted-foreground)] break-all">d_X = 434768396257265 · d_W = 1476472691106558676923</div>
+            <div><span class="font-semibold">Split q = 809:</span> #E(𝔽₈₀₉) = 800 = 5 · 160</div>
+            <div>[160]·P₁₉^Kol ≡ (126, 472) ≠ O ⇒ d^(1)(κ^Heeg) = 0 ✓</div>
+            <div class="text-[var(--muted-foreground)]">Kernel: BSD2.kolyvagin_d7_p5_l19_kernel_certified</div>
+          </div>
+
+          <div class="space-y-1.5 text-xs">
+            <div class="font-semibold">عينة من أوليات 389a1 فائقة التفرّد (الـ 28 كاملةً &lt; 100k):</div>
+            <div class="overflow-x-auto max-h-44 overflow-y-auto border border-[var(--border)] rounded-lg">
+              <table class="w-full text-xs text-left font-mono border-collapse" dir="ltr">
+                <thead class="bg-[var(--secondary)] text-[var(--muted-foreground)]">
+                  <tr><th class="py-1.5 px-2">p</th><th class="py-1.5 px-2">-c₂⁺ = Reg_w</th><th class="py-1.5 px-2">#Ш_an</th></tr>
+                </thead>
+                <tbody id="ssTableBody" class="divide-y divide-[var(--card-border)]"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: 8 Prime-Conductor Atlas -->
+    <section id="tab-atlas" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-2 border-b border-[var(--card-border)]">
+          <div>
+            <h2 class="text-sm font-bold">سجل التدهورات الأحد عشر (&lt; 100,000) عبر المنحنيات الثمانية ذات الناقل الأولي N &lt; 1,000</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">تشمل جداول ℙ¹(𝔽_N) المدققة (8/8 المطابقة مع mspadicseries) + 9/11 شهادة PadicRegulatorCert في نواة Lean 4</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="filterAtlas('all')" id="atl-all" class="px-2.5 py-1 rounded text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">الكل (11)</button>
+            <button onclick="filterAtlas('settled')" id="atl-settled" class="px-2.5 py-1 rounded text-xs bg-[var(--secondary)] text-[var(--secondary-foreground)]">مُسوّاة في النواة (9)</button>
+            <button onclick="filterAtlas('queued')" id="atl-queued" class="px-2.5 py-1 rounded text-xs bg-[var(--secondary)] text-[var(--secondary-foreground)]">مجدولة ps_general (2)</button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left font-mono border-collapse" dir="ltr">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-2 px-2">Curve (N)</th>
+                <th class="py-2 px-2">p</th>
+                <th class="py-2 px-2">a_p</th>
+                <th class="py-2 px-2">v = ord_p(Reg)</th>
+                <th class="py-2 px-2">e₂ mod p</th>
+                <th class="py-2 px-2">Reg/p^v mod p</th>
+                <th class="py-2 px-2">c₂/p^(v-2) mod p</th>
+                <th class="py-2 px-2">Lean &amp; Computational Status</th>
+              </tr>
+            </thead>
+            <tbody id="atlasTableBody" class="divide-y divide-[var(--card-border)]"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: 4-Tier TCB & Lean 4 Audit -->
+    <section id="tab-tcb" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4">
+        <div class="pb-2 border-b border-[var(--card-border)]">
+          <h2 class="text-sm font-bold">هندسة الثقة الرباعية (4-Tier TCB) وفصل شهود الاتساق في v5.0.0</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            أُصلِح خلط نماذج التحقق التجريبية (True/trivial) في v4.0.0 بفصل consistencyModel_389a1 عن البراهين الحقيقية وعزل الـ sorry الوحيد في OpenConjecture.lean
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <div class="p-3.5 rounded-xl bg-[var(--secondary)] border border-[var(--border)] space-y-1.5">
+            <div class="flex justify-between items-center">
+              <span class="font-bold">Tier 1 — المبرهنات الهيكلية الخالصة</span>
+              <span class="font-mono px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--card-border)]" dir="ltr">propext, Classical.choice, Quot.sound</span>
+            </div>
+            <p class="text-[var(--muted-foreground)]">حصر إيواساوا العام، انهيار سلمر الصارم أحادي البعد، بفافيان كايلي 4×4، ومعيار بيزو الجبري للرتب 2–5.</p>
+            <div class="font-mono text-[var(--foreground)]" dir="ltr">general_rank_pinch_forces_semisimple · skew4x4_det_eq_pfaffian_sq</div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-[var(--secondary)] border border-[var(--border)] space-y-1.5">
+            <div class="flex justify-between items-center">
+              <span class="font-bold">Tier 2 — شهادات النواة البناءة (by decide)</span>
+              <span class="font-mono px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--card-border)]" dir="ltr">0 ofReduceBool</span>
+            </div>
+            <p class="text-[var(--muted-foreground)]">تربيع بيانو بلا جدول (5077a1, 389a1)، اشتقاق Hecke وزمرة E(𝔽_ℓ) لـ 75 منحنى، و9/11 PadicRegulatorCert للمنحنيات الأولية.</p>
+            <div class="font-mono text-[var(--foreground)]" dir="ltr">double_zero_709a1_p7_nonsingular · phase_vi_atlas_and_deep_389a1_kernel_certified</div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-[var(--secondary)] border border-[var(--border)] space-y-1.5">
+            <div class="flex justify-between items-center">
+              <span class="font-bold">Tier 3 — جسور الفرضيات الصريحة والاستقلال</span>
+              <span class="font-mono px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--card-border)]" dir="ltr">Explicit Hypotheses</span>
+            </div>
+            <p class="text-[var(--muted-foreground)]">تثبت Kato وSkinner–Urban وCastella/BDP ونتائج C++/GP صراحةً كمعاملات مشروطة مع برهان عدم دائرية في النواة.</p>
+            <div class="font-mono text-[var(--foreground)]" dir="ltr">certified_389a1_complete_bsd_cap_conditional · section6_axioms_independent_of_shaFinite</div>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-[var(--secondary)] border border-[var(--border)] space-y-1.5">
+            <div class="flex justify-between items-center">
+              <span class="font-bold">Tier 4 — الحدسية المفتوحة المعزولة</span>
+              <span class="font-mono px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--card-border)]" dir="ltr">OpenConjecture.lean</span>
+            </div>
+            <p class="text-[var(--muted-foreground)]">تحوي الـ sorry الوحيد في المستودع كاملاً: محدودية Ш(389a1/ℚ) الشاملة عبر جميع الأوليات معاً (تظل مفتوحة عالمياً).</p>
+            <div class="font-mono text-[var(--foreground)]" dir="ltr">theorem sha389_finite : ShaFinite E389 := by sorry</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: Projective Triangle + Multi-Rank 2-5 + #Sha=4 -->
+    <section id="tab-multirank" class="hidden space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+        <div class="md:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 min-w-0">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)]">
+            <h2 class="text-sm font-bold">المثلث الإسقاطي 389a1: L_str ∩ L₋₁₁ ∩ L₋₁₉ = {0}</h2>
+            <div class="flex items-center gap-1.5 text-xs font-mono" dir="ltr">
+              <button onclick="setMod(5)" id="m-5" class="px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--secondary)]">mod 5</button>
+              <button onclick="setMod(25)" id="m-25" class="px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--secondary)]">mod 25</button>
+              <button onclick="setMod(125)" id="m-125" class="px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">mod 125</button>
+            </div>
+          </div>
+          <div class="w-full overflow-x-auto flex justify-center">
+            <canvas id="triCanvas" width="420" height="270" class="max-w-full rounded-lg border border-[var(--card-border)]"></canvas>
+          </div>
+          <div id="triReadout" class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs font-mono" dir="ltr"></div>
+        </div>
+
+        <div class="md:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 min-w-0">
+          <h2 class="text-sm font-bold pb-2 border-b border-[var(--card-border)]">أعلام الرتب 2–5 ومنحنيات #Ш = 4</h2>
+          <div class="space-y-2 text-xs font-mono" dir="ltr">
+            <div class="p-2.5 rounded-lg bg-[var(--secondary)] border border-[var(--border)]">
+              <div class="font-semibold">Rank 2 (#Ш[2]=4): 194040co6, 194766c4, 226005g3</div>
+              <div class="text-[var(--muted-foreground)]">dim Sel₂ = 5 = 2 + 1 + 2 · Lavrik M≤340 · Hecke ✓</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--secondary)] border border-[var(--border)]">
+              <div class="font-semibold">Rank 3 (20/20 Census): 5077a1 .. 25451a1</div>
+              <div class="text-[var(--muted-foreground)]">5077a1 Peano L'''/3! &gt; 1.70 · MTT q=625 (s₃=375) ✓</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--secondary)] border border-[var(--border)]">
+              <div class="font-semibold">Rank 4 Flagship: 234446a1 (l = 5, 13, 23, 59)</div>
+              <div class="text-[var(--muted-foreground)]">Hecke M=380 · Reg_5 ≠ 0 · 4×4 E(𝔽_ℓ) Wedge ✓</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--secondary)] border border-[var(--border)]">
+              <div class="font-semibold">Rank 5 Flagship: 19047851a1 (r = 5, 5×5 E(𝔽_ℓ))</div>
+              <div class="text-[var(--muted-foreground)]">U·M = I₅ + 5Q · Lavrik M=2800 · Reg = 14.7905 ✓</div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-[var(--secondary)] border border-[var(--border)]">
+              <div class="font-semibold">p-adic Excess #Ш[p^∞]=p²: 182b3, 448c5, 1058d1</div>
+              <div class="text-[var(--muted-foreground)]">v₃ = 2 (#Ш=9) and v₅ = 2 (#Ш=25) Kernel-Verified ✓</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: 2026 Literature Audit -->
+    <section id="tab-lit" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <h2 class="text-sm font-bold pb-2 border-b border-[var(--card-border)]">
+          مسح الجدة العلمية في ضوء أوراق سبتمبر–ديسمبر 2026 العالمية
+        </h2>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-right border-collapse">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-2 px-2">المرجع (2026)</th>
+                <th class="py-2 px-2">نوع المنحنيات</th>
+                <th class="py-2 px-2">النطاق الحسابي</th>
+                <th class="py-2 px-2">التحقق الرسمي (Lean 4)</th>
+                <th class="py-2 px-2">تميّز عملنا v5.0.0</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--card-border)]">
+              <tr>
+                <td class="py-2 px-2 font-mono" dir="ltr">Banwait (arXiv:2609.08431, Sept 2026)</td>
+                <td class="py-2 px-2">5 منحنيات <strong>CM</strong> برتبة 2</td>
+                <td class="py-2 px-2">عادي p &lt; 30k، p=577</td>
+                <td class="py-2 px-2">نقل التكافؤ الأول فقط (Mathlib)</td>
+                <td class="py-2 px-2">عملنا: Non-CM، p&lt;50k و 62M، 0-Mathlib CAP رتب 2–5</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-2 font-mono" dir="ltr">Calonge Fabregat (arXiv:2611.09192v1, Nov 2026)</td>
+                <td class="py-2 px-2">عائلة <strong>CM</strong> y² = x³ - Dx</td>
+                <td class="py-2 px-2">5,520 زوجاً mod p³ (مقياس كاتز)</td>
+                <td class="py-2 px-2">PARI/Sage فقط (بلا Lean)</td>
+                <td class="py-2 px-2">لا توجد وحدات إهليلجية أو مقياس كاتز في Non-CM</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-2 font-mono" dir="ltr">Chang &amp; Xiao (arXiv:2611.38422v1, Nov 2026)</td>
+                <td class="py-2 px-2">منحنى <strong>CM</strong> واحد y² = x³ + 39x</td>
+                <td class="py-2 px-2">3,245 أولياً &lt; 30k (منها 1,632 SS)</td>
+                <td class="py-2 px-2">PARI/eclib/Sage (بلا Lean)</td>
+                <td class="py-2 px-2">عملنا: 8 منحنيات Non-CM + p₂=32.67M + 709a1@7 + Lean CAP</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    let currentMod = 125;
+
+    const ssPrimes28 = [
+      [107, 43], [599, 571], [1049, 101], [2957, 205], [6661, 4828], [8263, 2367], [9397, 6095],
+      [9551, 8422], [14633, 3080], [15101, 12880], [28591, 20205], [30671, 29136], [30869, 26317], [31799, 17362],
+      [34781, 21311], [36263, 10465], [45161, 43704], [58631, 5508], [61751, 7600], [62801, 51559], [65003, 52300],
+      [66571, 2384], [66851, 14811], [75431, 55487], [79979, 33557], [88651, 67801], [90227, 27386], [94343, 76065]
+    ];
+
+    const atlas11 = [
+      { c: "389a1 (389)", p: 16231, ap: 128, v: 3, e2: 4150, reg: "1,930", c2: "9,534", settled: true, st: "Settled: ps_16231 + BSD2 + padicReg_389a1_p16231 ✓" },
+      { c: "433a1 (433)", p: 13, ap: -5, v: 3, e2: 5, reg: "1", c2: "3", settled: true, st: "Settled: ps_general + Kurihara + padicReg_433a1_p13 ✓" },
+      { c: "433a1 (433)", p: 78467, ap: -424, v: 3, e2: 16799, reg: "42,477", c2: "62,204*", settled: false, st: "Queued heavy ps_general (0 Kurihara ≤2000; c₂=4880961268)" },
+      { c: "563a1 (563)", p: 4723, ap: 70, v: 3, e2: 1744, reg: "808", c2: "4,683", settled: true, st: "Settled: ps_general mod 4723² + padicReg_563a1_p4723 ✓" },
+      { c: "563a1 (563)", p: 15773, ap: -113, v: 3, e2: 13064, reg: "10,760", c2: "2,764", settled: true, st: "Settled: ps_general mod 15773² + padicReg_563a1_p15773 ✓" },
+      { c: "571b1 (571)", p: 4211, ap: -105, v: 3, e2: 3172, reg: "2,708", c2: "3,683", settled: true, st: "Settled: ps_general mod 4211² + padicReg_571b1_p4211 ✓" },
+      { c: "643a1 (643)", p: 91513, ap: 226, v: 3, e2: 82687, reg: "42,861", c2: "13,534*", settled: false, st: "Queued heavy ps_general (0 Kurihara ≤2000; c₂=1238536942)" },
+      { c: "709a1 (709)", p: 5, ap: -3, v: 3, e2: 3, reg: "3", c2: "2", settled: true, st: "Settled: MTT q=125 + Kurihara + pCert50_11 ✓" },
+      { c: "709a1 (709)", p: 7, ap: -4, v: 4, e2: 3, reg: "1·7⁴ (v=4)", c2: "2 (mod 7²)", settled: true, st: "DOUBLE ZERO: double_zero_709a1_p7_nonsingular (precK=8) ✓" },
+      { c: "997c1 (997)", p: 37, ap: 4, v: 3, e2: 33, reg: "32", c2: "18", settled: true, st: "Settled: ps_general mod 37² + padicReg_997c1_p37 ✓" },
+      { c: "997c1 (997)", p: 811, ap: -8, v: 3, e2: 639, reg: "591", c2: "786", settled: true, st: "Settled: ps_general mod 811² + padicReg_997c1_p811 ✓" }
+    ];
+
+    function switchTab(id) {
+      ['deep389', 'atlas', 'tcb', 'multirank', 'lit'].forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('hidden', t !== id);
+        const btn = document.getElementById('btn-' + t);
+        btn.className = t === id
+          ? "px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] transition"
+          : "px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--secondary)] text-[var(--secondary-foreground)] transition";
+      });
+      if (id === 'multirank') drawTri();
+    }
+
+    function renderSS() {
+      document.getElementById('ssTableBody').innerHTML = ssPrimes28.map(r => `
+        <tr class="hover:bg-[var(--secondary)]">
+          <td class="py-1 px-2">${r[0]}</td>
+          <td class="py-1 px-2">${r[1]}</td>
+          <td class="py-1 px-2">1 (mod ${r[0]})</td>
+        </tr>
+      `).join('');
+    }
+
+    function filterAtlas(mode) {
+      ['all', 'settled', 'queued'].forEach(m => {
+        document.getElementById('atl-' + m).className = m === mode
+          ? "px-2.5 py-1 rounded text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]"
+          : "px-2.5 py-1 rounded text-xs bg-[var(--secondary)] text-[var(--secondary-foreground)]";
+      });
+      const rows = atlas11.filter(r => mode === 'all' || (mode === 'settled' ? r.settled : !r.settled));
+      document.getElementById('atlasTableBody').innerHTML = rows.map(r => `
+        <tr class="hover:bg-[var(--secondary)]">
+          <td class="py-2 px-2 font-semibold">${r.c}</td>
+          <td class="py-2 px-2">${r.p}</td>
+          <td class="py-2 px-2">${r.ap}</td>
+          <td class="py-2 px-2">${r.v}</td>
+          <td class="py-2 px-2">${r.e2}</td>
+          <td class="py-2 px-2">${r.reg}</td>
+          <td class="py-2 px-2">${r.c2}</td>
+          <td class="py-2 px-2 text-[var(--muted-foreground)]">${r.st}</td>
+        </tr>
+      `).join('');
+    }
+
+    function modPos(x, m) { return ((x % m) + m) % m; }
+    function invMod(a, m) {
+      a = modPos(a, m);
+      for (let u = 1; u < m; u++) if ((u * a) % m === 1) return u;
+      return 1;
+    }
+
+    function setMod(m) {
+      currentMod = m;
+      [5, 25, 125].forEach(v => {
+        document.getElementById('m-' + v).className = v === m
+          ? "px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold"
+          : "px-2 py-0.5 rounded border border-[var(--border)] bg-[var(--secondary)]";
+      });
+      drawTri();
+    }
+
+    function drawTri() {
+      const m = currentMod;
+      const s1 = modPos(102, m), s2 = modPos(11, m);
+      const a11 = modPos(16, m), a12 = modPos(6, m);
+      const a21 = modPos(87, m), a22 = modPos(78, m);
+      const d1 = s1 * a12 - s2 * a11, d2 = s1 * a22 - s2 * a21, d3 = a11 * a22 - a12 * a21;
+      const pairs = [
+        { k: "(L_str, L₋₁₁)", d: d1, u: invMod(d1, m) },
+        { k: "(L_str, L₋₁₉)", d: d2, u: invMod(d2, m) },
+        { k: "(L₋₁₁, L₋₁₉)", d: d3, u: invMod(d3, m) }
+      ];
+      document.getElementById('triReadout').innerHTML = pairs.map(p => `
+        <div class="p-2 rounded bg-[var(--secondary)] border border-[var(--border)]">
+          <div class="font-semibold">${p.k}</div>
+          <div class="text-[var(--muted-foreground)]">${p.u}·(${p.d}) ≡ 1 mod ${m} ✓</div>
+        </div>
+      `).join('');
+
+      const c = document.getElementById('triCanvas');
+      const ctx = c.getContext('2d');
+      const cs = getComputedStyle(document.documentElement);
+      const fg = cs.getPropertyValue('--foreground').trim() || '#e2e8f0';
+      const muted = cs.getPropertyValue('--muted-foreground').trim() || '#94a3b8';
+      const cols = [
+        cs.getPropertyValue('--chart-1').trim() || '#3b82f6',
+        cs.getPropertyValue('--chart-2').trim() || '#10b981',
+        cs.getPropertyValue('--chart-3').trim() || '#f59e0b'
+      ];
+      ctx.clearRect(0, 0, c.width, c.height);
+      const cx = c.width / 2, cy = c.height / 2, R = 102;
+      ctx.strokeStyle = muted; ctx.globalAlpha = 0.25; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke(); ctx.globalAlpha = 1;
+      [
+        { lbl: `L_str(${s1},${s2})`, col: cols[0], ang: 0.42 },
+        { lbl: `L₋₁₁(${a11},${a12})`, col: cols[1], ang: 1.48 },
+        { lbl: `L₋₁₉(${a21},${a22})`, col: cols[2], ang: 2.52 }
+      ].forEach(L => {
+        const dx = Math.cos(L.ang) * (R + 14), dy = Math.sin(L.ang) * (R + 14);
+        ctx.strokeStyle = L.col; ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.moveTo(cx - dx, cy + dy); ctx.lineTo(cx + dx, cy - dy); ctx.stroke();
+        ctx.fillStyle = L.col; ctx.font = 'bold 12px monospace';
+        ctx.fillText(L.lbl, cx + dx * 0.55 - 42, cy - dy * 0.85 - 4);
+      });
+      ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(cx, cy, 4, 0, Math.PI * 2); ctx.fill();
+      ctx.font = '12px monospace'; ctx.fillText('0 ∈ E(ℚ)⊗ℤ/' + m, cx + 6, cy + 14);
+    }
+
+    window.addEventListener('themechange', drawTri);
+    renderSS();
+    filterAtlas('all');
+  </script>
+</body>
+</html>

@@ -1,29 +1,30 @@
-# BSD Higher-Rank Pinch & Exterior-Power Laboratory (`Lean 4.36.0` + `PARI/GP 2.15.4`)
+# BSD Higher-Rank Pinch, Non-CM Atlas & Exterior-Power Laboratory (`v5.0.0`, `Lean 4.36.0`)
 
-**Author:** Musab Banat (Hashemite University) · **License:** [CC-BY-4.0](LICENSE) · **Prior Lean 4 Methodology:** [`ns-comoving-leray-lean4`](https://doi.org/10.5281/zenodo.25050648) (`DOI: 10.5281/zenodo.25050648`)
+**Author:** Mus'ab Banat (Independent Researcher · ORCID: [`0000-0001-9132-3849`](https://orcid.org/0000-0001-9132-3849) · `mossab748@gmail.com`) · **License:** [CC-BY-4.0](LICENSE) · **Prior Lean 4 Methodology:** [`ns-comoving-leray-lean4`](https://doi.org/10.5281/zenodo.25050648) (`DOI: 10.5281/zenodo.25050648`)
 
-A machine-checked formal and computational laboratory investigating the **Birch and Swinnerton-Dyer (BSD) Conjecture** at analytic ranks $r \ge 2$ (tested explicitly across $r = 2, 3, 4, 5$).
+A unified, machine-checked `Lean 4.36.0` (zero Mathlib, strict 4-Tier TCB) and `C++17`/`PARI/GP`/`Python`/`SageMath` laboratory investigating the **Birch and Swinnerton-Dyer (BSD) Conjecture** across analytic ranks $r = 2, 3, 4, 5$, uniting structural Iwasawa pinches and Weierstrass CAP (`BSDRank2`) with deep non-CM `389a1` (`p < 50,000`, `p₂ = 32,667,367`, `P₁₉^Kol`) and an 8-curve prime-conductor atlas (`BSD2`).
 
-- **Formal Verification (`lean_formalization/`):** **25 `Lean 4` modules**, **116 headline theorems & kernel certificates**, **`0 sorry`s**, and **`0` custom axioms**.
-- **Computational Verification (`*.gp`, `*.py`):** Exact $p$-adic BSD valuations, 93-prime regulator sweep & projective triangle on `389a1`, Rank-2 non-trivial `#Ш[2] = 4` 2-descent audit (`194040co6`, `194766c4`, `226005g3`), Sturm-bound Cremona–Mazur visibility (`571a1 ≡ 571b1 mod 2`, `681b1 ≡ 681c1 mod 3`), a **72-curve multi-rank sweep** up to minimal Rank-4 (`234446a1`) and minimal Rank-5 (`19047851a1`), **Phase III Analytic CAP** (`HeightPositivity`, Lavrik $L^{(r)}(E,1)/r! \neq 0$, MTT `q=625`), and **Phase IV Full-Scale CAP** (`ExactQuadratureCAP`, arbitrary-rank `PadicRegulatorCAP` $\mathrm{Reg}_p \neq 0$, **50/50** Rank-2 CAP census, **12/12** raw `MTTPadicLCert`, and `#Ш[p^\infty] = p^2` excess certificates), and **Phase V Weierstrass CAP** (`v4.0.0`: Dirichlet coefficients $a_n$ derived in-kernel from Weierstrass point counts + Hecke recurrences, exact $E(\mathbb{Q})$ generator membership, $E(\mathbb{F}_\ell)$ group-law exterior-power reductions, table-free Rank-3 quadrature $L'''(5077a1,1)/3! > 1.70$, Rank-3 MTT `q=625` Bridge-I, and a **20/20** Rank-3 CAP census `5077a1`..`25451a1`).
-- **Interactive Dashboard & Monograph:** Standalone visual explorer (`bsd_multirank_explorer.html`) and self-contained `LaTeX` monograph (`paper/bsd_higher_rank_pinch.tex`, `paper/bsd_higher_rank_pinch.pdf`).
+- **Formal Verification (`lean_formalization/`):** **35 `Lean 4` files** across `BSDRank2`, `BSD2`, `Audit.lean` (`68` audited declarations: standard Lean axioms `propext`, `Classical.choice`, `Quot.sound` only in Tiers 1–2; zero `sorryAx` / `Lean.ofReduceBool`), `Main.lean` (`lake exe bsdrank2`, Stages `[1]`–`[18]`), and isolated `OpenConjecture.lean` (sole `sorry`: `BSD2.sha389_finite`).
+- **Computational Verification (`src/cpp/`, `src/gp/`, `src/python/`, `src/sage/`):** Complete `p < 50,000` (`5,133` primes) + `28` supersingular (`< 100k`) + `195` anomalous (`<= 62M`) + `p₂ = 32,667,367` scans on `389a1`, `8`-curve prime-conductor $\mathbb{P}^1(\mathbb{F}_N)$ provenance & 1-pass overconvergent `ps_general` (`9/11` degenerate ordinary regulators `< 100k` settled incl. double zero `709a1@7`), Rank-2 non-trivial `#Ш[2] = 4` audit, Sturm visibility, 72-curve multi-rank sweep up to Rank-5 (`19047851a1`), and **Phase III–VI** Weierstrass-derived Hecke & `E(F_ℓ)` CAP (`50` Rank-2 + `20` Rank-3).
+- **Manuscripts (`paper/`):** Main `v5.0.0` unified monograph [`bsd_higher_rank_pinch.pdf`](paper/bsd_higher_rank_pinch.pdf), *Math. Comp.* computational non-CM paper [`math_comp_noncm_bsd.pdf`](paper/math_comp_noncm_bsd.pdf), and *CPP/JAR* Lean 4 kernel paper [`cpp_lean4_bsd_kernel.pdf`](paper/cpp_lean4_bsd_kernel.pdf).
+- **Interactive UI (`web/`):** Self-contained unified RTL explorer [`bsd_unified_explorer.html`](web/bsd_unified_explorer.html) and Phase V explorer [`bsd_multirank_explorer.html`](web/bsd_multirank_explorer.html).
 
 ---
 
 ## One-Command End-to-End Verification
 
 ```bash
-./verify_all.sh
+make verify-fast   # or ./verify_all.sh (CI-ready)
 ```
 
-This script audits zero `sorry`s / zero custom axioms, builds and runs the `Lean 4` executable (`lake build && lake exe bsdrank2`), executes the Python and `PARI/GP` computational suites, and compiles `paper/bsd_higher_rank_pinch.pdf`.
+This script verifies GP/Python/C++ self-tests & $\mathbb{P}^1(\mathbb{F}_N)$ provenances, builds & audits `BSD2` + `BSDRank2` + `Audit.lean` + `OpenConjecture.lean` + `lake exe bsdrank2`, compiles all three LaTeX PDFs, and checks `MANIFEST.sha256`. Extended sweeps live in `scripts/verify_full.sh`.
 
 ---
 
 ## Repository Structure
 
 ### 1. `Lean 4` Formalization (`lean_formalization/`)
-Entrypoint: `BSDRank2.lean` (kernel `#print axioms` audit) and `Main.lean` (`bsdrank2` certificate runner).
+Entrypoints: `BSDRank2.lean`, `BSD2.lean`, `Audit.lean` (`68` `#print axioms` checks), `OpenConjecture.lean` (isolated Tier-4 `sorry`), and `Main.lean` (`bsdrank2` Stages `[1]`–`[18]`).
 
 | Module (`BSDRank2/*.lean`) | Key Formalized Theorems & Certificates |
 | :--- | :--- |
@@ -44,22 +45,21 @@ Entrypoint: `BSDRank2.lean` (kernel `#print axioms` audit) and `Main.lean` (`bsd
 | `ArbitraryRankGeneralization.lean` | `matrix_bezout_implies_all_divisible` ($U \cdot M = I_r + p \cdot Q$ for arbitrary $r \in \mathbb{N}$), `complete_bsd_arbitrary_rank_resolution`, `curve_19047851a1_rank5_wedge_certified` |
 | `HeightPositivity.lean` | `upperTri_exact_solve`, `precond_height_pos_def`, `valid_height_cert_implies_pos_def` (arbitrary-rank Néron–Tate $\mathrm{Reg} > 0$) |
 | `AnalyticLFunctionCAP.lean` | `divCount_sq_le_four_mul` ($d(n)^2 \le 4n$), `hasse_weil_div_bound_implies_linear`, `cert_pi_bracket_consistent`, `valid_lavrik_cert_implies_nonzero` |
-| `ExplicitBDPWitness.lean` | `heegner_389a1_kronecker_splits`, `valid_mtt_cert_closes_bridge_I`, `valid_waldspurger_cert_nonzero`, `explicit_389a1_bsd_rank2_closed_under_castella_stark` |
-| `AnalyticCAPCertificates.lean` | Kernel-certified (`by decide`) 7-curve `HeightPosCert` & `LavrikTailCert` ($M$ up to $2800$), `certMTT_389a1_valid` ($q=625$), `certified_389a1_complete_bsd_cap` |
+| `ExplicitBDPWitness.lean` | `heegner_389a1_kronecker_splits`, `valid_mtt_cert_closes_bridge_I`, `valid_waldspurger_cert_nonzero`, `certified_389a1_heegner_splits_kernel`, `consistency_389a1_schema_satisfiable` |
+| `AnalyticCAPCertificates.lean` | Kernel-certified (`by decide`) 7-curve `HeightPosCert` & `LavrikTailCert` ($M \le 2800$), `certMTT_389a1_valid` ($q=625$), `certified_389a1_analytic_cap_kernel`, `certified_389a1_complete_bsd_cap_conditional`, `consistency_389a1_complete_bsd_cap_schema` |
 | `ExactQuadratureCAP.lean` | `peano_trapezoid_panel_identity`, `composite_trapezoid_refinement_bound`, `valid_lavrik_cert_uniform_cauchy_nonzero`, table-free 48-panel `cert389a1_direct_quadrature_positive` |
 | `PadicRegulatorCAP.lean` | `scaled_matrix_bezout_mod_divisible`, `scaled_matrix_bezout_kernel_trivial`, `valid_padic_reg_cert_implies_nonsingular` (arbitrary-rank $\mathrm{Reg}_p \neq 0$) |
 | `AnalyticCAP50Census.lean` | Kernel-certified **50/50** Rank-2 `HeightPosCert` + `PadicRegulatorCert` + `LavrikTailCert` (`389a1`..`1534b1`), **7/7** flagship $\mathrm{Reg}_p \neq 0$, **12/12** `MTTPadicLCert(q=625)`, and `#Ш \in \{9,25\}` excess witnesses |
 | `WeierstrassHeckeCAP.lean` | `valid_rat_point_satisfies_scaled_weierstrass`, `valid_qr_prime_cert_iff_square_mod`, `qrCerts400_all_valid`, `valid_hecke_prefix_certifies_dirichlet_coeffs`, `valid_weierstrass_wedge_cert_implies_divisible` ($E(\mathbb{F}_\ell)$ group law + Matrix-Bezout) |
 | `Rank3QuadratureMTTCAP.lean` | `general_quadrature_specializes_to_389a1`, `cert5077a1_direct_quadrature_gt_170`, `valid_mtt3_cert_closes_rank3_bridge_I`, `certMTT3_5077a1_valid`, `certified_5077a1_complete_bsd_rank3_cap` |
 | `Rank3Weierstrass20Census.lean` | **20/20** Rank-3 wedge/height/`Reg_p`/Lavrik/Hecke certificates, **50/50** Rank-2 Weierstrass wedge + Hecke, `high_rank_and_sha4_weierstrass_hecke_wedge_certified` |
+| `PrimeConductorAtlasCAP.lean` | Phase VI unification of 8 prime-conductor curves (`N < 1000`), `all_9_settled_degenerate_ordinary_regs_certified` (`PadicRegulatorCert` incl. double zero `double_zero_709a1_p7_nonsingular`), `all_11_exceptional_atlas_entries_consistent`, `phase_vi_atlas_and_deep_389a1_kernel_certified` |
+| `BSD2/{CertsBase,CertsMid,Certs,Core}.lean` | Deep non-CM `389a1` (`48859..50000`, `28` supersingular `<100k`, `p₁=16231`, `p₂=32667367`, `P₁₉^Kol` mod `809`), `709a1@(5,7)`, explicit §6b parameter bridges & §7 consistency/independence (`section6_axioms_independent_of_shaFinite`) |
 
-### 2. Computational Scripts (`PARI/GP` & `Python`)
-- `audit_and_pinch.gp` & `heegner_tower_collapse.gp`: Audits $p$-adic tower drift vs. exact Iwasawa valuation pinches and Rank-2 trace Heegner collapse.
-- `shadow_lines_and_census.gp`: Computes 5-adic Mazur–Rubin anticyclotomic shadow lines on `389a1` over $\mathbb{Q}(\sqrt{-11})$ and $\mathbb{Q}(\sqrt{-19})$ (`mod 125`) and the 12-curve Rank-2 census.
-- `regulator_sweep_389a1.gp` & `projective_triangle_389a1.gp`: Sweeps all 92 ordinary primes $5 \le p \le 500$ on `389a1` and verifies the pairwise-transverse projective triangle $(L_{\mathrm{str}}, L_{-11}, L_{-19})$ modulo $125$.
-- `nontrivial_sha_and_rank3.gp`: Certifies Rank-2 `#Ш = 4 = 2²` curves (`194040co6`, `194766c4`, `226005g3`), `3`-adic excess `v_3 = 2` on `182b3`, supersingular `p = 3` $D_{\mathrm{cris}}$ pinch on `5077a1`, and supersingular `p = 107` on `389a1`.
-- `rank3_and_rank4_census.gp` & `large_scale_multirank_census.gp`: Verifies 50 Rank-2 curves, 20 Rank-3 curves, Rank-4 `234446a1`, and Rank-5 `19047851a1` (`72/72` exterior-power & Schneider regulator pass).
-- `bsd_analytic_cap.gp` & `generate_analytic_cap_lean.gp`: Generates and verifies the 7-curve Cholesky height preconditioners, Lavrik $L^{(r)}(E,1)/r! \neq 0$ tail certificates ($M$ up to $2800$), and exact $p=5, q=625$ MTT modular-symbol witnesses exported to `AnalyticCAPCertificates.lean`.
-- `generate_50curve_cap_lean.gp`: Deterministically emits `AnalyticCAP50Census.lean` covering all 50 optimal Rank-2 curves, 7 multi-rank flagship Schneider regulators, 12 `MTTPadicLCert(q=625)` distributions, and odd good-ordinary `#Ш[p^\infty] = p^2` witnesses.
-- `generate_v4_rank3_weierstrass_cap.gp`: Deterministically emits `Rank3Weierstrass20Census.lean` (20 Rank-3 curves, 50 Rank-2 Weierstrass wedge/Hecke certificates, and 5 Sha-4 / Rank-4 / Rank-5 flagships), computing $E(\mathbb{F}_\ell)$ discrete logarithms of generator reductions.
-- `bsd_rank2_engine.py` & `selmer_descent_model.py`: Python models for $p$-adic error propagation vs. finite-precision Selmer descent.
+### 2. Computational Engines (`src/cpp/`, `src/gp/`, `src/python/`, `src/sage/`)
+- `src/cpp/{ordinary_50k,supersing_all,ps_16231,ps_general,harvey_e2_and_anomalous,hunt_sibling}.cpp`: AVX2/scalar symmetry-folded Manin symbol evaluators, 1-pass leaf-peeled Pollack--Stevens overconvergent mod-$p^2$ solvers, $O(p/12)$ Katz--Serre--Ramanujan $e_2 \bmod p$ solver, and $O(\log p)$ division-polynomial scanner ($\le 62\mathrm{M}$).
+- `src/gp/export_and_verify_inputs.gp`: Deterministic $\mathbb{P}^1(\mathbb{F}_N)$ export and Manin/$T_2$ audit across all 8 prime-conductor curves (`err2=err3=erri=errT2=0`), matching `data/p1_*.txt` byte-for-byte.
+- `src/gp/{audit_and_pinch,heegner_tower_collapse,shadow_lines_and_census,regulator_sweep_389a1,projective_triangle_389a1,nontrivial_sha_and_rank3,rank3_and_rank4_census,large_scale_multirank_census}.gp`: Phase I--II Iwasawa pinch, shadow lines (`mod 125`), projective triangle, $\#\Sha = 4$ / visibility, and 72-curve multi-rank sweeps.
+- `src/gp/{bsd_analytic_cap,generate_analytic_cap_lean,generate_50curve_cap_lean,generate_v4_rank3_weierstrass_cap}.gp`: Deterministic emitters for Lean kernel CAP certificates (`AnalyticCAPCertificates`, `AnalyticCAP50Census`, `Rank3Weierstrass20Census`).
+- `src/gp/{rank2_atlas_100k,anomalous_62M,verify_32667367,kolyvagin_point_d7_p5,kurihara,higher_gz_twist7}.gp`: Deep non-CM `389a1` ($< 62\mathrm{M}$), $p_2 = 32{,}667{,}367$, quintic $P_{19}^{\mathrm{Kol}}$, and 8-curve $< 100\mathrm{k}$ atlas verification scripts.
+- `src/python/{crosscheck_independent,bsd_rank2_engine,selmer_descent_model}.py` & `src/sage/crosscheck_sagemath.py`: Independent pure-Python BigInt Manin + formal-group + $P_{19}^{\mathrm{Kol}}$ verifier, derived-Heegner descent models, and SageMath referee cross-checks.

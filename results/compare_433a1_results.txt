@@ -1,0 +1,20 @@
+=== 1. Archimedean & Mordell-Weil Data of E_2 = 433a1 (y^2 + x*y = x^3 + 1) ===
+Conductor N = 433 (isprime = 1), disc = -433, #E(Q)_tors = 1, Tamagawa prod = 1
+Full Mordell-Weil basis: [[0, 1], [-1, 1]]
+Analytic rank = 2, L''(E,1)/2! = 0.947020780865815, Reg(E/Q) = 0.224694163418167
+|Sha(433a1/Q)|_an = 1.000000000000000000
+
+=== 2. Path B (Kim AJM 2026 Thm. 3.1): Non-Vanishing Kurihara Pairs on 433a1 for p = 5..23 ===
+  p =  5: Kurihara pair (  61,  131), n =     7991 => delta_n(433a1) mod  5 =  1 != 0  ==> Sha(433a1/Q)[5^oo] = 0
+  p =  7: Kurihara pair (  29,  113), n =     3277 => delta_n(433a1) mod  7 =  3 != 0  ==> Sha(433a1/Q)[7^oo] = 0
+  p = 11: Kurihara pair ( 661, 2069), n =  1367609 => delta_n(433a1) mod 11 =  7 != 0  ==> Sha(433a1/Q)[11^oo] = 0
+  p = 13: Kurihara pair (2081, 3433), n =  7144073 => delta_n(433a1) mod 13 =  3 != 0  ==> Sha(433a1/Q)[13^oo] = 0
+  p = 17: Kurihara pair (2857, 4013), n = 11465141 => delta_n(433a1) mod 17 = 13 != 0  ==> Sha(433a1/Q)[17^oo] = 0
+  p = 19: Kurihara pair ( 229, 3041), n =   696389 => delta_n(433a1) mod 19 =  4 != 0  ==> Sha(433a1/Q)[19^oo] = 0
+  p = 23: Kurihara pair (3037, 5843), n = 17745191 => delta_n(433a1) mod 23 =  4 != 0  ==> Sha(433a1/Q)[23^oo] = 0
+
+=== 3. Path A Scan of 5 <= p <= 2,000 on 433a1 & Comparison at Exceptional Prime p = 13 ===
+  Good ordinary non-anomalous primes <= 2,000 with ord_p(Reg_p) = 2: 294
+  Exceptional ordinary primes <= 2,000 (ord_p(Reg_p) >= 3)        : [[13, 3, 13^3 + 6*13^4 + 5*13^5 + 10*13^6 + O(13^7)]]
+  Anomalous primes <= 2,000 (a_p = 1)                             : [541]
+  Supersingular primes <= 2,000 (a_p = 0)                         : [89, 191, 929, 1319]

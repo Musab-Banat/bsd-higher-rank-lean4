@@ -1,0 +1,27 @@
+=== 1. Independent Manin & Pure Continued-Fraction Hecke T_2 Check ===
+  [OK] 433a1 (N=433, a2=-1): Manin/T_2 errors = 0 / 0 / 0 / 0
+  [OK] 563a1 (N=563, a2=-1): Manin/T_2 errors = 0 / 0 / 0 / 0
+  [OK] 571b1 (N=571, a2=-2): Manin/T_2 errors = 0 / 0 / 0 / 0
+  [OK] 997c1 (N=997, a2=-2): Manin/T_2 errors = 0 / 0 / 0 / 0
+
+=== 2. Independent BigInt Formal-Group & Katz-Ramanujan Regulator Check ===
+  [OK] 389a1 @ p= 107 (ss): Reg[omega_E]/p^2 mod p = 43
+  [OK] 389a1 @ p= 599 (ss): Reg[omega_E]/p^2 mod p = 571
+  [OK] 389a1 @ p=1049 (ss): Reg[omega_E]/p^2 mod p = 101
+  [OK] 389a1 @ p=16231 (ap= 128): e_2= 4150, Reg_p/p^2 mod p = 0, Reg_p/p^3 mod p = 1930
+  [OK] 433a1 @ p=   13 (ap=  -5): e_2=    5, Reg_p/p^2 mod p = 0, Reg_p/p^3 mod p = 1
+  [OK] 433a1 @ p=78467 (ap=-424): e_2=16799, Reg_p/p^2 mod p = 0, Reg_p/p^3 mod p = 42477
+  [OK] 563a1 @ p= 4723 (ap=  70): e_2= 1744, Reg_p/p^2 mod p = 0, Reg_p/p^3 mod p = 808
+  [OK] 563a1 @ p=15773 (ap=-113): e_2=13064, Reg_p/p^2 mod p = 0, Reg_p/p^3 mod p = 10760
+  [OK] 571b1 @ p= 4211 (ap=-105): e_2= 3172, Reg_p/p^2 mod p = 0, Reg_p/p^3 mod p = 2708
+  [OK] 643a1 @ p=91513 (ap= 226): e_2=82687, Reg_p/p^2 mod p = 0, Reg_p/p^3 mod p = 42861
+  [OK] 709a1 @ p=    5 (ap=  -3): e_2=    3, Reg_p/p^2 mod p = 0, Reg_p/p^3 mod p = 3
+  [OK] 709a1 @ p=    7 (ap=  -4): e_2=    3, Reg_p/p^2 mod p = 0, Reg_p/p^3 mod p = 0
+  [OK] 997c1 @ p=   37 (ap=   4): e_2=   33, Reg_p/p^2 mod p = 0, Reg_p/p^3 mod p = 32
+  [OK] 997c1 @ p=  811 (ap=  -8): e_2=  639, Reg_p/p^2 mod p = 0, Reg_p/p^3 mod p = 591
+
+=== 3. Exact P_19^Kol Quintic / Twist / Mod-809 & 563a1@5 Local Torsion ===
+  [OK] T_5 Weierstrass + sigma^5 exact; 63*dX^3=2375*dW^2; #E(F_809)=800; [160]*P_19^Kol = (126, 472) != O
+  [OK] 563a1@5 torsion: 5*[1,1] = (29732569/11799225, ...) has v_5(x) = -2 ==> E_563(Q_5)[5] = 0
+
+ALL INDEPENDENT PURE-PYTHON CHECKS PASSED (0 errors)!

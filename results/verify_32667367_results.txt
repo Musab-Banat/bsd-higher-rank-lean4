@@ -1,0 +1,26 @@
+=== PART 1: Minimal model E = [0,1,1,-2,0], basis (P1, P2), multiplier m ===
+Prime p_2 = 32667367 (isprime = 1)
+a_p = 6260, #E(F_p) = 32661108 = [2, 2; 3, 2; 61, 1; 107, 1; 139, 1]
+h_p(P1) mod p^2    = 11670235*32667367 + O(32667367^2)
+<P1, P2>_p mod p^2 = 12323690*32667367 + O(32667367^2)
+h_p(P2) mod p^2    = 28614691*32667367 + O(32667367^2)
+det(H) mod p^3     = O(32667367^3)  ==> ord_p(Reg_p) >= 3
+Nullvector Q_ker   = 5098035 * P1 + P2 (mod p)
+log_E(Q_ker)/p     = 13459278 (mod p) [non-zero => p^3 digit depends on e_2]
+
+=== PART 2: Independent Geometric Montgomery Check (E'=[2,-3,3,-4,0], a1=2, basis Q1=P1+P2, Q2=P1-P2, n=2*m) ===
+Shifted curve E' = [2, -3, 3, -4, 0], integral basis Q1=[0, 0], Q2=[-1, 0], mult n=65322216
+Symbolic det(H(Q1, Q2)) = (20743496*32667367^3 + O(32667367^4)) + E2var * (8699672*32667367^3 + O(32667367^4))
+Both constant and E2var coefficients vanish mod p_2^3 => Reg_{p_2}(389a1/Q) == 0 (mod p_2^3) UNCONDITIONALLY!
+
+=== PART 3: Exact p_2^3 Digit via Katz-Serre-Ramanujan e_2(389a1, omega_E) mod p_2 ===
+Sanity Check at p_1 = 16231 (e_2 mod p_1 = 4150, s_2 = 3051):
+  PARI ellpadicregulator = 1930*16231^3 + O(16231^4)
+  Our formula on E       = 1930*16231^3 + O(16231^4)
+  Our formula on E'      = 1930*16231^3 + O(16231^4)
+
+Exact evaluation at p_2 = 32667367 (e_2 mod p_2 = 5365795, s_2(E) = 30392236, s_2(E') = 30392235):
+  Reg_{p_2}(389a1/Q) on E  = 20362221*32667367^3 + O(32667367^4)
+  Reg_{p_2}(389a1/Q) on E' = 20362221*32667367^3 + O(32667367^4)
+  ==> ord_{p_2}(Reg_{p_2}) = 3 EXACTLY (20362221 != 0 mod 32667367) => Reg_{p_2} != 0!
+  ==> By Skinner-Urban + Perrin-Riou, p_2 = 32667367 | c_2(L_{p_2}(389a1, T)) UNCONDITIONALLY (and | L*_{p_2}(389a1, 0) if Sha[p_2^oo] finite)!

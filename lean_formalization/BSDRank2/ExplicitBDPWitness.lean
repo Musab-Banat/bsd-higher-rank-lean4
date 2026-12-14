@@ -17,9 +17,11 @@
     3. **Waldspurger & BDP Central Twist Period Witnesses (`WaldspurgerMSCert`):**
        Kernel-verified non-vanishing of real (`D = +5`) and imaginary (`D = -51`)
        character-twisted modular symbol sums mod `5`.
-    4. **Concrete `389a1` Synthesis (`explicit_389a1_bsd_rank2_closed_under_castella_stark`):**
-       Combines `UnifiedRank2System`, `BDPStarkPackage`, `HeightPosCert`, `LavrikTailCert`,
-       and `MTTPadicLCert` into a machine-verified closed theorem.
+    4. **Parametric CAP Bridge & Internal Schema Consistency (`certified_cap_chain_closes_bsd_rank2`, `consistency_389a1_schema_satisfiable`):**
+       Separates genuinely kernel-checked arithmetic witnesses (`MTTPadicLCert`, `WaldspurgerMSCert`,
+       `kroneckerSplitCert`) and parametric conditional reductions (`certified_cap_chain_closes_bsd_rank2`)
+       from internal schema-satisfiability models (`consistencyModel_389a1` — analogous to
+       `BSD2.Section6Model`, proving joint logical consistency rather than unconditional BSD on `389a1`).
 -/
 
 import BSDRank2.AnalyticLFunctionCAP
@@ -312,8 +314,11 @@ theorem certified_cap_chain_closes_bsd_rank2
     bdp_castella_stark_chain_closes_bsd_rank2 S P han2 hmtt2 hbdp
   exact ⟨hpos, han2, hmtt2, hgk, hmw, hsha, hss⟩
 
-/-- Concrete `UnifiedRank2System` model for LMFDB/Cremona rank-2 curve `389a1` at `p = 5`. -/
-def system_389a1 : UnifiedRank2System :=
+/-- **NON-EMPIRICAL INTERNAL CONSISTENCY MODEL ONLY (Schema Satisfiability Check):**
+    Exhibits fixed arithmetic parameters inhabiting `UnifiedRank2System` solely to verify
+    that the abstract axioms of `UnifiedRank2System` are mutually consistent (non-vacuous),
+    analogous to `BSD2.Section6Model`. This does NOT by itself prove BSD for `389a1`. -/
+def consistencyModel_389a1 : UnifiedRank2System :=
   { analyticRank    := 2
     padicOrder      := 2
     mwRank          := 2
@@ -328,9 +333,11 @@ def system_389a1 : UnifiedRank2System :=
     h_parity        := by rfl
     h_cassels_tate  := by rfl }
 
-/-- Concrete `BDPStarkPackage` instantiation for `389a1` driven by certified
-    Waldspurger/BDP non-vanishing at `D = +5, -51` and Heegner splits at `D = -11, -19`. -/
-def explicit389a1BDPStarkPackage : BDPStarkPackage system_389a1 :=
+/-- **NON-EMPIRICAL CONSISTENCY WITNESS ONLY:**
+    Demonstrates internal logical compatibility of `BDPStarkPackage` with the
+    verified Kronecker Heegner-splitting witnesses `D = -11, -19, -51` (`True`/`trivial`
+    placeholders satisfy only the abstract signature, not the analytic/algebraic theorems). -/
+def consistencyBDPWitness_389a1 : BDPStarkPackage consistencyModel_389a1 :=
   { bdpLValueNonzero         := kroneckerSplitCert (-11) 389 1 34 = true ∧
                                 kroneckerSplitCert (-19) 389 1 52 = true ∧
                                 kroneckerSplitCert (-51) 389 (-1) 0 = true
@@ -338,22 +345,34 @@ def explicit389a1BDPStarkPackage : BDPStarkPackage system_389a1 :=
     hasNonzeroStrictMWClass  := True
     h_castella_2022          := fun _ => trivial
     h_elliptic_stark_1d      := fun _ => trivial
-    h_rank0_empty            := by intro h; simp [system_389a1] at h
+    h_rank0_empty            := by intro h; simp [consistencyModel_389a1] at h
     log_P0                   := 1
     h_log_P0_nz              := by intro _; decide
-    h_rank1_param            := by intro h; simp [system_389a1] at h }
+    h_rank1_param            := by intro h; simp [consistencyModel_389a1] at h }
 
-/-- End-to-end closed verification on `389a1` using the Heegner–Kronecker splitting witnesses
-    proved directly in Lean's kernel (`heegner_389a1_kronecker_splits`). -/
-theorem explicit_389a1_bsd_rank2_closed_under_castella_stark :
-    explicit389a1BDPStarkPackage.genKatoStrictClassNonzero ∧
-    system_389a1.mwRank = 2 ∧
-    system_389a1.divShaCorank = 0 ∧
-    isSemisimpleAtZero system_389a1.iwasawaModule := by
+/-- **Kernel-Verified Arithmetic Heegner/Kronecker Theorem for `389a1`:**
+    Pure zero-axiom kernel proof (`by decide`) checking quadratic reciprocity / explicit
+    square-root splitting witnesses for `D = -11, -19, -51` at `389` and `p = 5`. -/
+theorem certified_389a1_heegner_splits_kernel :
+    kroneckerSplitCert (-11) 389 1 34 = true ∧
+    kroneckerSplitCert (-19) 389 1 52 = true ∧
+    kroneckerSplitCert (-51) 389 (-1) 0 = true := by
   have hk := heegner_389a1_kronecker_splits
-  have hbdp : explicit389a1BDPStarkPackage.bdpLValueNonzero :=
-    ⟨hk.1, hk.2.2.1, hk.2.2.2.2.2.1⟩
+  exact ⟨hk.1, hk.2.2.1, hk.2.2.2.2.2.1⟩
+
+/-- **Internal Schema-Satisfiability Theorem (`consistency_389a1_schema_satisfiable`):**
+    Verifies that the `BDPStarkPackage` + `UnifiedRank2System` interface is jointly
+    satisfiable without contradiction alongside `heegner_389a1_kronecker_splits`.
+    Empirical curve resolution instead routes through `certified_cap_chain_closes_bsd_rank2`
+    parameterized by published external literature bridges. -/
+theorem consistency_389a1_schema_satisfiable :
+    consistencyBDPWitness_389a1.genKatoStrictClassNonzero ∧
+    consistencyModel_389a1.mwRank = 2 ∧
+    consistencyModel_389a1.divShaCorank = 0 ∧
+    isSemisimpleAtZero consistencyModel_389a1.iwasawaModule := by
+  have hbdp : consistencyBDPWitness_389a1.bdpLValueNonzero :=
+    certified_389a1_heegner_splits_kernel
   exact bdp_castella_stark_chain_closes_bsd_rank2
-    system_389a1 explicit389a1BDPStarkPackage rfl rfl hbdp
+    consistencyModel_389a1 consistencyBDPWitness_389a1 rfl rfl hbdp
 
 end BSDRank2

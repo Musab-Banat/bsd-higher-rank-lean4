@@ -1,26 +1,42 @@
 cff-version: 1.2.0
-message: "If you use this software or formalization, please cite it as below."
-title: "BSD Higher-Rank Pinch, Exterior-Power & Kernel-Certified Analytic CAP Laboratory (Lean 4.36.0 + PARI/GP 2.15.4)"
-version: 4.0.0
-date-released: 2026-12-11
+message: "If you use this software, formalization, or computational dataset, please cite it as below."
+title: "BSD Higher-Rank Pinch, Exterior-Power & Kernel-Certified Analytic CAP Laboratory (Lean 4.36.0 + C++20/AVX2 + PARI/GP 2.15.4)"
+version: 5.0.0
+date-released: 2026-12-14
 license: CC-BY-4.0
 authors:
-  - name: "Musab Banat"
-    affiliation: "Hashemite University"
+  - given-names: "Mus'ab"
+    family-names: "Banat"
+    affiliation: "Independent Researcher"
+    orcid: "https://orcid.org/0000-0001-9132-3849"
+    email: "mossab748@gmail.com"
 repository-code: "https://github.com/Musab-Banat/bsd-higher-rank-lean4"
 keywords:
   - Birch and Swinnerton-Dyer conjecture
+  - Elliptic curves
+  - Non-CM rank 2 to 5
   - Lean 4
   - Iwasawa theory
-  - Elliptic curves
-  - Formal verification
-  - PARI/GP
+  - Overconvergent modular symbols
+  - Kurihara numbers
+  - Computer-assisted proof
 references:
+  - type: software
+    title: "Musab-Banat/bsd_rank2: v1.0.0 (Archival 389a1 & Prime-Conductor Rank-2 Atlas Reference)"
+    authors:
+      - given-names: "Mus'ab"
+        family-names: "Banat"
+        affiliation: "Independent Researcher"
+        orcid: "https://orcid.org/0000-0001-9132-3849"
+    url: "https://github.com/Musab-Banat/bsd_rank2"
+    version: 1.0.0
+    year: 2026
   - type: software
     title: "Musab-Banat/ns-comoving-leray-lean4: v4.1.2"
     authors:
-      - name: "Musab Banat"
-        affiliation: "Hashemite University"
+      - given-names: "Mus'ab"
+        family-names: "Banat"
+        orcid: "https://orcid.org/0000-0001-9132-3849"
     doi: 10.5281/zenodo.25050648
     url: "https://github.com/Musab-Banat/ns-comoving-leray-lean4"
     year: 2026

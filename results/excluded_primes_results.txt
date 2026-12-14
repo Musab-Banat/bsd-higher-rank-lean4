@@ -1,0 +1,14 @@
+=== 1. p = 3 (good ordinary, a_3 = -2) ===
+L_3^*(E,0)         = 2 + 2*3 + 2*3^2 + 3^3 + O(3^4)
+eps_3 * Reg_gamma  = 2 + 2*3 + 2*3^2 + 3^3 + O(3^4)
+#Sha_an (3-adic)   = 1 + O(3^4)  => Sha[3^oo] = 0
+
+=== 2. p = 389 (bad split multiplicative, exceptional zero of order 3) ===
+P_2 mod (389, T^4) coeffs = [0, 0, 0, 355]  =>  L_389^*(E,0) mod 389 = Mod(355, 389)
+(L_389 / log_389(390)) * Reg_gamma mod 389 = Mod(191, 389) * Mod(232, 389) = Mod(355, 389)
+#Sha_an mod 389 = Mod(1, 389)  =>  Sha[389^oo] = 0
+
+=== 3. Supersingular primes p = 107, 599, 1049 (a_p = 0, Pollack + Perrin-Riou) ===
+p= 107: [(1-phi)^(-2) L_p^*(0)]_{w_E} = Mod(43, 107)  |  Reg_gamma[w_E] = Mod(43, 107)  |  #Sha_an = Mod(1, 107)  =>  Sha[107^oo] = 0
+p= 599: [(1-phi)^(-2) L_p^*(0)]_{w_E} = Mod(571, 599)  |  Reg_gamma[w_E] = Mod(571, 599)  |  #Sha_an = Mod(1, 599)  =>  Sha[599^oo] = 0
+p=1049: [(1-phi)^(-2) L_p^*(0)]_{w_E} = Mod(101, 1049)  |  Reg_gamma[w_E] = Mod(101, 1049)  |  #Sha_an = Mod(1, 1049)  =>  Sha[1049^oo] = 0

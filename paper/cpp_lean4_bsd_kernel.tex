@@ -1,0 +1,98 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage[hidelinks]{hyperref}
+\geometry{margin=0.8in}
+\emergencystretch=2em
+
+\newcommand{\leanid}[1]{\nolinkurl{#1}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\Sel}{Sel}
+\DeclareMathOperator{\Sha}{\amalg}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\cork}{corank}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\Reg}{Reg}
+\DeclareMathOperator{\charid}{char}
+
+\title{\textbf{A Zero-Axiom, Zero-Mathlib \texttt{Lean~4} Kernel and 4-Tier Trusted Computing Base for Higher-Rank Elliptic Curves (Ranks 2--5)}}
+\author{Mus'ab Banat \\
+\small Independent Researcher \textbar\ \href{https://orcid.org/0000-0001-9132-3849}{ORCID: 0000-0001-9132-3849} \textbar\ \href{mailto:mossab748@gmail.com}{\texttt{mossab748@gmail.com}}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Formal verification of computer-assisted proofs (CAPs) in arithmetic geometry faces two recurring engineering pitfalls: heavy dependency chains (e.g.\ Mathlib or native-computation compiler axioms such as \leanid{Lean.ofReduceBool}) and blurred boundaries between internal model-consistency witnesses and genuine conditional arithmetic reductions. We present \texttt{v5.0.0} of our unified \texttt{Lean~4.36.0} formalization of higher-rank Birch--Swinnerton-Dyer (BSD) theory across $35$ standalone files ($26$ modules in \texttt{BSDRank2}, $4$ in \texttt{BSD2}, and $5$ top-level library, audit, executable, and open-conjecture targets) built with zero Mathlib dependencies. Using only Lean's standard logical kernel axioms (\leanid{propext}, \leanid{Classical.choice}, and \leanid{Quot.sound}), we enforce a strict 4-Tier Trusted Computing Base (TCB): (Tier~1) abstract Iwasawa pinches, strict-Selmer 1D collapse, symplectic Cayley Pfaffians, and independence theorems; (Tier~2) pure \leanid{by decide} analytic and arithmetic-geometry kernel certificates---including Cholesky height positivity, table-free Peano quadrature, Weierstrass point-count Hecke derivations, $E(\mathbb{F}_\ell)$ exterior-power certificates up to rank $5$, and $9/11$ degenerate good ordinary \leanid{PadicRegulatorCert} witnesses $< 100{,}000$; (Tier~3) explicitly parameterized interface bridges proven consistent and logically independent of $\Sha(389a1/\mathbb{Q}) < \infty$; and (Tier~4) an isolated open-conjecture module holding the sole \texttt{sorry}. An automated audit checks $68$ headline declarations via \texttt{\#print axioms}, guaranteeing zero \texttt{sorryAx} and zero \texttt{Lean.ofReduceBool} across all kernel theorems.
+\end{abstract}
+
+\section{Introduction and Related Formalizations}
+
+Large-scale computer-assisted proofs for elliptic curves combine floating-point analytic derivatives, Manin modular symbols, $p$-adic Frobenius lifts, and group-law arithmetic on algebraic models. Extending our zero-\texttt{sorry} \texttt{Lean~4} verification discipline from non-linear fluid dynamics~\cite{Banat2026ns} to arithmetic geometry~\cite{deMouraUllrich2021}, the \texttt{v5.0.0} library unifies structural Iwasawa rank-reduction theorems (\texttt{BSDRank2}) with deep non-CM prime-by-prime arithmetic certificates (\texttt{BSD2}).
+
+While Banwait~\cite{Banwait2026} (Sept.\ 2026) reports a \texttt{Lean~4} formalization of a cyclotomic criterion for CM rank-two curves modulo Mathlib literature theorems, no prior machine-checked development verifies: (i) explicit constructive bounds for $L^{(r)}(E,1)/r! \neq 0$ across $50$ rank-two and $20$ rank-three non-CM curves (plus minimal rank-$4$ \texttt{234446a1} and rank-$5$ \texttt{19047851a1}), (ii) internal Weierstrass derivation of Dirichlet coefficients $a_n$ and $E(\mathbb{F}_\ell)$ discrete logarithms inside Lean's kernel, or (iii) an end-to-end 4-Tier TCB separation isolating open global finiteness conjectures from decidable kernel arithmetic and external literature interfaces.
+
+\section{The 4-Tier Trusted Computing Base and Schema-Consistency Separation}
+
+A primary design goal of \texttt{v5.0.0} is making every trust assumption machine-checkably transparent (Table~\ref{tab:tcb}).
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\caption{The 4-Tier Trusted Computing Base across the $35$ files of \texttt{lean\_formalization/}.}\label{tab:tcb}
+\begin{tabular}{@{}lp{4.2cm}p{3.6cm}p{5.2cm}@{}}
+\toprule
+Tier & Scope & Kernel Footprint & Representative Audited Theorems \\
+\midrule
+Tier 1 & Abstract Iwasawa pinch, strict-Selmer collapse, Pfaffian parity, Matrix-Bezout & \leanid{propext}, \leanid{Classical.choice}, \leanid{Quot.sound} (zero custom axioms) & \leanid{general_rank_pinch_forces_semisimple}, \leanid{single_strict_motivic_class_closes_bsd_rank2}, \leanid{skew4x4_det_eq_pfaffian_sq} \\
+Tier 2 & Constructive Analytic \& Arithmetic-Geometry CAP (\texttt{by decide}) & \leanid{propext}, \leanid{Classical.choice}, \leanid{Quot.sound} (zero \texttt{ofReduceBool}) & \leanid{cert5077a1_direct_quadrature_gt_170}, \leanid{double_zero_709a1_p7_nonsingular}, \leanid{kolyvagin_d7_p5_l19_kernel_certified}, \leanid{phase_vi_atlas_and_deep_389a1_kernel_certified} \\
+Tier 3 & Parametric literature bridges (Kato, Skinner--Urban, Perrin-Riou, \texttt{PARI/GP} counts) & Explicit hypothesis / section-6 parameters + independence check & \leanid{certified_389a1_complete_bsd_cap_conditional}, \leanid{sha389_zero_all_below_50000}, \leanid{section6_axioms_consistent}, \leanid{section6_axioms_independent_of_shaFinite} \\
+Tier 4 & Open global finiteness conjecture & Isolated \texttt{sorry} in \leanid{OpenConjecture.lean} & \leanid{BSD2.sha389_finite} : \texttt{ShaFinite E389} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Eliminating toy-witness conflation.}
+During our pre-release security and soundness audit of \texttt{v4.0.0}, we observed that \texttt{ExplicitBDPWitness.lean} instantiated an internal \texttt{UnifiedRank2System} record (\leanid{system_389a1}) and BDP Stark package (\leanid{explicit389a1BDPStarkPackage}) whose analytic and reciprocity fields were filled with \texttt{True} / \texttt{trivial} stubs to check record satisfiability, and then fed that record into a theorem named \leanid{certified_389a1_complete_bsd_cap}. In \texttt{v5.0.0}, we refactored this pattern across \leanid{ExplicitBDPWitness.lean} and \leanid{AnalyticCAPCertificates.lean} (including its GP generator \leanid{generate_analytic_cap_lean.gp}) into three strictly separated declarations:
+\begin{enumerate}
+  \item \leanid{certified_389a1_analytic_cap_kernel}: proves strictly the pure Tier-2 kernel facts on \texttt{389a1} (\texttt{HeightPosCert}, \texttt{LavrikTailCert}, \texttt{MTTPadicLCert} modulo $625$, Kronecker splits $D = -11, -19$, and Waldspurger modular-symbol sums) with zero model placeholders.
+  \item \leanid{certified_389a1_complete_bsd_cap_conditional}: proves the conditional BSD closure for any genuine \texttt{UnifiedRank2System S} satisfying analytic and BDP/Castella hypotheses, matching our arbitrary-system theorem \leanid{certified_cap_chain_closes_bsd_rank2}.
+  \item \leanid{consistency_389a1_schema_satisfiable} and \leanid{consistency_389a1_complete_bsd_cap_schema}: explicitly named schema-consistency sanity checks demonstrating non-vacuity of the record signatures via \leanid{consistencyModel_389a1} and \leanid{consistencyBDPWitness_389a1}.
+\end{enumerate}
+Analogously, \leanid{BSD2.section6_axioms_consistent} and \leanid{BSD2.section6_axioms_independent_of_shaFinite} prove inside the kernel that the Tier-3 external-input interface admits concrete arithmetic models satisfying both $\Sha(E_{389}) < \infty$ and its negation, guaranteeing non-circularity.
+
+\section{Constructive Kernel Engines (\texttt{by decide}, Ranks 2--5)}
+
+To prevent kernel bloat and avoid external oracle trust (\leanid{Lean.ofReduceBool}), every analytic and $p$-adic inequality is reduced to exact integer (\leanid{Int}) and natural-number (\leanid{Nat}) polynomial checks verified cleanly by Lean's native reduction engine:
+\begin{itemize}\emergencystretch=3em
+  \item \textbf{Cholesky Height Positivity} (\leanid{HeightPositivity.lean}): Certifies $\det H > 0$ for symmetric $r \times r$ N\'eron--Tate height matrices via exact scaled integer matrix factorization $U H U^T \succ 0$ and Sylvester diagonal minors ($r \le 5$).
+  \item \textbf{Divisor-Bounded Lavrik Functional Equation Tails} (\leanid{AnalyticLFunctionCAP.lean}): Proves constructive divisor bounds (\leanid{divCount_sq_le_four_mul}) and explicit exponential tail domination, certifying $L^{(r)}(E,1)/r! \neq 0$ across $50$ rank-two curves, $20$ rank-three curves, and flagships up to $r = 5$ ($M \le 2{,}800$).
+  \item \textbf{Table-Free Peano-Kernel Quadrature} (\leanid{ExactQuadratureCAP.lean}, \leanid{Rank3QuadratureMTTCAP.lean}): Discrete Peano-kernel bounds over $48$ panels (\texttt{389a1}, $L''/2! \ge 0.5125 > 0.50$) and $288$ panels (\texttt{5077a1}, $L'''/3! \ge 1.7115 > 1.70$) eliminate precomputed $q$-tables, paired with Mazur--Tate--Teitelbaum moments modulo $5^4 = 625$.
+  \item \textbf{In-Kernel Weierstrass-to-Hecke \& \texorpdfstring{$E(\mathbb{F}_\ell)$}{E(Fl)} Wedge} (\leanid{WeierstrassHeckeCAP.lean}): Verifies quadratic-residue masks for all $77$ odd primes $3 \le p \le 397$, derives prime Fourier coefficients $a_p$ by completing the square on the Weierstrass equation, propagates composite Hecke relations $a_{pm} = a_p a_m - \varepsilon_p p a_{m/p}$ across chunks, confirms exact scaled rational generator coordinates $(u/d^2, v/d^3) \in E(\mathbb{Q})$, and evaluates chord-tangent scalar multiplication in $E(\mathbb{F}_\ell)$ for Matrix-Bezout independence matrices $U M = I_r + pQ$ across $75$ curves ($50$ rank-two + $20$ rank-three + $5$ flagships).
+  \item \textbf{Arbitrary-Rank \texorpdfstring{$p$}{p}-adic Regulator Non-Singularity} (\leanid{PadicRegulatorCAP.lean}, \leanid{PrimeConductorAtlasCAP.lean}): Certifies $U H_p = p^v I_r + p^k Q$ ($v < k$) so $\det(H_p + p^k \Delta) \neq 0$ across all $p^k$-adic perturbations. In Phase~VI, this certifies all $9$ settled degenerate ordinary pairs $< 100{,}000$, notably resolving the double-degenerate pair \texttt{709a1@7} ($\ord_7(\Reg_7) = 4 < k = 8$, \leanid{double_zero_709a1_p7_nonsingular}) alongside high-conductor/high-prime cases \texttt{563a1@15773} and \texttt{389a1@16231}, and unifies them with \leanid{BSD2.Core} theorems for $p_2 = 32{,}667{,}367$ and the quintic Kolyvagin class $P_{19}^{\mathrm{Kol}}$.
+\end{itemize}
+
+\section{Machine-Checked Verification Audit (\texttt{Audit.lean} \& Build Pipeline)}
+
+The verification entrypoints are split cleanly in \leanid{lakefile.toml}: library packages \texttt{BSD2} and \texttt{BSDRank2}, audit script \leanid{Audit.lean}, executable target \leanid{bsdrank2} (\leanid{Main.lean}, Stages~[1]--[18]), and isolated \leanid{OpenConjecture.lean}. Running \texttt{lake env lean Audit.lean} prints the axiom dependencies of $68$ core theorems spanning Tiers~1--3, confirming zero \leanid{sorryAx}, zero \leanid{Lean.ofReduceBool}, and zero \leanid{Lean.trustCompiler} across all kernel theorems, while keeping the single open conjecture \leanid{BSD2.sha389_finite} isolated in Tier~4.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

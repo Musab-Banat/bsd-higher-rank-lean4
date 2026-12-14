@@ -1,0 +1,39 @@
+=== 1. Arithmetic & Analytic BSD Data of Rank-1 Neighbor E^(-7) over K = Q(sqrt(-7)) ===
+Base curve E       = [0, 1, 1, -2, 0] (N = 389, r = 2)
+Quadratic twist E^K= [0, -1, 1, -114, -302] (D = -7, N = 19061 = 7^2 * 389)
+Heegner hypothesis : kronecker(-7, 389) = 1 (389 splits in Q(sqrt(-7)), N^- = 1)
+Analytic rank      : r_an(E^(-7)/Q) = 1,  L'(E^(-7), 1) = 4.423291944077891
+Heegner generator  : P_tw = [14, 25] in E^(-7)(Q),  h_hat(P_tw) = 2.967669191256009
+Local invariants   : #E^(-7)(Q)_tors = 1,  prod c_q = 1,  Omega^+(E^(-7)) = 1.490493602558787
+Analytic Sha       : |Sha(E^(-7)/Q)|_an = 1.000000000000000000  (Gross-Zagier + Kolyvagin => Sha finite; JLS Prop. 3.10)
+
+=== 2. Exact Level-389 Birch Twisted Modular Symbol Normalization Check ===
+Hecke eigenform check T_q([r]^+_{E^(-7)}) = a_q(E^(-7)) * [r]^+_{E^(-7)} on 8 primes: 100% PASS
+  Period check D =  8: L(E^(-7) x chi_8, 1)*sqrt(8)/Omega^+ = 2.000000000000 | symbol = 2
+  Period check D = 12: L(E^(-7) x chi_12, 1)*sqrt(12)/Omega^+ = 2.000000000000 | symbol = 2
+
+=== 3. Kurihara & Kolyvagin Primes Across p in {5, 11, 13, 17, 19, 23}: Kim AJM 2026 Theorem 2.3 ===
+p =  5:
+  [Rank-2 E]      pair (  41,   61) => delta_{l1*l2}(E) mod  5 =  4 != 0  ==> ord(delta(E)) = 2, d^(2) = d^(oo) = 0, Sha(E)[5^oo] = 0
+  [Rank-1 E^(-7)] ell =  211        => delta_ell(E^(-7)) mod  5 =  3 != 0  ==> ord(delta(E^K)) = 1, d^(1) = d^(oo) = 0, Sha(E^K)[5^oo] = 0
+  [Kim Thm. 2.3]  2*(d^(1)(kappa^Heeg) - d^(oo)(kappa^Heeg)) = (0 - 0) + (0 - 0) = 0  (first inert Kolyvagin primes: [19, 349, 419])
+p = 11:
+  [Rank-2 E]      pair ( 397,  991) => delta_{l1*l2}(E) mod 11 =  1 != 0  ==> ord(delta(E)) = 2, d^(2) = d^(oo) = 0, Sha(E)[11^oo] = 0
+  [Rank-1 E^(-7)] ell =  199        => delta_ell(E^(-7)) mod 11 =  8 != 0  ==> ord(delta(E^K)) = 1, d^(1) = d^(oo) = 0, Sha(E^K)[11^oo] = 0
+  [Kim Thm. 2.3]  2*(d^(1)(kappa^Heeg) - d^(oo)(kappa^Heeg)) = (0 - 0) + (0 - 0) = 0  (first inert Kolyvagin primes: [593, 2749, 5851])
+p = 13:
+  [Rank-2 E]      pair ( 131,  911) => delta_{l1*l2}(E) mod 13 =  6 != 0  ==> ord(delta(E)) = 2, d^(2) = d^(oo) = 0, Sha(E)[13^oo] = 0
+  [Rank-1 E^(-7)] ell =  911        => delta_ell(E^(-7)) mod 13 =  6 != 0  ==> ord(delta(E^K)) = 1, d^(1) = d^(oo) = 0, Sha(E^K)[13^oo] = 0
+  [Kim Thm. 2.3]  2*(d^(1)(kappa^Heeg) - d^(oo)(kappa^Heeg)) = (0 - 0) + (0 - 0) = 0  (first inert Kolyvagin primes: [727, 857, 6473])
+p = 17:
+  [Rank-2 E]      pair (1667, 5237) => delta_{l1*l2}(E) mod 17 =  4 != 0  ==> ord(delta(E)) = 2, d^(2) = d^(oo) = 0, Sha(E)[17^oo] = 0
+  [Rank-1 E^(-7)] ell = 1361        => delta_ell(E^(-7)) mod 17 =  1 != 0  ==> ord(delta(E^K)) = 1, d^(1) = d^(oo) = 0, Sha(E^K)[17^oo] = 0
+  [Kim Thm. 2.3]  2*(d^(1)(kappa^Heeg) - d^(oo)(kappa^Heeg)) = (0 - 0) + (0 - 0) = 0  (first inert Kolyvagin primes: [2243, 2957, 3331])
+p = 19:
+  [Rank-2 E]      pair (2243, 3877) => delta_{l1*l2}(E) mod 19 =  4 != 0  ==> ord(delta(E)) = 2, d^(2) = d^(oo) = 0, Sha(E)[19^oo] = 0
+  [Rank-1 E^(-7)] ell =  761        => delta_ell(E^(-7)) mod 19 =  5 != 0  ==> ord(delta(E^K)) = 1, d^(1) = d^(oo) = 0, Sha(E^K)[19^oo] = 0
+  [Kim Thm. 2.3]  2*(d^(1)(kappa^Heeg) - d^(oo)(kappa^Heeg)) = (0 - 0) + (0 - 0) = 0  (first inert Kolyvagin primes: [10639, 13831, 22039])
+p = 23:
+  [Rank-2 E]      pair (1289, 3727) => delta_{l1*l2}(E) mod 23 = 17 != 0  ==> ord(delta(E)) = 2, d^(2) = d^(oo) = 0, Sha(E)[23^oo] = 0
+  [Rank-1 E^(-7)] ell =   47        => delta_ell(E^(-7)) mod 23 =  4 != 0  ==> ord(delta(E^K)) = 1, d^(1) = d^(oo) = 0, Sha(E^K)[23^oo] = 0
+  [Kim Thm. 2.3]  2*(d^(1)(kappa^Heeg) - d^(oo)(kappa^Heeg)) = (0 - 0) + (0 - 0) = 0  (first inert Kolyvagin primes: [3541, 5059, 7451])

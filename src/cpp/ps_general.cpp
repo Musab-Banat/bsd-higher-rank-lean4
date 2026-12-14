@@ -1,0 +1,1050 @@
+// Generalized 1-Pass Greenberg-Pollack-Stevens Overconvergent Modular Symbol Solver
+// for Arbitrary Prime-Conductor Rank-2 Elliptic Curves E/Q (433a1, 563a1, 571b1, 997c1, ...)
+//
+// Computes L_p(E, T) mod (p^2, T^3) in O(N * p^2) time and O(N * p) RAM using:
+//   (1) Exact Manin continued-fraction table T_N[N][N] loaded from data/p1_*.txt
+//       (plus symmetry-folded L2-resident table TN_FOLDED when P1_TAB[N - r] == P1_TAB[r])
+//   (2) Weighted Union-Find on S & iota symmetries + acyclic tau-triangle leaf-peeling
+//   (3) Multi-threaded Pass-1 U_p evaluation with exact-guarded 16-lane AVX2+FMA
+//       (and uint64_t scalar fallback) + atomic seed checkpointing + 100-coset self-check
+//   (4) 4-moment p-adic integration mod p^2 verifying c0 = 0, c1 = 0, and
+//       c2 == (1 - alpha^(-1))^2 * Reg_gamma(E/Q) != 0 (mod p^2) ==> Sha(E/Q)[p^oo] = 0!
+
+#include <algorithm>
+#include <atomic>
+#include <chrono>
+#include <cmath>
+#include <cstdint>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#if defined(__AVX2__) && defined(__FMA__)
+#include <immintrin.h>
+#endif
+#include <mutex>
+#include <numeric>
+#include <string>
+#include <thread>
+#include <vector>
+
+static int32_t N_COND = 0;
+static uint32_t HALF_N = 0;
+static bool SYM_FOLDED = false;
+static double INV_N_UP = 0.0;
+static std::vector<int16_t> P1_TAB;
+static std::vector<int16_t> TN_FLAT;   // N * N
+static std::vector<int16_t> TN_FOLDED; // HALF_N * HALF_N (when SYM_FOLDED)
+static std::vector<uint16_t> INV_N;
+
+static uint64_t mod_pow_u128(uint64_t base, uint64_t exp, uint64_t mod) {
+    uint64_t res = 1;
+    base %= mod;
+    while (exp > 0) {
+        if (exp & 1) res = (uint64_t)((unsigned __int128)res * base % mod);
+        base = (uint64_t)((unsigned __int128)base * base % mod);
+        exp >>= 1;
+    }
+    return res;
+}
+
+static int64_t ext_gcd(int64_t a, int64_t b, int64_t& x, int64_t& y) {
+    if (b == 0) {
+        x = (a >= 0) ? 1 : -1;
+        y = 0;
+        return (a >= 0) ? a : -a;
+    }
+    int64_t x1, y1;
+    int64_t g = ext_gcd(b, a % b, x1, y1);
+    x = y1;
+    y = x1 - (a / b) * y1;
+    return g;
+}
+
+static void load_p1_table(const char* fname) {
+    FILE* fp = std::fopen(fname, "r");
+    if (!fp) {
+        std::fprintf(stderr, "Cannot open %s\n", fname);
+        std::exit(1);
+    }
+    if (std::fscanf(fp, "%d", &N_COND) != 1 || N_COND <= 2) {
+        std::fprintf(stderr, "Bad conductor N in %s\n", fname);
+        std::exit(1);
+    }
+    P1_TAB.assign(N_COND, 0);
+    for (int i = 0; i < N_COND; ++i) {
+        int v = 0;
+        if (std::fscanf(fp, "%d", &v) != 1) {
+            std::fprintf(stderr, "Truncated %s at %d\n", fname, i);
+            std::exit(1);
+        }
+        P1_TAB[i] = (int16_t)v;
+    }
+    std::fclose(fp);
+
+    HALF_N = (uint32_t)(N_COND + 1) / 2;
+    SYM_FOLDED = true;
+    for (int r = 1; r < N_COND; ++r) {
+        if (P1_TAB[r] != P1_TAB[N_COND - r]) {
+            SYM_FOLDED = false;
+            break;
+        }
+    }
+    INV_N_UP = std::nextafter(std::nextafter(1.0 / (double)N_COND, 2.0), 2.0);
+
+    INV_N.assign(N_COND, 0);
+    for (int c = 1; c < N_COND; ++c) {
+        INV_N[c] = (uint16_t)mod_pow_u128(c, N_COND - 2, N_COND);
+    }
+    TN_FLAT.assign((size_t)N_COND * N_COND, 0);
+    for (int c = 1; c < N_COND; ++c) {
+        uint32_t cinv = INV_N[c];
+        for (int d = 0; d < N_COND; ++d) {
+            TN_FLAT[(size_t)c * N_COND + d] = P1_TAB[(d * cinv) % N_COND];
+        }
+    }
+    if (SYM_FOLDED) {
+        TN_FOLDED.assign((size_t)HALF_N * HALF_N, 0);
+        for (uint32_t u = 0; u < HALF_N; ++u) {
+            for (uint32_t v = 0; v < HALF_N; ++v) {
+                TN_FOLDED[(size_t)u * HALF_N + v] = TN_FLAT[(size_t)u * N_COND + v];
+            }
+        }
+    }
+}
+
+static inline int32_t cf_eval_coprime_u64(uint64_t num, uint64_t den) {
+    const uint32_t N = (uint32_t)N_COND;
+    uint64_t x64 = den, y64 = num;
+    uint32_t qm2 = 0, qm1 = 1;
+    bool pos_sgn = true;
+    int32_t acc = 0;
+    while (x64 >= (1ULL << 32) && y64 != 0) {
+        uint64_t a = x64 / y64;
+        uint64_t r = x64 % y64;
+        uint32_t a_mod = (a < N) ? (uint32_t)a : (uint32_t)(a % N);
+        uint32_t qk = (a_mod * qm1 + qm2) % N;
+        uint32_t dk = pos_sgn ? qm1 : (qm1 == 0 ? 0 : N - qm1);
+        acc += TN_FLAT[(size_t)qk * N + dk];
+        x64 = y64; y64 = r; qm2 = qm1; qm1 = qk; pos_sgn = !pos_sgn;
+    }
+    uint32_t x = (uint32_t)x64, y = (uint32_t)y64;
+    while (y != 0) {
+        uint32_t a = x / y;
+        uint32_t r = x % y;
+        uint32_t a_mod = (__builtin_expect(a < N, 1)) ? a : (a % N);
+        uint32_t qk = (a_mod * qm1 + qm2) % N;
+        uint32_t dk = pos_sgn ? qm1 : (qm1 == 0 ? 0 : N - qm1);
+        acc += TN_FLAT[(size_t)qk * N + dk];
+        x = y; y = r; qm2 = qm1; qm1 = qk; pos_sgn = !pos_sgn;
+    }
+    return acc;
+}
+
+static inline int32_t sym2_frac(int64_t num, int64_t den) {
+    if (den == 0) return 0;
+    if (den < 0) { num = -num; den = -den; }
+    int64_t r = num % den;
+    if (r < 0) r += den;
+    if (r == 0) return 0;
+    uint64_t u = (uint64_t)r, v = (uint64_t)den;
+    uint64_t g = std::gcd(u, v);
+    return cf_eval_coprime_u64(u / g, v / g);
+}
+
+struct CosetRep {
+    int32_t A, B, C, D;
+};
+
+struct Solver {
+    uint32_t p;
+    uint64_t p2, p3;
+    int32_t ap;
+    uint64_t alpha_p2, ainv_p2, inv2_p2;
+    uint32_t alpha_p, ainv_p, inv2_p, nC;
+
+    std::vector<uint32_t> inv_p_tab;
+    std::vector<CosetRep> reps;
+    std::vector<uint32_t> m0_tab;
+    std::vector<uint32_t> m1_tab;
+
+    inline uint32_t mod_p(int64_t x) const {
+        int64_t r = x % (int64_t)p;
+        return (uint32_t)(r < 0 ? r + p : r);
+    }
+    inline uint64_t mod_p2(int64_t x) const {
+        int64_t r = x % (int64_t)p2;
+        return (uint64_t)(r < 0 ? r + (int64_t)p2 : r);
+    }
+
+    inline uint64_t phi_a_mod_p2(int64_t num, int64_t den) const {
+        if (den == 0) return 0;
+        int32_t s1 = sym2_frac(num, den);
+        int32_t s2 = sym2_frac(num * (int64_t)p, den);
+        uint64_t v1 = mod_p2(s1) * inv2_p2 % p2;
+        uint64_t v2 = mod_p2(s2) * inv2_p2 % p2;
+        uint64_t sub = (unsigned __int128)v2 * ainv_p2 % p2;
+        return (v1 >= sub) ? (v1 - sub) : (v1 + p2 - sub);
+    }
+
+    inline uint32_t phi_a_mod_p(int64_t num, int64_t den) const {
+        if (den == 0) return 0;
+        int32_t s1 = sym2_frac(num, den);
+        int32_t s2 = sym2_frac(num * (int64_t)p, den);
+        uint32_t v1 = (uint64_t)mod_p(s1) * inv2_p % p;
+        uint32_t v2 = (uint64_t)mod_p(s2) * inv2_p % p;
+        uint32_t sub = (uint64_t)v2 * ainv_p % p;
+        return (v1 >= sub) ? (v1 - sub) : (v1 + p - sub);
+    }
+
+    uint32_t direct_m1_coset_scalar(uint32_t idx) const {
+        const CosetRep& R = reps[idx];
+        if (R.A == 0 && R.B == -1 && R.C == 1 && R.D != 0) {
+            uint64_t D_abs = (R.D > 0) ? (uint64_t)R.D : (uint64_t)(-(int64_t)R.D);
+            bool neg = (R.D > 0);
+            uint64_t pD = (uint64_t)p * D_abs;
+            uint32_t d_mod_p = (uint32_t)(D_abs % p);
+            uint32_t a_bad = (d_mod_p == 0) ? 0 : (p - inv_p_tab[d_mod_p]);
+            int64_t acc = 0;
+            uint64_t num = 1 + D_abs;
+            for (uint32_t a = 1; a < p; ++a, num += D_abs) {
+                int32_t s2;
+                if (__builtin_expect(a != a_bad, 1)) {
+                    s2 = cf_eval_coprime_u64(num, pD);
+                } else {
+                    uint64_t num_div_p = num / p;
+                    s2 = (num_div_p == D_abs) ? 0 : cf_eval_coprime_u64(num_div_p, D_abs);
+                }
+                acc += (int64_t)a * s2;
+            }
+            uint32_t f1 = (uint64_t)mod_p(acc) * inv2_p % p * ainv_p % p;
+            return neg ? ((f1 == 0) ? 0 : (p - f1)) : f1;
+        }
+        int64_t acc = 0;
+        for (uint32_t a = 1; a < p; ++a) {
+            uint32_t vs = (R.D == 0) ? 0 : phi_a_mod_p((int64_t)R.B + (int64_t)a * R.D, (int64_t)p * R.D);
+            uint32_t vr = (R.C == 0) ? 0 : phi_a_mod_p((int64_t)R.A + (int64_t)a * R.C, (int64_t)p * R.C);
+            int32_t diff = (int32_t)vs - (int32_t)vr;
+            if (diff < 0) diff += p;
+            acc = (acc + (int64_t)a * diff) % p;
+        }
+        return (uint64_t)acc * ainv_p % p;
+    }
+
+#if defined(__AVX2__) && defined(__FMA__)
+    uint32_t direct_m1_coset_avx2(uint32_t idx) const {
+        const CosetRep& R = reps[idx];
+        if (!SYM_FOLDED || R.A != 0 || R.B != -1 || R.C != 1 || R.D == 0) {
+            return direct_m1_coset_scalar(idx);
+        }
+        const uint64_t D_abs = (R.D > 0) ? (uint64_t)R.D : (uint64_t)(-(int64_t)R.D);
+        const uint64_t pD = (uint64_t)p * D_abs;
+        if (pD >= (1ULL << 40)) {
+            return direct_m1_coset_scalar(idx);
+        }
+        const bool neg = (R.D > 0);
+        const uint32_t d_mod_p = (uint32_t)(D_abs % p);
+        const uint32_t a_bad = (d_mod_p == 0) ? 0 : (p - inv_p_tab[d_mod_p]);
+
+        int64_t total_acc = 0;
+        if (a_bad >= 1 && a_bad < p) {
+            uint64_t num_bad = 1 + (uint64_t)a_bad * D_abs;
+            uint64_t num_div_p = num_bad / p;
+            int32_t s2 = (num_div_p == D_abs) ? 0 : cf_eval_coprime_u64(num_div_p, D_abs);
+            total_acc += (int64_t)a_bad * s2;
+        }
+
+        const __m256d zero   = _mm256_setzero_pd();
+        const __m256d one    = _mm256_set1_pd(1.0);
+        const __m256d cN     = _mm256_set1_pd((double)N_COND);
+        const __m256d cHalfN = _mm256_set1_pd((double)HALF_N);
+        const __m256d invNv  = _mm256_set1_pd(INV_N_UP);
+        const double pD_d    = (double)pD;
+
+        alignas(32) double xd[16], yd[16], m2d[16], m1d[16];
+        alignas(32) int32_t idx_buf[16];
+        int32_t acc[16];
+        uint32_t a_cur[16];
+        bool valid[16];
+        for (int k = 0; k < 16; ++k) {
+            xd[k] = 0.0; yd[k] = 0.0; m2d[k] = 0.0; m1d[k] = 1.0;
+            acc[k] = 0; a_cur[k] = 0; valid[k] = false;
+        }
+
+        uint32_t cur_a = 1;
+        uint64_t cur_num = 1 + D_abs;
+        bool stream_exhausted = (cur_a >= p);
+
+        auto next_frac = [&](double& out_y, uint32_t& out_a) -> bool {
+            if (cur_a == a_bad) {
+                ++cur_a;
+                cur_num += D_abs;
+            }
+            if (cur_a >= p) {
+                stream_exhausted = true;
+                return false;
+            }
+            out_y = (double)cur_num;
+            out_a = cur_a;
+            ++cur_a;
+            cur_num += D_abs;
+            return true;
+        };
+
+        __m256d x0 = zero, y0 = zero, qm2_0 = zero, qm1_0 = one;
+        __m256d x1 = zero, y1 = zero, qm2_1 = zero, qm1_1 = one;
+        __m256d x2 = zero, y2 = zero, qm2_2 = zero, qm1_2 = one;
+        __m256d x3 = zero, y3 = zero, qm2_3 = zero, qm1_3 = one;
+
+        while (true) {
+            int mask0 = _mm256_movemask_pd(_mm256_cmp_pd(y0, zero, _CMP_GT_OQ));
+            int mask1 = _mm256_movemask_pd(_mm256_cmp_pd(y1, zero, _CMP_GT_OQ));
+            int mask2 = _mm256_movemask_pd(_mm256_cmp_pd(y2, zero, _CMP_GT_OQ));
+            int mask3 = _mm256_movemask_pd(_mm256_cmp_pd(y3, zero, _CMP_GT_OQ));
+            int active = mask0 | (mask1 << 4) | (mask2 << 8) | (mask3 << 12);
+
+            if (active != 0xFFFF) {
+                if (!stream_exhausted) {
+                    auto refill_grp = [&](int g, int mg, __m256d& xg, __m256d& yg, __m256d& m2g, __m256d& m1g) {
+                        if (mg == 0xF) return;
+                        int base = g * 4;
+                        _mm256_store_pd(xd + base,  xg);  _mm256_store_pd(yd + base,  yg);
+                        _mm256_store_pd(m2d + base, m2g); _mm256_store_pd(m1d + base, m1g);
+                        int inact = (~mg) & 0xF;
+                        while (inact != 0) {
+                            int sub = __builtin_ctz(inact);
+                            inact &= (inact - 1);
+                            int k = base + sub;
+                            if (valid[k]) {
+                                total_acc += (int64_t)a_cur[k] * acc[k];
+                                acc[k] = 0;
+                            }
+                            double ny;
+                            uint32_t na;
+                            if (next_frac(ny, na)) {
+                                xd[k] = pD_d; yd[k] = ny; m2d[k] = 0.0; m1d[k] = 1.0;
+                                acc[k] = 0; a_cur[k] = na; valid[k] = true;
+                                active |= (1 << k);
+                            } else {
+                                xd[k] = 0.0; yd[k] = 0.0; valid[k] = false;
+                            }
+                        }
+                        xg  = _mm256_load_pd(xd + base);  yg  = _mm256_load_pd(yd + base);
+                        m2g = _mm256_load_pd(m2d + base); m1g = _mm256_load_pd(m1d + base);
+                    };
+                    refill_grp(0, mask0, x0, y0, qm2_0, qm1_0);
+                    refill_grp(1, mask1, x1, y1, qm2_1, qm1_1);
+                    refill_grp(2, mask2, x2, y2, qm2_2, qm1_2);
+                    refill_grp(3, mask3, x3, y3, qm2_3, qm1_3);
+                } else {
+                    int inact = (~active) & 0xFFFF;
+                    while (inact != 0) {
+                        int k = __builtin_ctz(inact);
+                        inact &= (inact - 1);
+                        if (valid[k]) {
+                            total_acc += (int64_t)a_cur[k] * acc[k];
+                            acc[k] = 0;
+                            valid[k] = false;
+                        }
+                    }
+                    if (active == 0) break;
+                }
+            }
+
+            if (__builtin_expect(active == 0xFFFF, 1)) {
+                // Exact-guarded float-reciprocal Euclidean division on all 16 active lanes
+                __m256d a0 = _mm256_floor_pd(_mm256_mul_pd(x0, _mm256_cvtps_pd(_mm_rcp_ps(_mm256_cvtpd_ps(y0)))));
+                __m256d a1 = _mm256_floor_pd(_mm256_mul_pd(x1, _mm256_cvtps_pd(_mm_rcp_ps(_mm256_cvtpd_ps(y1)))));
+                __m256d a2 = _mm256_floor_pd(_mm256_mul_pd(x2, _mm256_cvtps_pd(_mm_rcp_ps(_mm256_cvtpd_ps(y2)))));
+                __m256d a3 = _mm256_floor_pd(_mm256_mul_pd(x3, _mm256_cvtps_pd(_mm_rcp_ps(_mm256_cvtpd_ps(y3)))));
+
+                __m256d r0 = _mm256_fnmadd_pd(a0, y0, x0);
+                __m256d r1 = _mm256_fnmadd_pd(a1, y1, x1);
+                __m256d r2 = _mm256_fnmadd_pd(a2, y2, x2);
+                __m256d r3 = _mm256_fnmadd_pd(a3, y3, x3);
+
+                __m256d nm0 = _mm256_cmp_pd(r0, zero, _CMP_LT_OQ);
+                __m256d nm1 = _mm256_cmp_pd(r1, zero, _CMP_LT_OQ);
+                __m256d nm2 = _mm256_cmp_pd(r2, zero, _CMP_LT_OQ);
+                __m256d nm3 = _mm256_cmp_pd(r3, zero, _CMP_LT_OQ);
+                a0 = _mm256_sub_pd(a0, _mm256_and_pd(nm0, one)); r0 = _mm256_add_pd(r0, _mm256_and_pd(nm0, y0));
+                a1 = _mm256_sub_pd(a1, _mm256_and_pd(nm1, one)); r1 = _mm256_add_pd(r1, _mm256_and_pd(nm1, y1));
+                a2 = _mm256_sub_pd(a2, _mm256_and_pd(nm2, one)); r2 = _mm256_add_pd(r2, _mm256_and_pd(nm2, y2));
+                a3 = _mm256_sub_pd(a3, _mm256_and_pd(nm3, one)); r3 = _mm256_add_pd(r3, _mm256_and_pd(nm3, y3));
+
+                __m256d gm0 = _mm256_cmp_pd(r0, y0, _CMP_GE_OQ);
+                __m256d gm1 = _mm256_cmp_pd(r1, y1, _CMP_GE_OQ);
+                __m256d gm2 = _mm256_cmp_pd(r2, y2, _CMP_GE_OQ);
+                __m256d gm3 = _mm256_cmp_pd(r3, y3, _CMP_GE_OQ);
+                a0 = _mm256_add_pd(a0, _mm256_and_pd(gm0, one)); r0 = _mm256_sub_pd(r0, _mm256_and_pd(gm0, y0));
+                a1 = _mm256_add_pd(a1, _mm256_and_pd(gm1, one)); r1 = _mm256_sub_pd(r1, _mm256_and_pd(gm1, y1));
+                a2 = _mm256_add_pd(a2, _mm256_and_pd(gm2, one)); r2 = _mm256_sub_pd(r2, _mm256_and_pd(gm2, y2));
+                a3 = _mm256_add_pd(a3, _mm256_and_pd(gm3, one)); r3 = _mm256_sub_pd(r3, _mm256_and_pd(gm3, y3));
+
+                __m256d bad0 = _mm256_or_pd(_mm256_cmp_pd(r0, zero, _CMP_LT_OQ), _mm256_cmp_pd(r0, y0, _CMP_GE_OQ));
+                __m256d bad1 = _mm256_or_pd(_mm256_cmp_pd(r1, zero, _CMP_LT_OQ), _mm256_cmp_pd(r1, y1, _CMP_GE_OQ));
+                __m256d bad2 = _mm256_or_pd(_mm256_cmp_pd(r2, zero, _CMP_LT_OQ), _mm256_cmp_pd(r2, y2, _CMP_GE_OQ));
+                __m256d bad3 = _mm256_or_pd(_mm256_cmp_pd(r3, zero, _CMP_LT_OQ), _mm256_cmp_pd(r3, y3, _CMP_GE_OQ));
+                if (__builtin_expect(_mm256_movemask_pd(_mm256_or_pd(_mm256_or_pd(bad0, bad1), _mm256_or_pd(bad2, bad3))) != 0, 0)) {
+                    if (_mm256_movemask_pd(bad0)) { a0 = _mm256_floor_pd(_mm256_div_pd(x0, y0)); r0 = _mm256_fnmadd_pd(a0, y0, x0); }
+                    if (_mm256_movemask_pd(bad1)) { a1 = _mm256_floor_pd(_mm256_div_pd(x1, y1)); r1 = _mm256_fnmadd_pd(a1, y1, x1); }
+                    if (_mm256_movemask_pd(bad2)) { a2 = _mm256_floor_pd(_mm256_div_pd(x2, y2)); r2 = _mm256_fnmadd_pd(a2, y2, x2); }
+                    if (_mm256_movemask_pd(bad3)) { a3 = _mm256_floor_pd(_mm256_div_pd(x3, y3)); r3 = _mm256_fnmadd_pd(a3, y3, x3); }
+                }
+
+                // Reduce a_mod = a mod N first so a_mod * qm1 + qm2 < N^2 < 2^20
+                __m256d am0 = _mm256_fnmadd_pd(_mm256_floor_pd(_mm256_mul_pd(a0, invNv)), cN, a0);
+                __m256d am1 = _mm256_fnmadd_pd(_mm256_floor_pd(_mm256_mul_pd(a1, invNv)), cN, a1);
+                __m256d am2 = _mm256_fnmadd_pd(_mm256_floor_pd(_mm256_mul_pd(a2, invNv)), cN, a2);
+                __m256d am3 = _mm256_fnmadd_pd(_mm256_floor_pd(_mm256_mul_pd(a3, invNv)), cN, a3);
+                am0 = _mm256_add_pd(am0, _mm256_and_pd(_mm256_cmp_pd(am0, zero, _CMP_LT_OQ), cN));
+                am1 = _mm256_add_pd(am1, _mm256_and_pd(_mm256_cmp_pd(am1, zero, _CMP_LT_OQ), cN));
+                am2 = _mm256_add_pd(am2, _mm256_and_pd(_mm256_cmp_pd(am2, zero, _CMP_LT_OQ), cN));
+                am3 = _mm256_add_pd(am3, _mm256_and_pd(_mm256_cmp_pd(am3, zero, _CMP_LT_OQ), cN));
+
+                __m256d z0 = _mm256_fmadd_pd(am0, qm1_0, qm2_0);
+                __m256d z1 = _mm256_fmadd_pd(am1, qm1_1, qm2_1);
+                __m256d z2 = _mm256_fmadd_pd(am2, qm1_2, qm2_2);
+                __m256d z3 = _mm256_fmadd_pd(am3, qm1_3, qm2_3);
+
+                __m256d qk0 = _mm256_fnmadd_pd(_mm256_floor_pd(_mm256_mul_pd(z0, invNv)), cN, z0);
+                __m256d qk1 = _mm256_fnmadd_pd(_mm256_floor_pd(_mm256_mul_pd(z1, invNv)), cN, z1);
+                __m256d qk2 = _mm256_fnmadd_pd(_mm256_floor_pd(_mm256_mul_pd(z2, invNv)), cN, z2);
+                __m256d qk3 = _mm256_fnmadd_pd(_mm256_floor_pd(_mm256_mul_pd(z3, invNv)), cN, z3);
+
+                __m256d u0 = _mm256_min_pd(qk0, _mm256_sub_pd(cN, qk0));
+                __m256d u1 = _mm256_min_pd(qk1, _mm256_sub_pd(cN, qk1));
+                __m256d u2 = _mm256_min_pd(qk2, _mm256_sub_pd(cN, qk2));
+                __m256d u3 = _mm256_min_pd(qk3, _mm256_sub_pd(cN, qk3));
+
+                __m256d v0 = _mm256_min_pd(qm1_0, _mm256_sub_pd(cN, qm1_0));
+                __m256d v1 = _mm256_min_pd(qm1_1, _mm256_sub_pd(cN, qm1_1));
+                __m256d v2 = _mm256_min_pd(qm1_2, _mm256_sub_pd(cN, qm1_2));
+                __m256d v3 = _mm256_min_pd(qm1_3, _mm256_sub_pd(cN, qm1_3));
+
+                _mm_store_si128((__m128i*)(idx_buf),      _mm256_cvttpd_epi32(_mm256_fmadd_pd(u0, cHalfN, v0)));
+                _mm_store_si128((__m128i*)(idx_buf + 4),  _mm256_cvttpd_epi32(_mm256_fmadd_pd(u1, cHalfN, v1)));
+                _mm_store_si128((__m128i*)(idx_buf + 8),  _mm256_cvttpd_epi32(_mm256_fmadd_pd(u2, cHalfN, v2)));
+                _mm_store_si128((__m128i*)(idx_buf + 12), _mm256_cvttpd_epi32(_mm256_fmadd_pd(u3, cHalfN, v3)));
+
+                x0 = y0; y0 = r0; qm2_0 = qm1_0; qm1_0 = qk0;
+                x1 = y1; y1 = r1; qm2_1 = qm1_1; qm1_1 = qk1;
+                x2 = y2; y2 = r2; qm2_2 = qm1_2; qm1_2 = qk2;
+                x3 = y3; y3 = r3; qm2_3 = qm1_3; qm1_3 = qk3;
+
+                for (int k = 0; k < 16; ++k) acc[k] += TN_FOLDED[idx_buf[k]];
+            } else {
+                __m256d g0 = _mm256_cmp_pd(y0, zero, _CMP_GT_OQ);
+                __m256d g1 = _mm256_cmp_pd(y1, zero, _CMP_GT_OQ);
+                __m256d g2 = _mm256_cmp_pd(y2, zero, _CMP_GT_OQ);
+                __m256d g3 = _mm256_cmp_pd(y3, zero, _CMP_GT_OQ);
+
+                __m256d a0 = _mm256_floor_pd(_mm256_div_pd(x0, _mm256_blendv_pd(one, y0, g0)));
+                __m256d a1 = _mm256_floor_pd(_mm256_div_pd(x1, _mm256_blendv_pd(one, y1, g1)));
+                __m256d a2 = _mm256_floor_pd(_mm256_div_pd(x2, _mm256_blendv_pd(one, y2, g2)));
+                __m256d a3 = _mm256_floor_pd(_mm256_div_pd(x3, _mm256_blendv_pd(one, y3, g3)));
+
+                __m256d r0 = _mm256_and_pd(g0, _mm256_fnmadd_pd(a0, y0, x0));
+                __m256d r1 = _mm256_and_pd(g1, _mm256_fnmadd_pd(a1, y1, x1));
+                __m256d r2 = _mm256_and_pd(g2, _mm256_fnmadd_pd(a2, y2, x2));
+                __m256d r3 = _mm256_and_pd(g3, _mm256_fnmadd_pd(a3, y3, x3));
+
+                __m256d am0 = _mm256_fnmadd_pd(_mm256_floor_pd(_mm256_mul_pd(a0, invNv)), cN, a0);
+                __m256d am1 = _mm256_fnmadd_pd(_mm256_floor_pd(_mm256_mul_pd(a1, invNv)), cN, a1);
+                __m256d am2 = _mm256_fnmadd_pd(_mm256_floor_pd(_mm256_mul_pd(a2, invNv)), cN, a2);
+                __m256d am3 = _mm256_fnmadd_pd(_mm256_floor_pd(_mm256_mul_pd(a3, invNv)), cN, a3);
+                am0 = _mm256_add_pd(am0, _mm256_and_pd(_mm256_cmp_pd(am0, zero, _CMP_LT_OQ), cN));
+                am1 = _mm256_add_pd(am1, _mm256_and_pd(_mm256_cmp_pd(am1, zero, _CMP_LT_OQ), cN));
+                am2 = _mm256_add_pd(am2, _mm256_and_pd(_mm256_cmp_pd(am2, zero, _CMP_LT_OQ), cN));
+                am3 = _mm256_add_pd(am3, _mm256_and_pd(_mm256_cmp_pd(am3, zero, _CMP_LT_OQ), cN));
+
+                __m256d z0 = _mm256_fmadd_pd(am0, qm1_0, qm2_0);
+                __m256d z1 = _mm256_fmadd_pd(am1, qm1_1, qm2_1);
+                __m256d z2 = _mm256_fmadd_pd(am2, qm1_2, qm2_2);
+                __m256d z3 = _mm256_fmadd_pd(am3, qm1_3, qm2_3);
+
+                __m256d qk0 = _mm256_fnmadd_pd(_mm256_floor_pd(_mm256_mul_pd(z0, invNv)), cN, z0);
+                __m256d qk1 = _mm256_fnmadd_pd(_mm256_floor_pd(_mm256_mul_pd(z1, invNv)), cN, z1);
+                __m256d qk2 = _mm256_fnmadd_pd(_mm256_floor_pd(_mm256_mul_pd(z2, invNv)), cN, z2);
+                __m256d qk3 = _mm256_fnmadd_pd(_mm256_floor_pd(_mm256_mul_pd(z3, invNv)), cN, z3);
+
+                __m256d u0 = _mm256_min_pd(qk0, _mm256_sub_pd(cN, qk0));
+                __m256d u1 = _mm256_min_pd(qk1, _mm256_sub_pd(cN, qk1));
+                __m256d u2 = _mm256_min_pd(qk2, _mm256_sub_pd(cN, qk2));
+                __m256d u3 = _mm256_min_pd(qk3, _mm256_sub_pd(cN, qk3));
+
+                __m256d v0 = _mm256_min_pd(qm1_0, _mm256_sub_pd(cN, qm1_0));
+                __m256d v1 = _mm256_min_pd(qm1_1, _mm256_sub_pd(cN, qm1_1));
+                __m256d v2 = _mm256_min_pd(qm1_2, _mm256_sub_pd(cN, qm1_2));
+                __m256d v3 = _mm256_min_pd(qm1_3, _mm256_sub_pd(cN, qm1_3));
+
+                _mm_store_si128((__m128i*)(idx_buf),      _mm256_cvttpd_epi32(_mm256_fmadd_pd(u0, cHalfN, v0)));
+                _mm_store_si128((__m128i*)(idx_buf + 4),  _mm256_cvttpd_epi32(_mm256_fmadd_pd(u1, cHalfN, v1)));
+                _mm_store_si128((__m128i*)(idx_buf + 8),  _mm256_cvttpd_epi32(_mm256_fmadd_pd(u2, cHalfN, v2)));
+                _mm_store_si128((__m128i*)(idx_buf + 12), _mm256_cvttpd_epi32(_mm256_fmadd_pd(u3, cHalfN, v3)));
+
+                x0 = y0; y0 = r0; qm2_0 = qm1_0; qm1_0 = qk0;
+                x1 = y1; y1 = r1; qm2_1 = qm1_1; qm1_1 = qk1;
+                x2 = y2; y2 = r2; qm2_2 = qm1_2; qm1_2 = qk2;
+                x3 = y3; y3 = r3; qm2_3 = qm1_3; qm1_3 = qk3;
+
+                for (int k = 0; k < 16; ++k) {
+                    if (active & (1 << k)) acc[k] += TN_FOLDED[idx_buf[k]];
+                }
+            }
+        }
+        uint32_t f1 = (uint64_t)mod_p(total_acc) * inv2_p % p * ainv_p % p;
+        return neg ? ((f1 == 0) ? 0 : (p - f1)) : f1;
+    }
+#endif
+
+    inline uint32_t direct_m1_coset(uint32_t idx) const {
+#if defined(__AVX2__) && defined(__FMA__)
+        return direct_m1_coset_avx2(idx);
+#else
+        return direct_m1_coset_scalar(idx);
+#endif
+    }
+
+    inline void decompose_m1(int64_t mA, int64_t mB, int64_t mC, int64_t mD,
+                             uint32_t& idx, uint32_t& c0, uint32_t& k1) const {
+        int32_t cN = (int32_t)(mC % N_COND); if (cN < 0) cN += N_COND;
+        int32_t dN = (int32_t)(mD % N_COND); if (dN < 0) dN += N_COND;
+        int32_t cp = (int32_t)(mC % (int64_t)p); if (cp < 0) cp += p;
+        int32_t dp = (int32_t)(mD % (int64_t)p); if (dp < 0) dp += p;
+        uint32_t iN = (cN == 0) ? (uint32_t)N_COND : ((uint32_t)dN * INV_N[cN]) % N_COND;
+        uint32_t ip = (cp == 0) ? p : (uint32_t)(((uint64_t)dp * inv_p_tab[cp]) % p);
+        idx = iN * (p + 1) + ip;
+
+        uint32_t gA, gB;
+        if (__builtin_expect(iN < (uint32_t)N_COND && ip < p, 1)) {
+            gA = mod_p((mA % (int64_t)p) * (int64_t)ip - mB);
+            gB = mod_p(mA);
+        } else {
+            const CosetRep& R = reps[idx];
+            gA = mod_p(mA * R.D - mB * R.C);
+            gB = mod_p(-mA * R.B + mB * R.A);
+        }
+        uint32_t neg_gAgB = (gA == 0 || gB == 0) ? 0 : (p - (uint32_t)((uint64_t)gA * gB % p));
+        c0 = (uint32_t)((uint64_t)neg_gAgB * m0_tab[idx] % p);
+        k1 = (uint32_t)((uint64_t)gA * gA % p);
+    }
+
+    Solver(uint32_t prime_p, int32_t trace_ap) : p(prime_p), ap(trace_ap) {
+        p2 = (uint64_t)p * p;
+        p3 = p2 * p;
+        inv_p_tab.assign(p, 0);
+        for (uint32_t i = 1; i < p; ++i) inv_p_tab[i] = (uint32_t)mod_pow_u128(i, p - 2, p);
+        alpha_p = mod_p(ap);
+        ainv_p = inv_p_tab[alpha_p];
+        uint64_t ap_mod_p2 = mod_p2(ap);
+        uint64_t ap_inv_p2 = mod_pow_u128(ap_mod_p2, p * (p - 1) - 1, p2);
+        uint64_t corr = (unsigned __int128)p * ap_inv_p2 % p2;
+        alpha_p2 = (ap_mod_p2 >= corr) ? (ap_mod_p2 - corr) : (ap_mod_p2 + p2 - corr);
+        ainv_p2 = mod_pow_u128(alpha_p2, p * (p - 1) - 1, p2);
+        inv2_p = (p + 1) / 2;
+        inv2_p2 = (p2 + 1) / 2;
+        nC = (uint32_t)(N_COND + 1) * (p + 1);
+    }
+
+    bool run_and_verify(uint64_t expected_c2_mod_p2) {
+        auto t0 = std::chrono::steady_clock::now();
+        reps.resize(nC);
+        m0_tab.resize(nC);
+
+        const int64_t M = (int64_t)N_COND * p;
+        const int64_t halfM = (M - 1) / 2;
+        int64_t invN_mod_p = inv_p_tab[N_COND % p];
+        int64_t invp_mod_N = INV_N[p % N_COND];
+        const int64_t crt_N = (int64_t)p * invp_mod_N;
+        const int64_t crt_p = (int64_t)N_COND * invN_mod_p;
+
+        for (uint32_t iN = 0; iN <= (uint32_t)N_COND; ++iN) {
+            for (uint32_t ip = 0; ip <= p; ++ip) {
+                uint32_t idx = iN * (p + 1) + ip;
+                if (iN < (uint32_t)N_COND && ip < p) {
+                    int64_t D = ((int64_t)iN * crt_N + (int64_t)ip * crt_p) % M;
+                    if (D > halfM) D -= M;
+                    reps[idx] = {0, -1, 1, (int32_t)D};
+                } else {
+                    int64_t cN = (iN == (uint32_t)N_COND) ? 0 : 1;
+                    int64_t dN = (iN == (uint32_t)N_COND) ? 1 : iN;
+                    int64_t cp = (ip == p) ? 0 : 1;
+                    int64_t dp = (ip == p) ? 1 : ip;
+                    int64_t C = (cN * crt_N + cp * crt_p) % M;
+                    int64_t D = (dN * crt_N + dp * crt_p) % M;
+                    if (C == 0) C = M;
+                    while (std::gcd(std::abs(C), std::abs(D)) != 1) C += M;
+                    int64_t u, v;
+                    ext_gcd(D, -C, u, v);
+                    reps[idx] = {(int32_t)u, (int32_t)v, (int32_t)C, (int32_t)D};
+                }
+            }
+        }
+
+        unsigned nth = std::max(1u, std::thread::hardware_concurrency());
+        std::atomic<uint32_t> cur{0};
+        std::vector<std::thread> pool;
+        for (unsigned t = 0; t < nth; ++t) {
+            pool.emplace_back([&]() {
+                while (true) {
+                    uint32_t s = cur.fetch_add(2048, std::memory_order_relaxed);
+                    if (s >= nC) break;
+                    uint32_t e = std::min(nC, s + 2048);
+                    for (uint32_t i = s; i < e; ++i) {
+                        const CosetRep& R = reps[i];
+                        uint32_t vs = (R.D == 0) ? 0 : phi_a_mod_p(R.B, R.D);
+                        uint32_t vr = (R.C == 0) ? 0 : phi_a_mod_p(R.A, R.C);
+                        m0_tab[i] = (vs >= vr) ? (vs - vr) : (vs + p - vr);
+                    }
+                }
+            });
+        }
+        for (auto& th : pool) th.join();
+
+        std::vector<uint32_t> uf_parent(nC), uf_mul(nC, 1), uf_add(nC, 0), uf_fval(nC, 0);
+        std::vector<uint8_t> uf_fixed(nC, 0);
+        for (uint32_t i = 0; i < nC; ++i) uf_parent[i] = i;
+
+        auto uf_find = [&](auto& self, uint32_t i) -> uint32_t {
+            if (uf_parent[i] == i) return i;
+            uint32_t par = uf_parent[i];
+            uint32_t r = self(self, par);
+            if (par != r) {
+                uf_add[i] = (uint32_t)(((uint64_t)uf_mul[i] * uf_add[par] + uf_add[i]) % p);
+                uf_mul[i] = (uint32_t)((uint64_t)uf_mul[i] * uf_mul[par] % p);
+                uf_parent[i] = r;
+            }
+            return r;
+        };
+
+        auto add_eq2 = [&](uint32_t i, uint32_t j, uint32_t k, uint32_t c) {
+            uint32_t ri = uf_find(uf_find, i);
+            uint32_t rj = uf_find(uf_find, j);
+            uint32_t ai = uf_mul[i];
+            uint32_t aj = (uint64_t)k * uf_mul[j] % p;
+            uint32_t cst = (uf_add[i] + (uint64_t)k * uf_add[j] + c) % p;
+            if (ri == rj) {
+                uint32_t coef = (ai + aj) % p;
+                if (coef != 0) {
+                    uint32_t val = (cst == 0) ? 0 : (uint32_t)((uint64_t)(p - cst) * inv_p_tab[coef] % p);
+                    uf_fixed[ri] = 1;
+                    uf_fval[ri] = val;
+                }
+                return;
+            }
+            uint32_t inv_ai = inv_p_tab[ai];
+            uint32_t m = (aj == 0) ? 0 : (uint32_t)((uint64_t)(p - aj) * inv_ai % p);
+            uint32_t b = (cst == 0) ? 0 : (uint32_t)((uint64_t)(p - cst) * inv_ai % p);
+            uf_parent[ri] = rj;
+            uf_mul[ri] = m;
+            uf_add[ri] = b;
+            if (uf_fixed[ri] && !uf_fixed[rj]) {
+                uint32_t diff = (uf_fval[ri] >= b) ? (uf_fval[ri] - b) : (uf_fval[ri] + p - b);
+                uf_fixed[rj] = 1;
+                uf_fval[rj] = (uint32_t)((uint64_t)diff * inv_p_tab[m] % p);
+            }
+        };
+
+        for (uint32_t i = 0; i < nC; ++i) {
+            const CosetRep& R = reps[i];
+            uint32_t jS, cS, kS, jI, cI, kI;
+            decompose_m1(R.B, -R.A, R.D, -R.C, jS, cS, kS);
+            add_eq2(i, jS, kS, cS);
+            decompose_m1(R.A, -R.B, -R.C, R.D, jI, cI, kI);
+            add_eq2(i, jI, kI, cI);
+        }
+        for (uint32_t i = 0; i < nC; ++i) uf_find(uf_find, i);
+
+        struct TriEq { uint32_t r[3]; uint32_t a[3]; uint32_t b; uint8_t len; };
+        std::vector<uint8_t> tri_seen(nC, 0);
+        std::vector<TriEq> tris;
+        tris.reserve(nC / 3);
+        for (uint32_t i = 0; i < nC; ++i) {
+            if (tri_seen[i]) continue;
+            const CosetRep& R = reps[i];
+            uint32_t j1, c1, k1, j2, c2, k2;
+            decompose_m1(R.B, -R.A - R.B, R.D, -R.C - R.D, j1, c1, k1);
+            decompose_m1(-R.A - R.B, R.A, -R.C - R.D, R.C, j2, c2, k2);
+            tri_seen[i] = tri_seen[j1] = tri_seen[j2] = 1;
+            uint32_t roots[3] = {uf_parent[i], uf_parent[j1], uf_parent[j2]};
+            uint32_t coefs[3] = {
+                uf_mul[i],
+                (uint32_t)((uint64_t)k1 * uf_mul[j1] % p),
+                (uint32_t)((uint64_t)k2 * uf_mul[j2] % p)
+            };
+            uint32_t cst = (uf_add[i] + c1 + (uint64_t)k1 * uf_add[j1] + c2 + (uint64_t)k2 * uf_add[j2]) % p;
+            TriEq eq{}; eq.b = cst; eq.len = 0;
+            for (int t = 0; t < 3; ++t) {
+                if (coefs[t] == 0) continue;
+                bool merged = false;
+                for (int u = 0; u < eq.len; ++u) {
+                    if (eq.r[u] == roots[t]) { eq.a[u] = (eq.a[u] + coefs[t]) % p; merged = true; break; }
+                }
+                if (!merged) { eq.r[eq.len] = roots[t]; eq.a[eq.len] = coefs[t]; eq.len++; }
+            }
+            TriEq clean{}; clean.b = eq.b; clean.len = 0;
+            for (int u = 0; u < eq.len; ++u) {
+                if (eq.a[u] != 0) { clean.r[clean.len] = eq.r[u]; clean.a[clean.len] = eq.a[u]; clean.len++; }
+            }
+            if (clean.len > 0) tris.push_back(clean);
+        }
+
+        uint32_t nT = (uint32_t)tris.size();
+        std::vector<uint32_t> deg(nC, 0);
+        for (const auto& eq : tris) for (int u = 0; u < eq.len; ++u) deg[eq.r[u]]++;
+        std::vector<uint32_t> head(nC + 1, 0);
+        for (uint32_t i = 0; i < nC; ++i) head[i + 1] = head[i] + deg[i];
+        std::vector<uint32_t> adj(head[nC]);
+        std::fill(deg.begin(), deg.end(), 0);
+        for (uint32_t ti = 0; ti < nT; ++ti) {
+            for (int u = 0; u < tris[ti].len; ++u) {
+                uint32_t r = tris[ti].r[u];
+                adj[head[r] + deg[r]++] = ti;
+            }
+        }
+
+        std::vector<uint8_t> det(nC, 0);
+        for (uint32_t i = 0; i < nC; ++i) if (uf_parent[i] == i && uf_fixed[i]) det[i] = 1;
+        struct ElimStep { uint32_t ti; uint32_t target_root; };
+        std::vector<ElimStep> elim_stack;
+        std::vector<uint8_t> tri_used(nT, 0);
+        std::vector<uint32_t> q_tri;
+        auto rem_undetermined = [&](uint32_t ti, uint32_t& last_r) -> int {
+            int cnt = 0;
+            for (int u = 0; u < tris[ti].len; ++u) {
+                uint32_t r = tris[ti].r[u];
+                if (!det[r]) { cnt++; last_r = r; }
+            }
+            return cnt;
+        };
+        for (uint32_t ti = 0; ti < nT; ++ti) {
+            uint32_t lr = 0;
+            if (rem_undetermined(ti, lr) == 1) q_tri.push_back(ti);
+        }
+        std::vector<uint32_t> seeds;
+        uint32_t q_pos = 0;
+        auto drain_queue = [&]() {
+            while (q_pos < q_tri.size()) {
+                uint32_t ti = q_tri[q_pos++];
+                if (tri_used[ti]) continue;
+                uint32_t lr = 0;
+                if (rem_undetermined(ti, lr) == 1) {
+                    tri_used[ti] = 1; det[lr] = 1;
+                    elim_stack.push_back({ti, lr});
+                    for (uint32_t pa = head[lr]; pa < head[lr + 1]; ++pa) {
+                        uint32_t tj = adj[pa];
+                        if (!tri_used[tj]) {
+                            uint32_t lr2 = 0;
+                            if (rem_undetermined(tj, lr2) == 1) q_tri.push_back(tj);
+                        }
+                    }
+                }
+            }
+        };
+        drain_queue();
+        for (uint32_t i = 0; i < nC; ++i) {
+            if (uf_parent[i] == i && !det[i]) {
+                det[i] = 1; seeds.push_back(i);
+                for (uint32_t pa = head[i]; pa < head[i + 1]; ++pa) {
+                    uint32_t tj = adj[pa];
+                    if (!tri_used[tj]) {
+                        uint32_t lr2 = 0;
+                        if (rem_undetermined(tj, lr2) == 1) q_tri.push_back(tj);
+                    }
+                }
+                drain_queue();
+            }
+        }
+
+        uint32_t nS = (uint32_t)seeds.size();
+        std::vector<int32_t> best_coset(nC, -1);
+        for (uint32_t i = 0; i < nC; ++i) {
+            uint32_t r = uf_parent[i];
+            if (best_coset[r] < 0) best_coset[r] = (int32_t)i;
+            else {
+                const CosetRep& Ccur = reps[best_coset[r]];
+                const CosetRep& Cnew = reps[i];
+                bool cur_fast = (Ccur.A == 0 && Ccur.B == -1 && Ccur.C == 1 && Ccur.D != 0);
+                bool new_fast = (Cnew.A == 0 && Cnew.B == -1 && Cnew.C == 1 && Cnew.D != 0);
+                if (new_fast && (!cur_fast || std::abs(Cnew.D) < std::abs(Ccur.D))) best_coset[r] = (int32_t)i;
+            }
+        }
+
+        struct CkptHeader {
+            uint32_t magic;
+            uint32_t N;
+            uint32_t p;
+            uint32_t nS;
+        };
+        const uint32_t CKPT_MAGIC = 0x50533032u;
+        const uint32_t SENTINEL   = 0xFFFFFFFFu;
+        bool use_ckpt = (nS >= 500);
+        std::string ckpt_path = "checkpoints/ps_seeds_" + std::to_string(N_COND) + "_" + std::to_string(p) + ".bin";
+
+        std::vector<uint32_t> seed_vals(nS, SENTINEL);
+        uint32_t preloaded = 0;
+        if (use_ckpt) {
+            if (FILE* fp = std::fopen(ckpt_path.c_str(), "rb")) {
+                CkptHeader hdr{};
+                if (std::fread(&hdr, sizeof(hdr), 1, fp) == 1 &&
+                    hdr.magic == CKPT_MAGIC && hdr.N == (uint32_t)N_COND && hdr.p == p && hdr.nS == nS) {
+                    if (std::fread(seed_vals.data(), sizeof(uint32_t), nS, fp) == nS) {
+                        for (uint32_t s = 0; s < nS; ++s) if (seed_vals[s] != SENTINEL) ++preloaded;
+                    } else {
+                        std::fill(seed_vals.begin(), seed_vals.end(), SENTINEL);
+                    }
+                }
+                std::fclose(fp);
+            }
+            if (p >= 10000) {
+                std::printf("[N=%d, p=%u] Setup %.2f s: %u cosets -> %u seeds (%u already checkpointed)\n",
+                            N_COND, p, std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count(),
+                            nC, nS, preloaded);
+                std::fflush(stdout);
+            }
+        }
+
+        std::mutex ckpt_mtx;
+        auto last_ckpt = std::chrono::steady_clock::now();
+        auto save_ckpt = [&]() {
+            if (!use_ckpt) return;
+            std::string tmp_path = ckpt_path + ".tmp";
+            if (FILE* fp = std::fopen(tmp_path.c_str(), "wb")) {
+                CkptHeader hdr{CKPT_MAGIC, (uint32_t)N_COND, p, nS};
+                std::fwrite(&hdr, sizeof(hdr), 1, fp);
+                std::fwrite(seed_vals.data(), sizeof(uint32_t), nS, fp);
+                std::fclose(fp);
+                std::rename(tmp_path.c_str(), ckpt_path.c_str());
+            }
+        };
+
+        std::atomic<uint32_t> next_s{0};
+        std::atomic<uint32_t> done_s{preloaded};
+        pool.clear();
+        for (unsigned t = 0; t < nth; ++t) {
+            pool.emplace_back([&]() {
+                while (true) {
+                    uint32_t b0 = next_s.fetch_add(16, std::memory_order_relaxed);
+                    if (b0 >= nS) break;
+                    uint32_t b1 = std::min(nS, b0 + 16);
+                    uint32_t did = 0;
+                    for (uint32_t s = b0; s < b1; ++s) {
+                        if (seed_vals[s] != SENTINEL) continue;
+                        uint32_t r = seeds[s];
+                        uint32_t ci = best_coset[r];
+                        uint32_t val_ci = direct_m1_coset(ci);
+                        uint32_t diff = (val_ci >= uf_add[ci]) ? (val_ci - uf_add[ci]) : (val_ci + p - uf_add[ci]);
+                        seed_vals[s] = (uint32_t)((uint64_t)diff * inv_p_tab[uf_mul[ci]] % p);
+                        ++did;
+                    }
+                    if (did > 0 && use_ckpt) {
+                        uint32_t tot_done = done_s.fetch_add(did, std::memory_order_relaxed) + did;
+                        if (p >= 10000 && (tot_done & 4095u) < 16u) {
+                            std::lock_guard<std::mutex> lk(ckpt_mtx);
+                            auto now = std::chrono::steady_clock::now();
+                            if (std::chrono::duration<double>(now - last_ckpt).count() >= 30.0) {
+                                save_ckpt();
+                                last_ckpt = now;
+                                double dt_s = std::chrono::duration<double>(now - t0).count();
+                                std::printf("  [ckpt N=%d, p=%u] %u / %u seeds (%.1f%%) at %.1f s\n",
+                                            N_COND, p, tot_done, nS, 100.0 * tot_done / nS, dt_s);
+                                std::fflush(stdout);
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        for (auto& th : pool) th.join();
+        if (use_ckpt && preloaded < nS) save_ckpt();
+
+        std::vector<uint32_t> root_val(nC, 0);
+        for (uint32_t i = 0; i < nC; ++i) if (uf_parent[i] == i && uf_fixed[i]) root_val[i] = uf_fval[i];
+        for (uint32_t s = 0; s < nS; ++s) root_val[seeds[s]] = seed_vals[s];
+        for (const auto& step : elim_stack) {
+            const TriEq& eq = tris[step.ti];
+            uint32_t target = step.target_root, a_tgt = 0;
+            uint64_t sum_other = eq.b;
+            for (int u = 0; u < eq.len; ++u) {
+                if (eq.r[u] == target) a_tgt = eq.a[u];
+                else sum_other += (uint64_t)eq.a[u] * root_val[eq.r[u]];
+            }
+            sum_other %= p;
+            uint32_t rhs = (sum_other == 0) ? 0 : (uint32_t)(p - sum_other);
+            root_val[target] = (uint32_t)((uint64_t)rhs * inv_p_tab[a_tgt] % p);
+        }
+
+        m1_tab.resize(nC);
+        for (uint32_t i = 0; i < nC; ++i) {
+            uint32_t r = uf_parent[i];
+            m1_tab[i] = (uint32_t)(((uint64_t)uf_mul[i] * root_val[r] + uf_add[i]) % p);
+        }
+
+        uint32_t ncheck = std::min(100u, nC);
+        uint32_t step_c = std::max(1u, nC / ncheck);
+        for (uint32_t k = 0, ci = 0; k < ncheck && ci < nC; ++k, ci += step_c) {
+            uint32_t sc = direct_m1_coset_scalar(ci);
+            if (sc != m1_tab[ci]) {
+                std::fprintf(stderr, "FATAL: coset self-check mismatch at ci=%u (scalar=%u, tab=%u)!\n", ci, sc, m1_tab[ci]);
+                return false;
+            }
+#if defined(__AVX2__) && defined(__FMA__)
+            uint32_t avx = direct_m1_coset_avx2(ci);
+            if (avx != sc) {
+                std::fprintf(stderr, "FATAL: AVX2 vs scalar coset self-check mismatch at ci=%u (avx=%u, scalar=%u)!\n", ci, avx, sc);
+                return false;
+            }
+#endif
+        }
+
+        const uint32_t half_c = (p - 1) / 2;
+        const uint64_t half_p_mod_p2 = (uint64_t)p * inv2_p2 % p2;
+        const uint64_t one_plus_hp   = (1 + half_p_mod_p2) % p2;
+        const uint64_t neg_hp        = (p2 - half_p_mod_p2) % p2;
+        const uint64_t Q_p2          = p2;
+        const uint32_t N             = (uint32_t)N_COND;
+
+        std::atomic<uint32_t> next_c{1};
+        std::vector<uint64_t> thr_c0(nth, 0), thr_c1(nth, 0), thr_c2(nth, 0);
+        pool.clear();
+        for (unsigned t = 0; t < nth; ++t) {
+            pool.emplace_back([&, t]() {
+                uint64_t loc0 = 0, loc1 = 0, loc2 = 0;
+                while (true) {
+                    uint32_t cs = next_c.fetch_add(8, std::memory_order_relaxed);
+                    if (cs > half_c) break;
+                    uint32_t ce = std::min(half_c + 1, cs + 8);
+                    for (uint32_t c = cs; c < ce; ++c) {
+                        uint64_t m0_c = phi_a_mod_p2(c, p);
+                        int32_t sym2_cp = sym2_frac(c, p);
+                        uint64_t sub_cp_p2 = (unsigned __int128)(mod_p2(sym2_cp) * inv2_p2 % p2) * ainv_p2 % p2;
+                        unsigned __int128 s1 = 0, s2 = 0;
+                        uint64_t s3 = 0;
+                        uint64_t num = c;
+                        for (uint32_t b = 0; b < p; ++b, num += p) {
+                            uint64_t x = num, y = Q_p2;
+                            int64_t pm2 = 0, pm1 = 1, qm2 = 1, qm1 = 0, sgn = -1, tot_m1 = 0;
+                            int32_t acc_sym2 = 0;
+                            while (y != 0) {
+                                uint64_t a = x / y, rem = x % y;
+                                int64_t pk = (int64_t)a * pm1 + pm2;
+                                int64_t qk = (int64_t)a * qm1 + qm2;
+                                uint32_t ckN = (uint32_t)(qk % N);
+                                uint32_t qm1N = (uint32_t)(qm1 % N);
+                                uint32_t dkN = (sgn > 0) ? qm1N : (qm1N == 0 ? 0 : N - qm1N);
+                                acc_sym2 += TN_FLAT[(size_t)ckN * N + dkN];
+                                uint32_t idx, c0, k1;
+                                decompose_m1(pk, sgn * pm1, qk, sgn * qm1, idx, c0, k1);
+                                tot_m1 -= (int64_t)((c0 + (uint64_t)k1 * m1_tab[idx]) % p);
+                                x = y; y = rem; pm2 = pm1; pm1 = pk; qm2 = qm1; qm1 = qk; sgn = -sgn;
+                            }
+                            uint32_t m1_cb = mod_p(tot_m1);
+                            uint64_t v1 = mod_p2(acc_sym2) * inv2_p2 % p2;
+                            uint64_t m0_cb = (v1 >= sub_cp_p2) ? (v1 - sub_cp_p2) : (v1 + p2 - sub_cp_p2);
+                            uint64_t b2_p2 = (uint64_t)b * b % p2;
+                            s1 += (unsigned __int128)b * m0_cb + (unsigned __int128)p * m1_cb;
+                            s2 += (unsigned __int128)b2_p2 * m0_cb + (unsigned __int128)(2ULL * b * p % p2) * m1_cb;
+                            uint64_t b3_p = (uint64_t)b * b % p * b % p;
+                            s3 = (s3 + b3_p * (m0_cb % p)) % p;
+                        }
+                        uint64_t m1_c = (uint64_t)(s1 % p2 * ainv_p2 % p2);
+                        uint64_t m2_c = (uint64_t)(s2 % p2 * ainv_p2 % p2);
+                        uint64_t m3_c = s3 * ainv_p % p;
+
+                        uint64_t wc = mod_pow_u128(mod_pow_u128(c, p2, p3), p, p3);
+                        uint64_t wc_inv_p2 = mod_pow_u128(wc % p2, p * (p - 1) - 1, p2);
+                        int64_t diff_cw = ((int64_t)c - (int64_t)wc) % (int64_t)p3;
+                        if (diff_cw < 0) diff_cw += (int64_t)p3;
+                        uint64_t tc = (uint64_t)(diff_cw / p) % p2;
+                        uint64_t w0 = (unsigned __int128)tc * wc_inv_p2 % p2;
+                        uint64_t w1 = wc_inv_p2;
+                        uint64_t w0_sq = (unsigned __int128)w0 * w0 % p2;
+                        uint64_t w1_sq = (unsigned __int128)w1 * w1 % p2;
+                        uint64_t two_w0w1 = (unsigned __int128)2 * w0 % p2 * w1 % p2;
+                        uint64_t l0 = ((unsigned __int128)one_plus_hp * w0 + (unsigned __int128)neg_hp * w0_sq) % p2;
+                        uint64_t l1 = ((unsigned __int128)one_plus_hp * w1 + (unsigned __int128)neg_hp * two_w0w1) % p2;
+                        uint64_t l2 = (unsigned __int128)neg_hp * w1_sq % p2;
+                        uint64_t l0_m1 = (l0 == 0) ? (p2 - 1) : (l0 - 1);
+                        uint64_t two_l0_m1 = (2 * l0 + p2 - 1) % p2;
+                        uint64_t b0 = (unsigned __int128)l0 * l0_m1 % p2 * inv2_p2 % p2;
+                        uint64_t b1 = (unsigned __int128)l1 * two_l0_m1 % p2 * inv2_p2 % p2;
+                        uint64_t b2 = (((unsigned __int128)l1 * l1 + (unsigned __int128)l2 * two_l0_m1) % p2) * inv2_p2 % p2;
+                        uint64_t b3 = (unsigned __int128)l1 * l2 % p2;
+                        uint64_t i0 = (unsigned __int128)m0_c * ainv_p2 % p2;
+                        uint64_t i1 = (((unsigned __int128)l0 * m0_c + (unsigned __int128)l1 * m1_c + (unsigned __int128)l2 * m2_c) % p2) * ainv_p2 % p2;
+                        uint64_t i2 = (((unsigned __int128)b0 * m0_c + (unsigned __int128)b1 * m1_c + (unsigned __int128)b2 * m2_c + (unsigned __int128)b3 * m3_c) % p2) * ainv_p2 % p2;
+                        loc0 = (loc0 + i0) % p2;
+                        loc1 = (loc1 + i1) % p2;
+                        loc2 = (loc2 + i2) % p2;
+                    }
+                }
+                thr_c0[t] = loc0; thr_c1[t] = loc1; thr_c2[t] = loc2;
+            });
+        }
+        for (auto& th : pool) th.join();
+
+        uint64_t c0 = 0, c1 = 0, c2 = 0;
+        for (unsigned t = 0; t < nth; ++t) {
+            c0 = (c0 + 2 * thr_c0[t]) % p2;
+            c1 = (c1 + 2 * thr_c1[t]) % p2;
+            c2 = (c2 + 2 * thr_c2[t]) % p2;
+        }
+        double dt = std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count();
+        bool ok = (c0 == 0 && c1 == 0 && c2 == expected_c2_mod_p2);
+        std::printf("[N=%4d, p=%5u, a_p=%4d] cosets=%7u -> seeds=%6u | c0=%llu, c1=%llu, c2=%8llu (= %2llu + %4llu*%u) | expected=%8llu | MATCH=%d (%.2f s)\n",
+                    N_COND, p, ap, nC, nS,
+                    (unsigned long long)c0, (unsigned long long)c1, (unsigned long long)c2,
+                    (unsigned long long)(c2 % p), (unsigned long long)(c2 / p), p,
+                    (unsigned long long)expected_c2_mod_p2, ok ? 1 : 0, dt);
+        std::fflush(stdout);
+        return ok;
+    }
+};
+
+int main(int argc, char** argv) {
+    if (argc >= 6 && std::strcmp(argv[1], "--prime") == 0) {
+        const char* p1_path = argv[2];
+        uint32_t p = (uint32_t)std::strtoul(argv[3], nullptr, 10);
+        int32_t ap = (int32_t)std::strtol(argv[4], nullptr, 10);
+        uint64_t expected = (uint64_t)std::strtoull(argv[5], nullptr, 10);
+        load_p1_table(p1_path);
+        bool ok = Solver(p, ap).run_and_verify(expected);
+        return ok ? 0 : 1;
+    }
+
+    bool fast_only = (argc >= 2 && std::strcmp(argv[1], "--fast") == 0);
+    bool all_ok = true;
+    std::printf("=== Generalized 1-Pass Pollack-Stevens Overconvergent Solver mod p^2 ===\n");
+    load_p1_table("data/p1_433a1.txt");
+    all_ok &= Solver(7,  -3).run_and_verify(20);
+    all_ok &= Solver(11, -4).run_and_verify(17);
+    all_ok &= Solver(13, -5).run_and_verify(39);
+
+    load_p1_table("data/p1_997c1.txt");
+    all_ok &= Solver(5,  -2).run_and_verify(1);
+    all_ok &= Solver(7,  -4).run_and_verify(18);
+    all_ok &= Solver(37,  4).run_and_verify(666);
+    if (!fast_only) {
+        all_ok &= Solver(811, -8).run_and_verify(637446);
+    }
+
+    load_p1_table("data/p1_571b1.txt");
+    all_ok &= Solver(7, -4).run_and_verify(18);
+    if (!fast_only) {
+        all_ok &= Solver(4211, -105).run_and_verify(15509113);
+    }
+
+    load_p1_table("data/p1_563a1.txt");
+    all_ok &= Solver(7, -5).run_and_verify(19);
+    if (!fast_only) {
+        all_ok &= Solver(4723, 70).run_and_verify(22117809);
+    }
+
+    if (!all_ok) {
+        std::fprintf(stderr, "FATAL: mismatch detected!\n");
+        return 1;
+    }
+    std::printf("ALL %s OVERCONVERGENT MOD-p^2 EVALUATIONS MATCHED 100%%!\n",
+                fast_only ? "8/8 FAST" : "11/11");
+    return 0;
+}

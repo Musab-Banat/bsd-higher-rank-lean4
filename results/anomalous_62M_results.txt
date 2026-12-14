@@ -1,0 +1,39 @@
+=== Cross-checking O(log p) anomalous formula against PARI ellpadicregulator on all 8 anomalous primes <= 48,859 ===
+  #1: p =    859 | fast Reg_p mod p =    159 | PARI Reg_p mod p =    159 | match = 1
+  #2: p =   1213 | fast Reg_p mod p =   1045 | PARI Reg_p mod p =   1045 | match = 1
+  #3: p =   1493 | fast Reg_p mod p =    594 | PARI Reg_p mod p =    594 | match = 1
+  #4: p =   1951 | fast Reg_p mod p =    162 | PARI Reg_p mod p =    162 | match = 1
+  #5: p =   2521 | fast Reg_p mod p =   1990 | PARI Reg_p mod p =   1990 | match = 1
+  #6: p =  12697 | fast Reg_p mod p =   5312 | PARI Reg_p mod p =   5312 | match = 1
+  #7: p =  26821 | fast Reg_p mod p =  21969 | PARI Reg_p mod p =  21969 | match = 1
+  #8: p =  38747 | fast Reg_p mod p =   9881 | PARI Reg_p mod p =   9881 | match = 1
+Cross-check summary: 8 / 8 exact matches (0 mismatches).
+
+=== Scanning ALL anomalous primes (a_p = 1, p != 389) in [5 .. 62,000,000] ===
+  #  1: p =      859 | v_p(Reg_p) = 0 | Reg_p mod p =      159 != 0
+  #  2: p =     1213 | v_p(Reg_p) = 0 | Reg_p mod p =     1045 != 0
+  #  3: p =     1493 | v_p(Reg_p) = 0 | Reg_p mod p =      594 != 0
+  #  4: p =     1951 | v_p(Reg_p) = 0 | Reg_p mod p =      162 != 0
+  #  5: p =     2521 | v_p(Reg_p) = 0 | Reg_p mod p =     1990 != 0
+  #  6: p =    12697 | v_p(Reg_p) = 0 | Reg_p mod p =     5312 != 0
+  #  7: p =    26821 | v_p(Reg_p) = 0 | Reg_p mod p =    21969 != 0
+  #  8: p =    38747 | v_p(Reg_p) = 0 | Reg_p mod p =     9881 != 0
+  #  9: p =    78787 | v_p(Reg_p) = 0 | Reg_p mod p =    53576 != 0
+  # 10: p =   119033 | v_p(Reg_p) = 0 | Reg_p mod p =   114546 != 0
+  # 11: p =   137791 | v_p(Reg_p) = 0 | Reg_p mod p =    13945 != 0
+  # 12: p =   155521 | v_p(Reg_p) = 0 | Reg_p mod p =    55220 != 0
+  #185: p = 54017753 | v_p(Reg_p) = 0 | Reg_p mod p =  4061406 != 0
+  #186: p = 54753487 | v_p(Reg_p) = 0 | Reg_p mod p =  1362102 != 0
+  #187: p = 55128727 | v_p(Reg_p) = 0 | Reg_p mod p =  7620345 != 0
+  #188: p = 55301893 | v_p(Reg_p) = 0 | Reg_p mod p = 35511149 != 0
+  #189: p = 55395817 | v_p(Reg_p) = 0 | Reg_p mod p = 18557372 != 0
+  #190: p = 55604683 | v_p(Reg_p) = 0 | Reg_p mod p = 26503314 != 0
+  #191: p = 55940743 | v_p(Reg_p) = 0 | Reg_p mod p = 15121917 != 0
+  #192: p = 58592003 | v_p(Reg_p) = 0 | Reg_p mod p = 43273867 != 0
+  #193: p = 59919631 | v_p(Reg_p) = 0 | Reg_p mod p = 32867356 != 0
+  #194: p = 60093023 | v_p(Reg_p) = 0 | Reg_p mod p = 59823268 != 0
+  #195: p = 61759601 | v_p(Reg_p) = 0 | Reg_p mod p = 37436974 != 0
+
+FINAL ANOMALOUS SCAN SUMMARY [5 .. 62,000,000]:
+  Total good ordinary anomalous primes (a_p = 1, p != 389): 195
+  Primes with Reg_p == 0 (mod p) (v_p(Reg_p) >= 1): 0

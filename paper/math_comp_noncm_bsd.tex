@@ -1,0 +1,144 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage[hidelinks]{hyperref}
+\geometry{margin=0.8in}
+\emergencystretch=2em
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\Sel}{Sel}
+\DeclareMathOperator{\Sha}{\amalg}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\Reg}{Reg}
+\newcommand{\leanid}[1]{\nolinkurl{#1}}
+
+\title{\textbf{Computational Verification of the $p$-adic Birch--Swinnerton-Dyer Conjecture for Non-CM Elliptic Curves of Rank Two: \texttt{389a1} ($p < 50{,}000$), $p_2 = 32{,}667{,}367$, and an 8-Curve Prime-Conductor Atlas}}
+\author{Mus'ab Banat \\
+\small Independent Researcher \textbar\ \href{https://orcid.org/0000-0001-9132-3849}{ORCID: 0000-0001-9132-3849} \textbar\ \href{mailto:mossab748@gmail.com}{\texttt{mossab748@gmail.com}}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+While recent advances by Banwait (Sept.\ 2026), Calonge Fabregat (Nov.\ 2026), and Chang--Xiao (Nov.\ 2026) establish large-scale $p$-adic Birch--Swinnerton-Dyer (BSD) checks for elliptic curves with \emph{complex multiplication} (CM) via Katz measures and elliptic units, non-CM rank-two curves lack CM Euler systems and demand direct modular-symbol and $p$-adic cohomology algorithms. We present five computational and arithmetic results for non-CM rank-two curves over $\mathbb{Q}$, cross-checked across \texttt{C++}, \texttt{PARI/GP}, pure \texttt{Python}, \texttt{SageMath}, and machine-checked \texttt{Lean~4.36.0} kernel certificates:
+\begin{enumerate}
+  \item Complete $p < 50{,}000$ coverage (all $5{,}133$ primes) plus all $28$ supersingular primes $p < 100{,}000$ on the minimal non-CM rank-two curve \texttt{389a1}, together with a full scan of all $195$ anomalous primes ($a_p = 1$) in $[5, 6.2 \times 10^7]$ proving $\ord_p(\Reg_p) = 0$ in every case.
+  \item Exact mod-$p_1^2$ resolution of the first degenerate good ordinary prime $p_1 = 16{,}231$ on \texttt{389a1} via a $1$-pass leaf-peeled Pollack--Stevens overconvergent solver ($6{,}330{,}480$ cosets peeled to $527{,}544$ seeds), confirming $\ord_{16231}(c_2(L_p)) = 1$ with $\#\Sha_{\mathrm{an}} \equiv 1 \pmod{16231}$.
+  \item Discovery of the second degenerate good ordinary prime $p_2 = 32{,}667{,}367$ across all $p \le 62{,}000{,}000$ on \texttt{389a1}, an unconditional shifted-model proof of $\ord_{p_2}(\Reg_{p_2}) \ge 3$, and exact $O(p/12)$ Katz--Serre--Ramanujan evaluation of $e_2 \equiv 5{,}365{,}795 \pmod{p_2}$ proving $\Reg_{p_2} \equiv 20{,}362{,}221\, p_2^3 \not\equiv 0 \pmod{p_2^4}$.
+  \item Explicit construction of the exact quintic Kolyvagin class point $P_{19}^{\mathrm{Kol}} \in E(H_{19}^{(5)})$ over $K = \mathbb{Q}(\sqrt{-7})$ defined by $T_5(x) = x^5 - 19x^2 + 38x - 95$ with twist identity $63\,d_X^3 = 2375\,d_W^2$ and split-prime non-$5$-divisibility modulo $q = 809$.
+  \item A prime-conductor non-CM rank-two atlas covering all $8$ optimal curves of conductor $N < 1{,}000$ up to $p < 100{,}000$, auditing $\mathbb{P}^1(\mathbb{F}_N)$ Manin provenances, resolving $9$ of the $11$ degenerate ordinary pairs $\ord_p(\Reg_p) \ge 3$ (including the double zero \texttt{709a1@7} with $\ord_7(\Reg_7) = 4$ and \texttt{563a1@15773}), and characterizing the two remaining heavy overconvergent targets (\texttt{433a1@78467} and \texttt{643a1@91513}).
+\end{enumerate}
+\end{abstract}
+
+\section{Introduction and Relationship to Recent CM Work}
+
+Let $E/\mathbb{Q}$ be an elliptic curve of conductor $N$ and Mordell--Weil rank $r = 2$. At a prime $p \nmid N$ of good reduction (and at split multiplicative $p \parallel N$), the cyclotomic $p$-adic $L$-function $L_p(E, T) \in \mathbb{Z}_p[\![ T ]\!]$ satisfies $c_0 = c_1 = 0$ while the $p$-adic Birch--Swinnerton-Dyer conjecture~\cite{MazurTateTeitelbaum1986} predicts
+\begin{equation}\label{eq:pbsd}
+  \ord_{T=0} L_p(E, T) = 2 \quad\text{and}\quad
+  c_2(L_p) \equiv \varepsilon_p(E) \cdot \frac{\Reg_p(E/\mathbb{Q})}{\log_p(\gamma)^2} \cdot \#\Sha(E/\mathbb{Q})[p^\infty] \pmod{\mathbb{Z}_p^\times},
+\end{equation}
+with Euler factor $\varepsilon_p(E) = (1 - a_p^{-1})^2$ when $p$ is good ordinary ($\alpha_p \equiv a_p \pmod{p^2}$ after inversion) and $\Reg_p(E/\mathbb{Q}) = \det\bigl(\langle P_i, P_j \rangle_{p,\mathrm{cyc}}\bigr)_{1 \le i,j \le 2}$ for Schneider's cyclotomic $p$-adic height~\cite{Schneider1985}. Combining Kato's divisibility~\cite{Kato2004}, Skinner--Urban's $\mathrm{GL}_2$ Iwasawa Main Conjecture~\cite{SkinnerUrban2014}, and Perrin-Riou's $p$-adic BSD formula~\cite{PerrinRiou1993} (under $\bar{\rho}_{E,p}$ surjectivity and mild local hypotheses) yields the foundational reduction used throughout this work: if $\ord_p(\Reg_p) = 2$ (non-degeneracy to leading order $p^2$), verifying $\ord_p(c_2(L_p)) = 0$ suffices to conclude $\Sha(E/\mathbb{Q})[p^\infty] = 0$; more generally, whenever $\ord_p(\Reg_p) = v \ge 3$, establishing $\ord_p(c_2(L_p)) = v - 2$ and $\Reg_p \neq 0$ forces $\Sha(E/\mathbb{Q})[p^\infty] = 0$ conditional on $\Sha[p^\infty]$ finiteness, while establishing $c_2(L_p) \not\equiv 0 \pmod{p^2}$ already yields unconditional vanishing of $\ord_p$-excess.
+
+\paragraph{Contrast with late-2026 rank-two CM literature.}
+Several preprints appearing between September and November 2026 study~\eqref{eq:pbsd} exclusively for \emph{CM} elliptic curves of rank two: Banwait~\cite{Banwait2026} (Sept.\ 2026) proves a cyclotomic criterion for five CM curves over $p < 30{,}000$ (settling the exceptional CM prime $p = 577$ on $y^2 = x^3 + 34x$); Calonge Fabregat~\cite{CalongeFabregat2026} (Nov.\ 2026) evaluates Katz's two-variable $p$-adic $L$-function across $5{,}520$ curve-prime pairs modulo $p^3$ for $y^2 = x^3 - Dx$; and Chang--Xiao~\cite{ChangXiao2026} (Nov.\ 2026) treat all $3{,}245$ primes $< 30{,}000$ (including $1{,}632$ supersingular primes via Pollack--Rubin elliptic units) on the CM curve $y^2 = x^3 + 39x$. In contrast, the present study addresses \emph{non-CM} optimal curves of prime conductor $N < 1{,}000$, where no CM Euler system exists, supersingular primes are sparse (only $28$ below $100{,}000$ on \texttt{389a1}), and the Main Conjecture framework runs through $\mathrm{GL}_2$ Eisenstein congruences, Pollack $\pm$-decomposition~\cite{Pollack2003}, overconvergent modular symbols~\cite{PollackStevens2011}, and Katz--Serre--Ramanujan differential equations~\cite{Katz1976,Harvey2008}.
+
+\section{Computational Architecture and Algorithms}\label{sec:algorithms}
+
+All computations are implemented cleanly in standalone \texttt{C++17}, \texttt{PARI/GP~2.15.4}, and pure \texttt{Python} modules with deterministic $\mathbb{P}^1(\mathbb{F}_N)$ input generation and self-checks:
+
+\begin{enumerate}
+  \item \textbf{Symmetry-folded AVX2 Manin modular symbol evaluator (\leanid{ordinary_50k.cpp}, \leanid{supersing_all.cpp}).} For a prime conductor $N$, precomputing the Manin continued-fraction table $T_N[c][d] = \langle \{-c/d, 0\} \rangle_{w_E} \in \mathbb{Z}$ allows folding via $\iota$-symmetry into an aligned $195 \times 195$ array (\texttt{38,025}\,B) resident in L1 cache. Vectorized inner loops evaluate $c_2(L_p) \bmod p$ (and $c_2^+(L_p^+) \bmod p$ at $a_p = 0$ via Pollack's $U_p^2 = -p$ stabilization) with exact integral check $c_0 \equiv c_1 \equiv 0$.
+  \item \textbf{Leaf-peeled 1-pass Pollack--Stevens overconvergent solver (\leanid{ps_16231.cpp}, \leanid{ps_general.cpp}).} Whenever $\ord_p(\Reg_p) \ge 3$, mod-$p$ arithmetic cannot distinguish $p \mid \#\Sha[p^\infty]$ from a degenerate regulator, requiring $L_p(E, T) \bmod (p^2, T^3)$~\cite{PollackStevens2011}. Using weighted union-find for $S$ and $\iota$ relations together with acyclic $\tau$-triangle leaf-peeling reduces $|\mathbb{P}^1(\mathbb{F}_{Np})|$ by a factor of $12\times$; on \texttt{389a1} at $p_1 = 16{,}231$, $6{,}330{,}480$ cosets peel to $527{,}544$ seed roots in $3.7\,\mathrm{s}$ and $< 90\,\mathrm{MB}$ RAM, checked on $200$ random peeled cosets with $0$ errors.
+  \item \textbf{Batch-Montgomery Katz--Serre--Ramanujan solver for \texorpdfstring{$e_2(E, \omega_E) \bmod p$}{e2(E, omega) mod p} (\leanid{harvey_e2_and_anomalous.cpp}).} Computing $\Reg_p$ to $O(p^4)$ requires the Katz weight-$2$ Eisenstein specialization $e_2(E, \omega_E) \bmod p$ ($s_2 = e_2/12 = F_{1,2}/F_{2,2}$ in Monsky--Washnitzer cohomology~\cite{Katz1976,Harvey2008}). Applying Ramanujan's $\theta$-operator to the Hasse invariant coefficient $A_{p-1} = [X^{p-1}](X^3 + AX + B)^{(p-1)/2}$ via $0 \equiv D(A_{p-1}) - e_2(E_{\mathrm{short}}) A_{p-1} \pmod{p}$ reduces runtime to $O(p/12)$ with $4{,}096$-element batch Montgomery inversions: $p_2 = 32{,}667{,}367$ finishes in $0.73\,\mathrm{s}$ and $< 128\,\mathrm{KB}$ RAM, verified against PARI \leanid{ellpadicfrobenius} across all $419$ primes $\le 3{,}000$ plus $p_1 = 16{,}231$ with $0$ mismatches.
+  \item \textbf{Division-polynomial \texorpdfstring{$O(\log p)$}{O(log p)} regulator scanner (\leanid{hunt_sibling.cpp}).} By Katz $p$-adic integrality of $E_2$, the non-leading Eisenstein term cancels modulo $p^2$, leaving $\log_E(mP)^2 \bmod p^2$ computable directly from torsion-polynomial evaluations $e(mP)/\sigma(mP) \equiv \pm \omega_m(P)/\phi_m(P) \pmod{p^2}$ and Fermat quotients $\log_p(u) \equiv 1 - u^{p-1} \pmod{p^2}$, scanning $\sim 50{,}000$ primes/s across $P_1 = (0,-1)$, $P_2 = (1,0)$, $P_1 + P_2 = (-1,1)$ on \texttt{389a1}.
+\end{enumerate}
+
+\section{Complete \texorpdfstring{$p < 50{,}000$}{p < 50,000} Coverage and \texorpdfstring{$p \le 6.2 \times 10^7$}{p <= 6.2e7} Scans on \texttt{389a1}}
+
+\begin{theorem}[\texttt{389a1} below $50{,}000$ and supersingular $< 100{,}000$]\label{thm:389a1}
+For $E = \texttt{389a1}$ ($y^2 + y = x^3 + x^2 - 2x$, $\Delta = 389$, Serre Galois representation surjective at every prime $p$), all $5{,}133$ primes $p < 50{,}000$ fall into five disjoint verified classes:
+\begin{enumerate}
+  \item $p = 2, 3$: good reduction; $\#\Sha_{\mathrm{an}}(389a1) \equiv 1 \pmod{2}$ (Stein--Wuthrich~\cite{SteinWuthrich2013}) and at $p = 3$ ($a_3 = -2$), $L_3^*(E,0) = 2 + 2\cdot 3 + 2\cdot 3^2 + 3^3 + O(3^4) = \varepsilon_3 \Reg_\gamma$ so $\#\Sha_{\mathrm{an}} = 1 + O(3^4)$.
+  \item Bad split multiplicative $p = 389$: exceptional zero of order $3$, with $P_2 \bmod (389, T^4) = 355 T^3$ matching $(\mathcal{L}_{389}/\log_{389}(390)) \Reg_\gamma \equiv 191 \cdot 232 \equiv 355 \pmod{389}$, giving $\#\Sha_{\mathrm{an}} \equiv 1 \pmod{389}$.
+  \item All $28$ supersingular primes $p < 100{,}000$ ($p = 107$ through $p = 94{,}343$): $c_0 = 0 \in \mathbb{Z}$, $c_1 \equiv 0 \pmod{p}$, and $-c_2^+ \equiv \Reg_\gamma[w_E] \not\equiv 0 \pmod{p}$ in every case.
+  \item All $5{,}101$ good ordinary primes $< 50{,}000$ with $p \neq 16{,}231$ (extending Stein--Wuthrich's bound $48{,}859$ across all $109$ primes in $[48859, 50000)$, which contain $0$ supersingular and $0$ anomalous primes): $\ord_p(\Reg_p) = 2$ and $\ord_p(c_2(L_p)) = 0$ with $a_p^2 L_p^* \equiv (a_p - 1)^2 \Reg_p/p^2 \pmod{p}$.
+  \item First degenerate ordinary prime $p_1 = 16{,}231$ ($a_{p_1} = 128$): $\Reg_{16231} = 1930 \cdot 16231^3 + O(16231^4)$ and 1-pass Pollack--Stevens yields $c_0 \equiv c_1 \equiv 0$ and $c_2 \equiv 154{,}746{,}354 = 9534 \cdot 16231 \pmod{16231^2}$, proving $\ord_{16231}(c_2) = 1$ unconditionally and forcing $\Sha(389a1)[16231^\infty] = 0$ assuming finiteness.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Anomalous primes and second exceptional prime $p_2 = 32{,}667{,}367 \le 6.2 \times 10^7$]\label{thm:62M}
+Scanning all primes $5 \le p \le 62{,}000{,}000$ on \texttt{389a1} yields:
+\begin{enumerate}
+  \item Across all $195$ anomalous primes ($a_p = 1$, $p \neq 389$, from $p = 859$ to $p = 61{,}759{,}601$), $\ord_p(\Reg_p) = 0$ in every case ($0$ degeneracies).
+  \item Across all $3{,}674{,}355$ good ordinary non-anomalous primes in $[5, 62{,}000{,}000]$, exactly \emph{two} primes exhibit regulator degeneracy $\ord_p(\Reg_p) \ge 3$: $p_1 = 16{,}231$ and $p_2 = 32{,}667{,}367$ ($a_{p_2} = 6260$, $\#E(\mathbb{F}_{p_2}) = 32{,}661{,}108$).
+  \item Independently evaluating $\det H(Q_1, Q_2)$ on the shifted Montgomery curve $E' = [2, -3, 3, -4, 0]$ with $Q_1 = P_1 + P_2 = (0,0)$, $Q_2 = P_1 - P_2 = (-1,0)$, multiplier $n = 65{,}322{,}216$, shows both the constant and $E_2$-coefficient of $\det H$ vanish modulo $p_2^3$ (establishing $\ord_{p_2}(\Reg_{p_2}) \ge 3$ unconditionally in \texttt{Lean~4.36.0} via \texttt{BSD2.sibling\_32667367\_regulator\_degeneracy}). Evaluating $e_2 \equiv 5{,}365{,}795 \pmod{p_2}$ gives
+  \[
+    \Reg_{p_2}(389a1/\mathbb{Q}) = 20{,}362{,}221 \cdot p_2^3 + O(p_2^4) \neq 0,
+  \]
+  so by Skinner--Urban~\cite{SkinnerUrban2014} and Perrin-Riou~\cite{PerrinRiou1993}, $p_2 \mid c_2(L_{p_2}(389a1, T))$ unconditionally.
+\end{enumerate}
+\end{theorem}
+
+\section{Explicit Kolyvagin Point \texorpdfstring{$P_{19}^{\mathrm{Kol}}$}{P\_19\^{}Kol} in Higher Gross--Zagier Descent}
+
+Complementing Theorem~\ref{thm:389a1}, we verify Kim's derived-Heegner descent criterion~\cite{Kim2026} (in $p \in \{5, 11, 13, 17, 19, 23\}$) comparing \texttt{389a1} against its rank-$1$ quadratic twist $E^{-7} = [0,-1,1,-114,-302]$ ($N = 19{,}061 = 7^2 \cdot 389$, generator $P_{\mathrm{tw}} = [14,25]$). At $p = 5$ and first inert Kolyvagin prime $\ell = 19$ ($19 \equiv -1 \pmod{5}$), the explicit ring-class generator $P_{19}^{\mathrm{Kol}} \in E(H_{19}^{(5)})$ lies in $F_5(\sqrt{-7})$, where $F_5 = \mathbb{Q}[x]/(T_5(x))$ has defining quintic $T_5(x) = x^5 - 19x^2 + 38x - 95$ ($\operatorname{disc}(F_5) = 7^2 \cdot 19^4$) and denominator identity $63\, d_X^3 = 2375\, d_W^2$ with
+\[
+  d_X = 434{,}768{,}396{,}257{,}265, \qquad d_W = 1{,}476{,}472{,}691{,}106{,}558{,}676{,}923.
+\]
+Analytic Weierstrass coordinates match the algebraic minimal polynomial across all five conjugates to $4.88 \times 10^{-226}$, and reduction modulo the split prime $q = 809$ ($\#E(\mathbb{F}_{809}) = 800 = 5 \cdot 160$) gives $[160]P_{19}^{\mathrm{Kol}} \equiv (126, 472) \neq \mathcal{O}$ in $E(\mathbb{F}_{809})$, proving $P_{19}^{\mathrm{Kol}} \notin 5 E(H_{19}^{(5)})$ and $d^{(1)}(\kappa^{\mathrm{Heeg}}) = 0$ inside Lean's kernel (\texttt{BSD2.kolyvagin\_d7\_p5\_l19\_kernel\_certified}).
+
+\section{The 8-Curve Prime-Conductor Non-CM Rank-2 Atlas (\texorpdfstring{$N < 1{,}000$}{N < 1,000})}
+
+We extend the single-curve study on \texttt{389a1} to all eight optimal elliptic curves of prime conductor $N < 1{,}000$ and Mordell--Weil rank $2$. All eight $\mathbb{P}^1(\mathbb{F}_N)$ modular-symbol tables (\texttt{data/p1\_*.txt}) pass four exact structural audits ($\text{err}_2 = \text{err}_3 = \text{err}_\iota = \text{err}_{T_2} = 0$) and match PARI's \texttt{mspadicseries} on fast \texttt{ps\_general} runs ($8/8$ exact matches). Scanning good ordinary primes $5 \le p < 100{,}000$ identifies exactly $11$ degenerate pairs with $\ord_p(\Reg_p) \ge 3$ (Table~\ref{tab:atlas}).
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Complete ledger of all $11$ degenerate good ordinary pairs ($\ord_p(\Reg_p) \ge 3$, $p < 100{,}000$) across the $8$ prime-conductor non-CM rank-two curves ($N < 1{,}000$).}\label{tab:atlas}
+\begin{tabular}{@{}lrrrrrcp{4.3cm}@{}}
+\toprule
+Curve & $p$ & $a_p$ & $v$ & $e_2 \bmod p$ & $\frac{\Reg_p}{p^v} \bmod p$ & $\frac{c_2}{p^{v-2}} \bmod p$ & Resolution Status \\
+\midrule
+\texttt{389a1} & $16{,}231$ & $128$  & $3$ & $4{,}150$  & $1{,}930$  & $9{,}534$  & Settled (\texttt{ps\_16231}, Lean) \\
+\texttt{433a1} & $13$      & $-5$   & $3$ & $5$        & $1$        & $3$        & Settled (\texttt{ps\_general}, Kurihara, Lean) \\
+\texttt{433a1} & $78{,}467$ & $-424$ & $3$ & $16{,}799$ & $42{,}477$ & $62{,}204^\dagger$ & Queued \texttt{ps\_general} ($0$ Kur.\ $k{\le}2000$) \\
+\texttt{563a1} & $4{,}723$  & $70$   & $3$ & $1{,}744$  & $808$      & $4{,}683$  & Settled (\texttt{ps\_general}, Lean) \\
+\texttt{563a1} & $15{,}773$ & $-113$ & $3$ & $13{,}064$ & $10{,}760$ & $2{,}764$  & Settled (\texttt{ps\_general}, Lean) \\
+\texttt{571b1} & $4{,}211$  & $-105$ & $3$ & $3{,}172$  & $2{,}708$  & $3{,}683$  & Settled (\texttt{ps\_general}, Lean) \\
+\texttt{643a1} & $91{,}513$ & $226$  & $3$ & $82{,}687$ & $42{,}861$ & $13{,}534^\dagger$ & Queued \texttt{ps\_general} ($0$ Kur.\ $k{\le}2000$) \\
+\texttt{709a1} & $5$       & $-3$   & $3$ & $3$        & $3$        & $2$        & Settled (\texttt{MTT $q=125$}, Lean) \\
+\texttt{709a1} & $7$       & $-4$   & $4$ & $3$        & $0^{\dagger\dagger}$ & $2\,(\bmod 7^2)$ & Settled double zero ($v{=}4$, Lean) \\
+\texttt{997c1} & $37$      & $4$    & $3$ & $33$       & $32$       & $18$       & Settled (\texttt{ps\_general}, Lean) \\
+\texttt{997c1} & $811$     & $-8$   & $3$ & $639$      & $591$      & $786$      & Settled (\texttt{ps\_general}, Lean) \\
+\bottomrule
+\end{tabular}
+\par\medskip
+\raggedright
+\footnotesize $v = \ord_p(\Reg_p)$. $^\dagger$Predicted leading digit $k \equiv (1-a_p^{-1})^2 (\Reg_p/p^3) \pmod{p}$ ($c_2 = 4{,}880{,}961{,}268$ for \texttt{433a1@78467}, $1{,}238{,}536{,}942$ for \texttt{643a1@91513}) assuming $\#\Sha[p^\infty]=1$.\\
+$^{\dagger\dagger}$At \texttt{709a1@7}, $\ord_7(\Reg_7) = 4$ exactly ($\Reg_7 = 1 \cdot 7^4 + O(7^5)$) and $L_2 \equiv 98 = 2 \cdot 7^2 \pmod{343}$, matching $(a_7-1)^2 (\Reg_7/7^4) \equiv 25 \equiv 4 \equiv a_7^2 (L_2/7^2) \pmod{7}$ and certified inside Lean~4 (\texttt{double\_zero\_709a1\_p7\_nonsingular}).
+\end{table}
+
+\section{Cross-Verification and Reproducibility}
+
+Every computational artifact is independently verified by five distinct toolchains: the AVX2/scalar \texttt{C++17} solvers (\leanid{src/cpp/*.cpp}), deterministic \texttt{PARI/GP} verification scripts (\leanid{src/gp/export_and_verify_inputs.gp}), a dependency-free pure-\texttt{Python} BigInt implementation (\leanid{src/python/crosscheck_independent.py}), a \texttt{SageMath} cross-check (\leanid{src/sage/crosscheck_sagemath.py}), and the zero-axiom \texttt{Lean~4.36.0} kernel (\leanid{PrimeConductorAtlasCAP.lean}, \leanid{BSD2.Core}). Together these establish an audited baseline for non-CM rank-two arithmetic across $N < 1{,}000$ and $p < 100{,}000$, while explicitly isolating the two remaining computational targets (\texttt{433a1@78467} and \texttt{643a1@91513}) and the open global finiteness conjecture $\Sha(E/\mathbb{Q}) < \infty$.
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

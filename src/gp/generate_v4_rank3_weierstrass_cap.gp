@@ -2,7 +2,7 @@
    generate_v4_rank3_weierstrass_cap.gp
    --------------------------------------------------------------------------
    Phase V (v4.0.0) Deterministic Certificate Generator (PARI/GP 2.15.4 -> Lean 4.36):
-   Emits `/home/antigravity/bsd_rank2_lab/lean_formalization/BSDRank2/Rank3Weierstrass20Census.lean`
+   Emits `lean_formalization/BSDRank2/Rank3Weierstrass20Census.lean`
    containing:
      1. 20 optimal analytic Rank-3 curves (`5077a1` .. `25451a1`):
         - 20/20 `VerifiedWeierstrassWedgeCert` (E(Q) membership + E(F_l) group-law
@@ -21,7 +21,7 @@
 default(parisizemax, 1024000000);
 default(realprecision, 115);
 
-OUT = "/home/antigravity/bsd_rank2_lab/lean_formalization/BSDRank2/Rank3Weierstrass20Census.lean";
+OUT = "lean_formalization/BSDRank2/Rank3Weierstrass20Census.lean";
 FD = 0;
 
 w(s) = filewrite1(FD, s);

@@ -1,0 +1,34 @@
+VERIFY p =     5 : Reg_p / p^2 mod p = 1
+VERIFY p =     7 : Reg_p / p^2 mod p = 6
+VERIFY p =    11 : Reg_p / p^2 mod p = 4
+VERIFY p =    13 : Reg_p / p^2 mod p = 9
+VERIFY p =    17 : Reg_p / p^2 mod p = 4
+VERIFY p =    19 : Reg_p / p^2 mod p = 3
+VERIFY p =    23 : Reg_p / p^2 mod p = 17
+VERIFY p = 16231 : Reg_p / p^2 mod p = 0
+*** EXCEPTIONAL ORDINARY HIT (ord_p(Reg_p) >= 3): p = 16231 (a_p = 128, c1=4156, c2=15980, cpair=11767) ***
+[SUPERSINGULAR > 48859] p = 58631 (a_p = 0)
+[SUPERSINGULAR > 48859] p = 61751 (a_p = 0)
+[SUPERSINGULAR > 48859] p = 62801 (a_p = 0)
+[SUPERSINGULAR > 48859] p = 65003 (a_p = 0)
+[SUPERSINGULAR > 48859] p = 66571 (a_p = 0)
+[SUPERSINGULAR > 48859] p = 66851 (a_p = 0)
+[SUPERSINGULAR > 48859] p = 75431 (a_p = 0)
+[SUPERSINGULAR > 48859] p = 79979 (a_p = 0)
+[SUPERSINGULAR > 48859] p = 88651 (a_p = 0)
+[SUPERSINGULAR > 48859] p = 90227 (a_p = 0)
+[SUPERSINGULAR > 48859] p = 94343 (a_p = 0)
+[SUPERSINGULAR > 48859] p = 100333 (a_p = 0)
+[SUPERSINGULAR > 48859] p = 132439 (a_p = 0)
+[SUPERSINGULAR > 48859] p = 136709 (a_p = 0)
+[SUPERSINGULAR > 48859] p = 137453 (a_p = 0)
+[SUPERSINGULAR > 48859] p = 137947 (a_p = 0)
+[SUPERSINGULAR > 48859] p = 139487 (a_p = 0)
+[SUPERSINGULAR > 48859] p = 150193 (a_p = 0)
+[SUPERSINGULAR > 48859] p = 161807 (a_p = 0)
+[SUPERSINGULAR > 48859] p = 164599 (a_p = 0)
+[SUPERSINGULAR > 48859] p = 179849 (a_p = 0)
+[SUPERSINGULAR > 48859] p = 194683 (a_p = 0)
+[SUPERSINGULAR > 48859] p = 198859 (a_p = 0)
+
+Scan complete in 13.16 s: good_ord_non_anom = 78397 | supersingular = 72 | anomalous(a_p=1) = 26 | EXCEPTIONAL(ord_p(Reg_p)>=3) = 1

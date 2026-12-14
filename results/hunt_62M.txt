@@ -1,0 +1,5 @@
+*** EXCEPTIONAL ORDINARY HIT (ord_p(Reg_p) >= 3): p = 32667367 (a_p = 6260, c1=11670235, c2=28614691, cpair=12323690) ***
+
+Scan complete in 369.40 s: good_ord_non_anom = 1066913 | supersingular = 103 | anomalous(a_p=1) = 54 | EXCEPTIONAL(ord_p(Reg_p)>=3) = 1
+
+Scan complete in 369.34 s: good_ord_non_anom = 1040499 | supersingular = 77 | anomalous(a_p=1) = 27 | EXCEPTIONAL(ord_p(Reg_p)>=3) = 0
