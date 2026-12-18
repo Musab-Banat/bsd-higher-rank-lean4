@@ -14,7 +14,7 @@ namespace BSDNonCM.Descent1088j1
 
 /-- Local mod-16 insolubility of `W² = d' X⁴ - 20 X² Z² + c' Z⁴`
     for primitive pairs (`X` odd or `Z` odd). -/
-def NoPrimSolMod16 (d' c' : Int) : Prop :=
+abbrev NoPrimSolMod16 (d' c' : Int) : Prop :=
   ∀ X Z W : Fin 16,
     (X.val % 2 = 1 ∨ Z.val % 2 = 1) →
     ((W.val : Int) * (W.val : Int) -
@@ -48,10 +48,11 @@ theorem no_prim_int_sol_of_mod16 {d' c' : Int}
   let x : Fin 16 := ⟨(X % 16).toNat, by omega⟩
   let z : Fin 16 := ⟨(Z % 16).toNat, by omega⟩
   let w : Fin 16 := ⟨(W % 16).toNat, by omega⟩
-  have hx : (x.val : Int) = X % 16 := by omega
-  have hz : (z.val : Int) = Z % 16 := by omega
-  have hw : (w.val : Int) = W % 16 := by omega
+  have hx : (x.val : Int) = X % 16 := Int.toNat_of_nonneg (Int.emod_nonneg X (by decide))
+  have hz : (z.val : Int) = Z % 16 := Int.toNat_of_nonneg (Int.emod_nonneg Z (by decide))
+  have hw : (w.val : Int) = W % 16 := Int.toNat_of_nonneg (Int.emod_nonneg W (by decide))
   have hodd : x.val % 2 = 1 ∨ z.val % 2 = 1 := by
+    change (X % 16).toNat % 2 = 1 ∨ (Z % 16).toNat % 2 = 1  
     cases hprim with
     | inl hX => left; omega
     | inr hZ => right; omega
