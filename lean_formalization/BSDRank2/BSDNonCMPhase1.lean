@@ -45,7 +45,7 @@ def NonCMByJNonIntegral (E : WeierstrassInt) : Prop :=
   E.disc ≠ 0 ∧ (E.c4 * E.c4 * E.c4) % E.disc ≠ 0
 
 /-- Exact membership of an integral affine point `(x, y)` on `E(ℚ)`. -/
-def OnCurveInt (E : WeierstrassInt) (x y : Int) : Prop :=
+abbrev OnCurveInt (E : WeierstrassInt) (x y : Int) : Prop :=
   y * y + E.a1 * x * y + E.a3 * y =
     x * x * x + E.a2 * x * x + E.a4 * x + E.a6
 
