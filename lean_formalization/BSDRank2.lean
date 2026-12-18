@@ -24,6 +24,9 @@ import BSDRank2.WeierstrassHeckeCAP
 import BSDRank2.Rank3QuadratureMTTCAP
 import BSDRank2.Rank3Weierstrass20Census
 import BSDRank2.PrimeConductorAtlasCAP
+import BSDRank2.BSDNonCMPhase1
+import BSDRank2.TateAlgorithmPGe5
+import BSDRank2.TwoIsogeny1088j1
 
 -- Kernel Axiom Audit for all 125+ Headline Theorems across Phases I–VI:
 #print axioms BSDRank2.rank2_pinch_forces_semisimple_and_exact_corank
@@ -159,3 +162,19 @@ import BSDRank2.PrimeConductorAtlasCAP
 #print axioms BSDRank2.double_zero_709a1_p7_nonsingular
 #print axioms BSDRank2.all_11_exceptional_atlas_entries_consistent
 #print axioms BSDRank2.phase_vi_atlas_and_deep_389a1_kernel_certified
+
+-- Phase VII Pure Lean 4 Non-CM p-adic BSD, Computable Tate (p >= 5) & 1088j1 2-Isogeny:
+#print axioms BSDNonCM.nonCM_389a1
+#print axioms BSDNonCM.nonCM_433a1
+#print axioms BSDNonCM.nonCM_446d1
+#print axioms BSDNonCM.nonCM_5077a1
+#print axioms BSDNonCM.torsion_trivial_of_coprime_divisors
+#print axioms BSDNonCM.sha_p_primary_trivial_of_cert
+#print axioms BSDNonCM.sha_trivial_433a1_p13
+#print axioms BSDNonCM.sha_trivial_446d1_p7
+#print axioms BSDNonCM.Tate.tate_389a1_at_389
+#print axioms BSDNonCM.Tate.tate_433a1_at_433
+#print axioms BSDNonCM.Tate.tate_446d1_at_223
+#print axioms BSDNonCM.Tate.tate_5077a1_at_5077
+#print axioms BSDNonCM.Descent1088j1.local_obstructions_mod16
+#print axioms BSDNonCM.Descent1088j1.no_prim_int_sol_of_mod16
