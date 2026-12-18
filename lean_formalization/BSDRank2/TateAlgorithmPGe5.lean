@@ -1,8 +1,3 @@
-import Mathlib.Data.Int.Basic
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Data.Nat.GCD.Basic
-import Mathlib.Tactic.NormNum
-
 /-!
 # Computable Tate's Algorithm for Primes `p ≥ 5` (Lean 4 v4.36.0)
 
