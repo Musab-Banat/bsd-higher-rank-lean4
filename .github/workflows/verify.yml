@@ -1,4 +1,4 @@
-name: Verify BSD Higher-Rank Non-CM Lab (v6.0.0)
+name: Verify BSD Higher-Rank Non-CM Lab (v7.0.0)
 
 on:
   push:
@@ -36,8 +36,9 @@ jobs:
         with:
           path: |
             lean_formalization/.lake
-          key: ${{ runner.os }}-lake-v6-${{ hashFiles('lean_formalization/lean-toolchain', 'lean_formalization/lakefile.toml', 'lean_formalization/**/*.lean') }}
+          key: ${{ runner.os }}-lake-v7-${{ hashFiles('lean_formalization/lean-toolchain', 'lean_formalization/lakefile.toml', 'lean_formalization/**/*.lean') }}
           restore-keys: |
+            ${{ runner.os }}-lake-v7-
             ${{ runner.os }}-lake-v6-
 
       - name: Run Fast End-to-End Verification Gate (scripts/verify_fast.sh)

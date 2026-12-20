@@ -12,7 +12,7 @@ if [[ -z "${LEAN_BIN}" ]]; then
 fi
 
 echo "================================================================="
-echo "  BSD Higher-Rank Non-CM Lab v6.0.0 — Fast CI Verification Suite "
+echo "  BSD Higher-Rank Non-CM Lab v7.0.0 — Fast CI Verification Suite "
 echo "================================================================="
 
 echo "[1/7] Verifying GP P^1(F_N) provenances & Phase I-III core scripts..."
@@ -58,7 +58,7 @@ if echo "${AUDIT_OUT}" | grep -qE "sorryAx|Lean\.ofReduceBool|Lean\.trustCompile
   echo "FATAL: forbidden axiom or sorry detected in Audit.lean!" >&2
   exit 1
 fi
-echo "  [OK] Audit.lean zero sorryAx / ofReduceBool / trustCompiler (80+ declarations)"
+echo "  [OK] Audit.lean zero sorryAx / ofReduceBool / trustCompiler (90+ declarations)"
 
 BSDRANK2_OUT="$(lake -d lean_formalization env lean lean_formalization/BSDRank2.lean 2>&1)"
 if echo "${BSDRANK2_OUT}" | grep -qE "sorryAx|Lean\.ofReduceBool|Lean\.trustCompiler|declaration uses 'sorry'"; then
@@ -73,7 +73,7 @@ if ! echo "${OPEN_LOG}" | grep -q "declaration uses 'sorry'"; then
 fi
 echo "  [OK] OpenConjecture.lean isolates Tier-4 open conjecture"
 
-lake -d lean_formalization exe bsdrank2 >/dev/null && echo "  [OK] lake exe bsdrank2 (Stages [1]..[22])"
+lake -d lean_formalization exe bsdrank2 >/dev/null && echo "  [OK] lake exe bsdrank2 (Stages [1]..[23])"
 
 echo "[5/7] Compiling & verifying all three LaTeX manuscripts..."
 if command -v pdflatex >/dev/null 2>&1; then

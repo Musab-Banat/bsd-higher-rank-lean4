@@ -67,6 +67,18 @@
 'BSDRank2.ssComp2_709a1_p61_kills_sha' depends on axioms: [propext, Quot.sound]
 'BSDRank2.all_11_higher_rank_landmarks_certified' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BSDRank2.phase_vii_higher_rank_and_atlas_certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDCertV2.all_certs_count' does not depend on any axioms
+'BSDCertV2.all_71_certs_verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoIsogenyDescent4.all_obstructions_count' does not depend on any axioms
+'TwoIsogenyDescent4.all_28_obstructions_mod16' does not depend on any axioms
+'BSDRank2.strong_pbsd_cert_forces_sha_trivial' depends on axioms: [propext, Quot.sound]
+'BSDRank2.all_20_higher_rank_degen_regs_certified' depends on axioms: [propext]
+'BSDRank2.all_16_higher_rank_strong_pbsd_certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDRank2.double_zero_rank3_24546a1_p5_certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDRank2.minimal_rank4_234446a1_strong_pbsd_certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDRank2.minimal_rank5_19047851a1_strong_pbsd_certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDRank2.phase_viii_strong_pbsd_breakthrough_certified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BSDRank2.all_4_birch_fricke_mtt_derived_in_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BSDRank2.certified_389a1_analytic_cap_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BSDRank2.certified_389a1_complete_bsd_cap_conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
 'BSDRank2.consistency_389a1_complete_bsd_cap_schema' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -33,6 +33,10 @@ import BSDRank2.BSDNonCMPhase1
 import BSDRank2.TateAlgorithmPGe5
 import BSDRank2.TwoIsogeny1088j1
 import BSDRank2.BSDCertificates
+import BSDRank2.BSDCertificatesV2
+import BSDRank2.TwoIsogenyDescent4Curves
+import BSDRank2.HigherRankStrongBSDCAP
+import BSDRank2.BirchFrickeMTTCAP
 
 -- Kernel Axiom Audit for all 125+ Headline Theorems across Phases I–VI:
 #print axioms BSDRank2.rank2_pinch_forces_semisimple_and_exact_corank

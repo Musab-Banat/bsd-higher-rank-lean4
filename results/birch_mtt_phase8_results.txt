@@ -1,0 +1,26 @@
+# Phase VIII (v7.0.0) — General-Conductor Birch-Fricke MTT & Strong p-adic BSD Ledger (Ranks 3, 4, 5)
+# Solver: src/cpp/birch_mtt_general.cpp (80-bit long double single-pass, bypasses PARI msfromell 1.5 GB wall)
+# Formula: (-c_r + m1 * C(p^(n-1), r)) / c_inf * log_p(1+p)^r == (1 - alpha^(-1))^2 * (tam / tors^2) * Reg_p (mod p^(n-1))
+# Columns: label | N | r | p | ap | tam | tors | c_inf | n | q | max_err | U_p_checks | v_Reg | c_r_raw | m1_shift | vL=vR | LHS_u==RHS_u (mod p^d) | MATCH
+5077a1     |     5077 | 3 |  7 | -4 | 1 | 1 | 2 | 3 |   343 | 1.81e-12 |  42/42  | 3 |   87 | 0 | 0=0 | 30==30 (mod 7^2)  | MATCH=1
+24546a1    |    24546 | 3 |  5 | -3 | 4 | 1 | 1 | 5 |  3125 | 2.15e-10 | 500/500 | 5 |   75 | 0 | 2=2 | 22==22 (mod 5^2)  | MATCH=1  [RANK-3 DOUBLE ZERO!]
+24301a1    |    24301 | 3 |  5 | -2 | 1 | 1 | 1 | 3 |   125 | 1.07e-12 |  20/20  | 4 |   60 | 0 | 1=1 |  3==3  (mod 5^1)  | MATCH=1
+11197a1    |    11197 | 3 |  7 | -5 | 1 | 1 | 1 | 3 |   343 | 8.84e-11 |  42/42  | 4 |  329 | 0 | 1=1 |  1==1  (mod 7^1)  | MATCH=1
+12279a1    |    12279 | 3 |  7 | -4 | 2 | 1 | 1 | 3 |   343 | 1.05e-10 |  42/42  | 4 |   35 | 0 | 1=1 |  1==1  (mod 7^1)  | MATCH=1
+21443a1    |    21443 | 3 |  7 | -2 | 1 | 1 | 1 | 3 |   343 | 7.77e-11 |  42/42  | 4 |  154 | 0 | 1=1 |  6==6  (mod 7^1)  | MATCH=1
+21858a1    |    21858 | 3 |  7 | -5 | 4 | 1 | 1 | 3 |   343 | 9.57e-11 |  42/42  | 4 |  329 | 0 | 1=1 |  2==2  (mod 7^1)  | MATCH=1
+21443a1    |    21443 | 3 | 11 | -6 | 1 | 1 | 1 | 3 |  1331 | 2.27e-10 | 110/110 | 4 |  990 | 0 | 1=1 |  9==9  (mod 11^1) | MATCH=1
+25383a1    |    25383 | 3 | 11 | -4 | 2 | 1 | 1 | 3 |  1331 | 2.60e-10 | 110/110 | 4 |  550 | 0 | 1=1 |  8==8  (mod 11^1) | MATCH=1
+20888a1    |    20888 | 3 | 13 | -7 | 8 | 1 | 1 | 3 |  2197 | 4.11e-10 | 156/156 | 4 | 1118 | 0 | 1=1 |  9==9  (mod 13^1) | MATCH=1  [e_2 == 0 mod 13!]
+21858a1    |    21858 | 3 | 13 | -5 | 4 | 1 | 1 | 3 |  2197 | 2.66e-10 | 156/156 | 4 | 1339 | 0 | 1=1 |  1==1  (mod 13^1) | MATCH=1
+22481a1    |    22481 | 3 | 17 | -6 | 1 | 1 | 1 | 3 |  4913 | 8.09e-10 | 272/272 | 4 | 1649 | 0 | 1=1 |  5==5  (mod 17^1) | MATCH=1
+24546a1    |    24546 | 3 | 17 | -4 | 4 | 1 | 1 | 3 |  4913 | 6.46e-10 | 272/272 | 4 |  272 | 0 | 1=1 |  1==1  (mod 17^1) | MATCH=1
+21858a1    |    21858 | 3 | 19 | -7 | 4 | 1 | 1 | 3 |  6859 | 7.18e-10 | 342/342 | 4 | 5890 | 0 | 1=1 | 13==13 (mod 19^1) | MATCH=1
+234446a1   |   234446 | 4 |  7 | -5 | 2 | 1 | 2 | 4 |  2401 | 4.84e-10 | 294/294 | 5 |  987 | 0 | 1=1 |  3==3  (mod 7^2)  | MATCH=1  [MINIMAL RANK-4!]
+19047851a1 | 19047851 | 5 |  5 | -3 | 1 | 1 | 1 | 4 |   625 | 7.45e-10 | 100/100 | 6 |  560 | 2 | 1=1 | 23==23 (mod 5^2)  | MATCH=1  [MINIMAL RANK-5, omega_4!]
+# Extra kernel-certified PadicRegulatorCert hits (no MTT needed yet for large p):
+#   5077a1@661       (r=3, v_Reg=4, lead=660, settled by ps_rank3: c3=345703=523*661)
+#   234446a1@157     (r=4, v_Reg=5, lead=127)
+#   19047851a1@1289  (r=5, v_Reg=6, lead=1253)
+#   19047851a1@6067  (r=5, v_Reg=6, lead=3972)
+# SUMMARY: 16/16 Strong p-adic BSD unit matches (100% U_p exact, max_err < 1e-9); 20/20 PadicRegulatorCert non-singular!

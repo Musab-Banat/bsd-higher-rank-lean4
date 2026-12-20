@@ -12,7 +12,8 @@ CPP_SRCS := \
 	$(BIN_DIR)/hunt_sibling \
 	$(BIN_DIR)/atlas_supersing_ord \
 	$(BIN_DIR)/multirank_reg_scan \
-	$(BIN_DIR)/ps_rank3
+	$(BIN_DIR)/ps_rank3 \
+	$(BIN_DIR)/birch_mtt_general
 
 UNAME_M := $(shell uname -m)
 ifeq ($(UNAME_M),x86_64)
@@ -62,6 +63,9 @@ $(BIN_DIR)/multirank_reg_scan: src/cpp/multirank_reg_scan.cpp | $(BIN_DIR)
 
 $(BIN_DIR)/ps_rank3: src/cpp/ps_rank3.cpp | $(BIN_DIR)
 	$(CXX) $(CXXFLAGS_AVX2) $< -o $@
+
+$(BIN_DIR)/birch_mtt_general: src/cpp/birch_mtt_general.cpp | $(BIN_DIR)
+	$(CXX) $(CXXFLAGS_AVX2) -std=c++17 $< -o $@
 
 lean:
 	export PATH="$$HOME/.elan/bin:$$PATH" && lake -d lean_formalization build BSDRank2 BSD2 Audit OpenConjecture bsdrank2
