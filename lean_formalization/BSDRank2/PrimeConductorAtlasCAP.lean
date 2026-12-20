@@ -225,17 +225,44 @@ theorem padicReg_563a1_p4723_valid : padicReg_563a1_p4723.isValid = true := by d
 theorem padicReg_563a1_p15773_valid : padicReg_563a1_p15773.isValid = true := by decide
 theorem padicReg_389a1_p16231_valid : padicReg_389a1_p16231.isValid = true := by decide
 
+def padicReg_433a1_p78467 : PadicRegulatorCert :=
+  { label     := "433a1 (p=78467)"
+    r         := 2
+    p         := 78467
+    shiftE    := 0
+    valTarget := 3
+    precK     := 4
+    hFlat     := [6788186079853920475, 30340278969352566934, 30340278969352566934, 29719216726571658793]
+    uFlat     := [7183620469991780578, 25218561773300243841, 25218561773300243841, 18006293478853153232]
+    qFlat     := [21469597133013295361, 25519425042432248965, 18926760539821843403, 34299337194704034267] }
+
+def padicReg_643a1_p91513 : PadicRegulatorCert :=
+  { label     := "643a1 (p=91513)"
+    r         := 2
+    p         := 91513
+    shiftE    := 0
+    valTarget := 3
+    precK     := 4
+    hFlat     := [36254062866444603430, 17473108682527355605, 17473108682527355605, 40171692349209277419]
+    uFlat     := [1861473083639316506, 65412630095697779721, 65412630095697779721, 61393323033728993998]
+    qFlat     := [17258973061826498608, 37930904849985168389, 49108641919134914620, 51461693179288551470] }
+
+theorem padicReg_433a1_p78467_valid : padicReg_433a1_p78467.isValid = true := by decide
+theorem padicReg_643a1_p91513_valid : padicReg_643a1_p91513.isValid = true := by decide
+
 def settledDegeneratePadicRegCerts : List PadicRegulatorCert :=
   [ pCert50_11, padicReg_709a1_p7, padicReg_433a1_p13, padicReg_997c1_p37,
     padicReg_997c1_p811, padicReg_571b1_p4211, padicReg_563a1_p4723,
-    padicReg_563a1_p15773, padicReg_389a1_p16231 ]
+    padicReg_563a1_p15773, padicReg_389a1_p16231,
+    padicReg_433a1_p78467, padicReg_643a1_p91513 ]
 
-/-- **Theorem 26.1 (`all_9_settled_degenerate_ordinary_regs_certified`):**
-    All 9 settled degenerate good ordinary primes `< 100,000` across the 8 prime-conductor
-    curves (including double-zero `709a1@7` with `valTarget = 4`, and high-prime `563a1@15773`,
-    `389a1@16231`) satisfy kernel-verified Matrix-Bezout non-singularity `Reg_p ≠ 0` in `ℤ_p`. -/
-theorem all_9_settled_degenerate_ordinary_regs_certified :
-    settledDegeneratePadicRegCerts.length = 9 ∧
+/-- **Theorem 26.1 (`all_11_settled_degenerate_ordinary_regs_certified`):**
+    All 11 degenerate good ordinary primes `< 100,000` across the 8 prime-conductor
+    curves (including double-zero `709a1@7` with `valTarget = 4`, and high-prime
+    `563a1@15773`, `389a1@16231`, `433a1@78467`, `643a1@91513`) satisfy kernel-verified
+    Matrix-Bezout non-singularity `Reg_p ≠ 0` in `ℤ_p`. -/
+theorem all_11_settled_degenerate_ordinary_regs_certified :
+    settledDegeneratePadicRegCerts.length = 11 ∧
     settledDegeneratePadicRegCerts.all PadicRegulatorCert.isValid = true := by
   have h5 := (prime_conductor_8_census_padic_regs_valid).2
   simp only [primeConductorPadicReg5Certs, List.all_cons, List.all_nil, Bool.and_true, Bool.and_eq_true] at h5
@@ -243,7 +270,8 @@ theorem all_9_settled_degenerate_ordinary_regs_certified :
   simp only [settledDegeneratePadicRegCerts, List.all_cons, List.all_nil, Bool.and_true, Bool.and_eq_true]
   exact ⟨h5.2.2.2.2.2.1, padicReg_709a1_p7_valid, padicReg_433a1_p13_valid,
          padicReg_997c1_p37_valid, padicReg_997c1_p811_valid, padicReg_571b1_p4211_valid,
-         padicReg_563a1_p4723_valid, padicReg_563a1_p15773_valid, padicReg_389a1_p16231_valid⟩
+         padicReg_563a1_p4723_valid, padicReg_563a1_p15773_valid, padicReg_389a1_p16231_valid,
+         padicReg_433a1_p78467_valid, padicReg_643a1_p91513_valid⟩
 
 /-- **Double-Zero Non-Degeneracy Corollary (`double_zero_709a1_p7_nonsingular`):**
     Even though `ord_7(Reg_7(709a1)) = 4` (both mod-`7` and mod-`7²` normalized determinants vanish),
@@ -288,8 +316,8 @@ def all11ExceptionalAtlas : List AtlasExceptionalEntry :=
       regP3ModP := 1, ordRegP := 3, expectedC2K := 3, settledByCAP := true,
       note := "ps_general mod 169 (=39) + Kurihara (2081,3433) mod 13 (=3) + padicReg_433a1_p13" },
     { curveLabel := "433a1", conductor := 433, primeP := 78467, ap := -424, e2ModP := 16799,
-      regP3ModP := 42477, ordRegP := 3, expectedC2K := 62204, settledByCAP := false,
-      note := "Queued heavy ps_general target: c_2 = 62204 * 78467 = 4880961268 mod 78467^2" },
+      regP3ModP := 42477, ordRegP := 3, expectedC2K := 62204, settledByCAP := true,
+      note := "ps_general mod 78467^2 (=4880961268, c2=62204*78467, MATCH=1) + padicReg_433a1_p78467" },
     { curveLabel := "563a1", conductor := 563, primeP := 4723, ap := 70, e2ModP := 1744,
       regP3ModP := 808, ordRegP := 3, expectedC2K := 4683, settledByCAP := true,
       note := "ps_general mod 4723^2 (=22117809) + padicReg_563a1_p4723" },
@@ -300,8 +328,8 @@ def all11ExceptionalAtlas : List AtlasExceptionalEntry :=
       regP3ModP := 2708, ordRegP := 3, expectedC2K := 3683, settledByCAP := true,
       note := "ps_general mod 4211^2 (=15509113) + padicReg_571b1_p4211" },
     { curveLabel := "643a1", conductor := 643, primeP := 91513, ap := 226, e2ModP := 82687,
-      regP3ModP := 42861, ordRegP := 3, expectedC2K := 13534, settledByCAP := false,
-      note := "Queued heavy ps_general target: c_2 = 13534 * 91513 = 1238536942 mod 91513^2" },
+      regP3ModP := 42861, ordRegP := 3, expectedC2K := 13534, settledByCAP := true,
+      note := "ps_general mod 91513^2 (=1238536942, c2=13534*91513, MATCH=1) + padicReg_643a1_p91513" },
     { curveLabel := "709a1", conductor := 709, primeP := 5, ap := -3, e2ModP := 3,
       regP3ModP := 3, ordRegP := 3, expectedC2K := 2, settledByCAP := true,
       note := "Kurihara (71,101) mod 5 (=3) + MTT mod 125 (=60) + pCert50_11" },
@@ -345,7 +373,7 @@ theorem all_11_exceptional_atlas_primes_certified :
 
 theorem all_11_exceptional_atlas_entries_consistent :
     all11ExceptionalAtlas.length = 11 ∧
-    (all11ExceptionalAtlas.filter (fun e => e.settledByCAP)).length = 9 ∧
+    (all11ExceptionalAtlas.filter (fun e => e.settledByCAP)).length = 11 ∧
     all11ExceptionalAtlas.all AtlasExceptionalEntry.isConsistent = true ∧
     (∀ e ∈ all11ExceptionalAtlas, BSD2Certs.IsPrime e.conductor ∧ BSD2Certs.IsPrime e.primeP) :=
   ⟨by decide, by decide, by decide, all_11_exceptional_atlas_primes_certified⟩
@@ -356,9 +384,10 @@ theorem all_11_exceptional_atlas_entries_consistent :
     Zero-axiom kernel unification across `BSDRank2` (Phases I–V) and `BSD2` (`bsd_rank2 v1.0.0`):
       1. All 8 prime-conductor Rank-2 curves (`N < 1,000`) pass Height, Lavrik, `Reg_5`, Weierstrass
          group-law wedge, and Weierstrass-derived Hecke checks in `AnalyticCAP50Census`/`Rank3Weierstrass20Census`.
-      2. All 9 settled degenerate good ordinary primes `< 100,000` (including double-zero `709a1@7`)
-         pass `PadicRegulatorCert.isValid = true` (`Reg_p ≠ 0`).
-      3. All 11 exceptional atlas entries `< 100,000` pass decidable Katz/Euler-factor/primality consistency.
+      2. All 11 degenerate good ordinary primes `< 100,000` (including double-zero `709a1@7`,
+         `563a1@15773`, `389a1@16231`, `433a1@78467`, and `643a1@91513`) pass `PadicRegulatorCert.isValid = true` (`Reg_p ≠ 0`).
+      3. All 11 exceptional atlas entries `< 100,000` pass decidable Katz/Euler-factor/primality consistency
+         with `11/11` `settledByCAP := true`.
       4. `BSD2` kernel theorems hold jointly: `389a1@16231`, `389a1@32667367`, `709a1@(5,7)`,
          `389a1` `[48859, 50000)` primality (`109` primes), `p=107` supersingular, `p=7` Kurihara,
          and Twist-7 Kolyvagin derivative point `P₁₉^Kol` mod `809`! -/
@@ -379,7 +408,7 @@ theorem phase_vi_atlas_and_deep_389a1_kernel_certified :
    prime_conductor_8_census_padic_regs_valid.2,
    prime_conductor_8_census_lavrik_valid.2,
    prime_conductor_8_census_weierstrass_wedge_valid.2,
-   all_9_settled_degenerate_ordinary_regs_certified.2,
+   all_11_settled_degenerate_ordinary_regs_certified.2,
    all_11_exceptional_atlas_entries_consistent.2.2.1,
    BSD2.kernel_709a1_simultaneous_degeneracy_5_and_7.2.2.2.2.2.2.2.2.2.1,
    BSD2.kernel_709a1_simultaneous_degeneracy_5_and_7.2.2.2.2.2.2.2.2.2.2.2.2,

@@ -24,3 +24,5 @@ paper/*.out
 paper/*.log
 paper/*.toc
 ps_seeds_*.bin
+checkpoints/
+results/logs/

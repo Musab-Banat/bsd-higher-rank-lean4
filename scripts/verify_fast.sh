@@ -12,7 +12,7 @@ if [[ -z "${LEAN_BIN}" ]]; then
 fi
 
 echo "================================================================="
-echo "  BSD Higher-Rank Non-CM Lab v5.0.0 — Fast CI Verification Suite "
+echo "  BSD Higher-Rank Non-CM Lab v6.0.0 — Fast CI Verification Suite "
 echo "================================================================="
 
 echo "[1/7] Verifying GP P^1(F_N) provenances & Phase I-III core scripts..."
@@ -45,6 +45,9 @@ fi
 ./bin/ps_general --prime data/p1_709a1.txt 5 -3 10 >/dev/null && echo "  [OK] bin/ps_general data/p1_709a1.txt p=5"
 printf "5\n16231\n" | ./bin/harvey_e2_and_anomalous --stdin >/dev/null && echo "  [OK] bin/harvey_e2_and_anomalous --stdin"
 printf "5 -2\n16231 128\n" | ./bin/hunt_sibling >/dev/null && echo "  [OK] bin/hunt_sibling"
+./bin/atlas_supersing_ord --selftest >/dev/null && echo "  [OK] bin/atlas_supersing_ord --selftest (8/8)"
+./bin/multirank_reg_scan --selftest >/dev/null && echo "  [OK] bin/multirank_reg_scan --selftest"
+./bin/ps_rank3 --fast >/dev/null && echo "  [OK] bin/ps_rank3 --fast (4/4)"
 
 echo "[4/7] Building & auditing Lean 4.36.0 unified 4-Tier TCB..."
 lake -d lean_formalization build BSDRank2 BSD2 Audit OpenConjecture bsdrank2
@@ -55,7 +58,7 @@ if echo "${AUDIT_OUT}" | grep -qE "sorryAx|Lean\.ofReduceBool|Lean\.trustCompile
   echo "FATAL: forbidden axiom or sorry detected in Audit.lean!" >&2
   exit 1
 fi
-echo "  [OK] Audit.lean zero sorryAx / ofReduceBool / trustCompiler (68 declarations)"
+echo "  [OK] Audit.lean zero sorryAx / ofReduceBool / trustCompiler (80+ declarations)"
 
 BSDRANK2_OUT="$(lake -d lean_formalization env lean lean_formalization/BSDRank2.lean 2>&1)"
 if echo "${BSDRANK2_OUT}" | grep -qE "sorryAx|Lean\.ofReduceBool|Lean\.trustCompiler|declaration uses 'sorry'"; then
@@ -70,7 +73,7 @@ if ! echo "${OPEN_LOG}" | grep -q "declaration uses 'sorry'"; then
 fi
 echo "  [OK] OpenConjecture.lean isolates Tier-4 open conjecture"
 
-lake -d lean_formalization exe bsdrank2 >/dev/null && echo "  [OK] lake exe bsdrank2 (Stages [1]..[18])"
+lake -d lean_formalization exe bsdrank2 >/dev/null && echo "  [OK] lake exe bsdrank2 (Stages [1]..[22])"
 
 echo "[5/7] Compiling & verifying all three LaTeX manuscripts..."
 if command -v pdflatex >/dev/null 2>&1; then

@@ -1,4 +1,4 @@
-name: Verify BSD Higher-Rank Non-CM Lab (v5.0.0)
+name: Verify BSD Higher-Rank Non-CM Lab (v6.0.0)
 
 on:
   push:
@@ -10,6 +10,7 @@ on:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 300
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -35,9 +36,9 @@ jobs:
         with:
           path: |
             lean_formalization/.lake
-          key: ${{ runner.os }}-lake-v5-${{ hashFiles('lean_formalization/lean-toolchain', 'lean_formalization/lakefile.toml', 'lean_formalization/**/*.lean') }}
+          key: ${{ runner.os }}-lake-v6-${{ hashFiles('lean_formalization/lean-toolchain', 'lean_formalization/lakefile.toml', 'lean_formalization/**/*.lean') }}
           restore-keys: |
-            ${{ runner.os }}-lake-v5-
+            ${{ runner.os }}-lake-v6-
 
       - name: Run Fast End-to-End Verification Gate (scripts/verify_fast.sh)
         run: bash scripts/verify_fast.sh

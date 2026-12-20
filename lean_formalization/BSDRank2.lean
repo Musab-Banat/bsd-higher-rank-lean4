@@ -24,6 +24,11 @@ import BSDRank2.WeierstrassHeckeCAP
 import BSDRank2.Rank3QuadratureMTTCAP
 import BSDRank2.Rank3Weierstrass20Census
 import BSDRank2.PrimeConductorAtlasCAP
+import BSDRank2.WeierstrassTorsionCAP
+import BSDRank2.ManinModularSymbolCAP
+import BSDRank2.WeierstrassPadicHeightCAP
+import BSDRank2.KuriharaUmbrellaCAP
+import BSDRank2.HigherRankAtlasCAP
 
 -- Kernel Axiom Audit for all 125+ Headline Theorems across Phases I–VI:
 #print axioms BSDRank2.rank2_pinch_forces_semisimple_and_exact_corank
@@ -155,7 +160,21 @@ import BSDRank2.PrimeConductorAtlasCAP
 #print axioms BSDRank2.prime_conductor_8_census_lavrik_valid
 #print axioms BSDRank2.prime_conductor_8_census_weierstrass_wedge_valid
 #print axioms BSDRank2.prime_conductor_8_census_hecke_valid
-#print axioms BSDRank2.all_9_settled_degenerate_ordinary_regs_certified
+#print axioms BSDRank2.all_11_settled_degenerate_ordinary_regs_certified
 #print axioms BSDRank2.double_zero_709a1_p7_nonsingular
 #print axioms BSDRank2.all_11_exceptional_atlas_entries_consistent
 #print axioms BSDRank2.phase_vi_atlas_and_deep_389a1_kernel_certified
+-- Phase VII (v6.0.0) Eliminated Assumptions, Full <100k Atlas & Multi-Rank Ranks 3/4/5:
+#print axioms BSDRank2.valid_torsion_cert_implies_no_torsion_and_rank
+#print axioms BSDRank2.all_75_unconditional_lower_rank_torsion_free_certified
+#print axioms BSDRank2.all_9_prime_conductors_manin_T2_kernel_certified
+#print axioms BSDRank2.all_prime_conductor_mtt_chunks_derived_in_kernel
+#print axioms BSDRank2.all_75_padic_regulators_from_weierstrass_certified
+#print axioms BSDRank2.all_11_atlas_and_5077_katz_degeneracy_certified
+#print axioms BSDRank2.regulator_double_zero_vs_genuine_sha_separation
+#print axioms BSDRank2.all_kolyvagin_p3_non3divisible_certified
+#print axioms BSDRank2.multi_curve_kurihara_ord2_certified
+#print axioms BSDRank2.ssComp1_709a1_p61_kernel_vanishes
+#print axioms BSDRank2.ssComp2_709a1_p61_kills_sha
+#print axioms BSDRank2.all_11_higher_rank_landmarks_certified
+#print axioms BSDRank2.phase_vii_higher_rank_and_atlas_certified

@@ -9,7 +9,10 @@ CPP_SRCS := \
 	$(BIN_DIR)/ps_16231 \
 	$(BIN_DIR)/ps_general \
 	$(BIN_DIR)/harvey_e2_and_anomalous \
-	$(BIN_DIR)/hunt_sibling
+	$(BIN_DIR)/hunt_sibling \
+	$(BIN_DIR)/atlas_supersing_ord \
+	$(BIN_DIR)/multirank_reg_scan \
+	$(BIN_DIR)/ps_rank3
 
 UNAME_M := $(shell uname -m)
 ifeq ($(UNAME_M),x86_64)
@@ -40,16 +43,25 @@ $(BIN_DIR)/supersing_all_scalar: src/cpp/supersing_all.cpp | $(BIN_DIR)
 	$(CXX) $(CXXFLAGS_SCALAR) $< -o $@
 
 $(BIN_DIR)/ps_16231: src/cpp/ps_16231.cpp | $(BIN_DIR)
-	$(CXX) -O3 -pthread $< -o $@
+	$(CXX) $(CXXFLAGS_AVX2) $< -o $@
 
 $(BIN_DIR)/ps_general: src/cpp/ps_general.cpp | $(BIN_DIR)
-	$(CXX) -O3 -pthread $< -o $@
+	$(CXX) $(CXXFLAGS_AVX2) $< -o $@
 
 $(BIN_DIR)/harvey_e2_and_anomalous: src/cpp/harvey_e2_and_anomalous.cpp | $(BIN_DIR)
-	$(CXX) -O3 -pthread $< -o $@
+	$(CXX) $(CXXFLAGS_AVX2) $< -o $@
 
 $(BIN_DIR)/hunt_sibling: src/cpp/hunt_sibling.cpp | $(BIN_DIR)
-	$(CXX) -O3 -pthread $< -o $@
+	$(CXX) $(CXXFLAGS_AVX2) $< -o $@
+
+$(BIN_DIR)/atlas_supersing_ord: src/cpp/atlas_supersing_ord.cpp | $(BIN_DIR)
+	$(CXX) $(CXXFLAGS_AVX2) $< -o $@
+
+$(BIN_DIR)/multirank_reg_scan: src/cpp/multirank_reg_scan.cpp | $(BIN_DIR)
+	$(CXX) $(CXXFLAGS_AVX2) $< -o $@
+
+$(BIN_DIR)/ps_rank3: src/cpp/ps_rank3.cpp | $(BIN_DIR)
+	$(CXX) $(CXXFLAGS_AVX2) $< -o $@
 
 lean:
 	export PATH="$$HOME/.elan/bin:$$PATH" && lake -d lean_formalization build BSDRank2 BSD2 Audit OpenConjecture bsdrank2

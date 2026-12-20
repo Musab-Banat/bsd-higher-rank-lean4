@@ -1,0 +1,42 @@
+==========================================================================
+ TRACK 4: MULTI-CURVE ALGEBRAIC KOLYVAGIN POINTS & KURIHARA ORD=2 ATLAS
+==========================================================================
+
+[PART A] Explicit Algebraic Kolyvagin Derivative Points P_l^Kol not in 3*E(H_l^(3))
+KOL_P3 709a1 | D=-7 | l=5 | T3=x^3 - x^2 + 2*x - 3 | errx=1.4206088055300037115 E-145 errw=4.873850234316711665 E-145 errs=1.8364034324733705137 E-154
+  PX=-271/140*x^2 - 9/28*x - 691/140
+  PW=4607/980*x^2 + 153/196*x + 2669/245
+  sig_re=-1/2*x + 1/2 | sig_im=1/7*x^2 + 3/14*x + 1/14
+  SPLIT_Q q=137 card=156 sqrtD=33 r0=45 Pkol=[20, 42] [card/3]Pkol=[132, 58] != O (NON-3-DIVISIBLE PROVED!)
+KOL_P3 433a1 | D=-11 | l=17 | T3=x^3 - x^2 - 11*x + 22 | errx=4.433791646600210515 E-146 errw=8.482708118679039806 E-146 errs=6.670942749727659570 E-154
+  PX=-405/2992*x^2 + 2799/2992*x - 7603/2992
+  PW=-16605/65824*x^2 + 114759/65824*x - 203375/65824
+  sig_re=-1/2*x + 1/2 | sig_im=-2/11*x^2 - 7/22*x + 3/2
+  SPLIT_Q q=67 card=75 sqrtD=18 r0=5 Pkol=[10, 12] [card/3]Pkol=[42, 27] != O (NON-3-DIVISIBLE PROVED!)
+KOL_P3 563a1 | D=-8 | l=23 | T3=x^3 - x^2 - 15*x - 29 | errx=4.650680960562922697 E-146 errw=2.2150896185393605042 E-145 errs=4.219074645945199565 E-154
+  PX=-18966394909877/55928260145616*x^2 + 2140391141635/9321376690936*x + 414506986801019/167784780436848
+  PW=15376075319832193777/50352660035179249728*x^2 - 1735217238914636135/8392110005863208288*x - 2059778073444305111117/453173940316613247552
+  sig_re=-1/2*x + 1/2 | sig_im=-1/8*x^2 + 1/2*x + 9/8
+  WARNING: no split prime q <= 5000 detected non-divisibility (check next l!)
+KOL_P3 997c1 | D=-19 | l=41 | T3=x^3 - x^2 - 27*x + 126 | errx=1.5181898846256549049 E-143 errw=1.8970604336443151784 E-142 errs=2.2375022193600620230 E-154
+  PX=-184711610527387825154479/61540010104079234342232*x^2 + 305027237371729731367835/13675557800906496520496*x - 859915139491509641888643/13675557800906496520496
+  PW=23064672854160290130864439682273825/918578406716461089276956627326398*x^2 - 38088311944765842805141089756971125/204128534825880242061545917183644*x + 823087120013977600949815345584322109/1633028278607041936492367337469152
+  sig_re=-1/2*x + 1/2 | sig_im=2/57*x^2 + 23/114*x - 27/38
+  SPLIT_Q q=631 card=636 sqrtD=56 r0=362 Pkol=[325, 533] [card/3]Pkol=[196, 95] != O (NON-3-DIVISIBLE PROVED!)
+
+[PART B] Multi-Curve Kurihara ord(delta)=2 Witnesses (nu=1 = 0, nu=2 != 0)
+KURIHARA_ORD2 433a1@p=7 | l1=29 (g1=2) | l2=113 (g2=3) | nu1_all_zero(4 primes)=1 | delta_{l1*l2} mod 7 = 6 != 0 (ord(delta)=2 -> #Sha[p^oo]=1!)
+WARNING: no Kurihara pair found up to 1200 for 433a1@13
+KURIHARA_ORD2 563a1@p=7 | l1=29 (g1=2) | l2=281 (g2=3) | nu1_all_zero(4 primes)=1 | delta_{l1*l2} mod 7 = 3 != 0 (ord(delta)=2 -> #Sha[p^oo]=1!)
+KURIHARA_ORD2 571b1@p=5 | l1=11 (g1=2) | l2=41 (g2=6) | nu1_all_zero(10 primes)=1 | delta_{l1*l2} mod 5 = 1 != 0 (ord(delta)=2 -> #Sha[p^oo]=1!)
+KURIHARA_ORD2 643a1@p=5 | l1=31 (g1=3) | l2=41 (g2=6) | nu1_all_zero(10 primes)=1 | delta_{l1*l2} mod 5 = 3 != 0 (ord(delta)=2 -> #Sha[p^oo]=1!)
+KURIHARA_ORD2 709a1@p=5 | l1=71 (g1=7) | l2=101 (g2=2) | nu1_all_zero(10 primes)=1 | delta_{l1*l2} mod 5 = 3 != 0 (ord(delta)=2 -> #Sha[p^oo]=1!)
+KURIHARA_ORD2 709a1@p=7 | l1=43 (g1=3) | l2=757 (g2=2) | nu1_all_zero(2 primes)=1 | delta_{l1*l2} mod 7 = 4 != 0 (ord(delta)=2 -> #Sha[p^oo]=1!)
+KURIHARA_ORD2 997b1@p=7 | l1=29 (g1=2) | l2=113 (g2=3) | nu1_all_zero(7 primes)=1 | delta_{l1*l2} mod 7 = 6 != 0 (ord(delta)=2 -> #Sha[p^oo]=1!)
+KURIHARA_ORD2 997c1@p=5 | l1=31 (g1=3) | l2=101 (g2=2) | nu1_all_zero(8 primes)=1 | delta_{l1*l2} mod 5 = 1 != 0 (ord(delta)=2 -> #Sha[p^oo]=1!)
+
+[PART C] #Sha Separation Contrast: Regulator Double Zero vs Genuine #Sha = p^2 Excess
+  REG_DOUBLE_ZERO 709a1@7 : v_7(Reg_7)=4, v_7(Lp''/2)=4 -> excess=0 -> #Sha[7^oo]=1 (also confirmed by Kurihara (43,757))
+  GENUINE_SHA_EXCESS 182b3@p=3 : v_Lp=4 v_eul=2 v_tam=0 v_tors=0 -> excess=2 -> #Sha[p^oo]=9
+  GENUINE_SHA_EXCESS 448c5@p=3 : v_Lp=2 v_eul=0 v_tam=0 v_tors=0 -> excess=2 -> #Sha[p^oo]=9
+  GENUINE_SHA_EXCESS 1058d1@p=5 : v_Lp=2 v_eul=0 v_tam=0 v_tors=0 -> excess=2 -> #Sha[p^oo]=25

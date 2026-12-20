@@ -1,0 +1,7 @@
+=== Generalized Rank-3 5-Moment Pollack-Stevens Overconvergent Solver mod p^2 ===
+[N=5077, p=    5, a_p=  -4] cosets=  30468 -> seeds=  2544 | c0=0, c1=0, c2=0, c3=       1 (=  1 +    0*5) | expected=       1 | MATCH=1 (0.04 s)
+[N=5077, p=    7, a_p=  -4] cosets=  40624 -> seeds=  3389 | c0=0, c1=0, c2=0, c3=      19 (=  5 +    2*7) | expected=      19 | MATCH=1 (0.05 s)
+[N=5077, p=   11, a_p=  -6] cosets=  60936 -> seeds=  5085 | c0=0, c1=0, c2=0, c3=      89 (=  1 +    8*11) | expected=      89 | MATCH=1 (0.06 s)
+[N=5077, p=   13, a_p=  -4] cosets=  71092 -> seeds=  5932 | c0=0, c1=0, c2=0, c3=     122 (=  5 +    9*13) | expected=     122 | MATCH=1 (0.06 s)
+[N=5077, p=  661, a_p=  10] cosets=3361636 -> seeds=280164 | c0=0, c1=0, c2=0, c3=  345703 (=  0 +  523*661) | expected=  345703 | MATCH=1 (4.53 s)
+ALL 5/5 RANK-3 OVERCONVERGENT MOD-p^2 EVALUATIONS MATCHED 100%!

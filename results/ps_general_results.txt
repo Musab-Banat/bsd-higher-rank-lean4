@@ -11,4 +11,6 @@
 [N= 563, p=   7, a_p=  -5] cosets=  4512 -> seeds=  377 | c0=0, c1=0, c2=    19 (=  5 +   2*7) | expected=    19 | MATCH=1 (0.00 s)
 [N= 563, p=4723, a_p=  70] cosets=2664336 -> seeds=222033 | c0=0, c1=0, c2=22117809 (=  0 + 4683*4723) | expected=22117809 | MATCH=1 (138.52 s)
 [N= 563, p=15773, a_p=-113] cosets=8896536 -> seeds=741404 | c0=0, c1=0, c2=43596572 (=  0 + 2764*15773) | expected=43596572 | MATCH=1 (1055.99 s)
-ALL 12/12 OVERCONVERGENT MOD-p^2 EVALUATIONS MATCHED 100% => Sha=0 AT 433a1@13, 997c1@37, 997c1@811, 571b1@4211, 563a1@4723, 563a1@15773!
+[N= 433, p=78467, a_p=-424] cosets=34055112 -> seeds=2837928 | c0=0, c1=0, c2=4880961268 (=  0 + 62204*78467) | expected=4880961268 | MATCH=1 (checkpointed 2D-NTT, final burst 231.96 s)
+[N= 643, p=91513, a_p= 226] cosets=58935016 -> seeds=4911252 | c0=0, c1=0, c2=1238536942 (=  0 + 13534*91513) | expected=1238536942 | MATCH=1 (checkpointed 2D-NTT, final burst 225.86 s)
+ALL 14/14 OVERCONVERGENT MOD-p^2 EVALUATIONS MATCHED 100% => Sha=0 AT 433a1@13, 997c1@37, 997c1@811, 571b1@4211, 563a1@4723, 563a1@15773, 433a1@78467, 643a1@91513!
