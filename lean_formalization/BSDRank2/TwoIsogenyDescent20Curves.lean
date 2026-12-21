@@ -182,9 +182,11 @@ def allObstructions : List ObsSpec := [
   { curve := "2688q1", side := "E", d := -6, a := -10, c := -3, m := 0, p := 0 }
 ]
 
-theorem obstruction_count : allObstructions.length = 134 := by
-  decide
+set_option maxRecDepth 4096 in
+theorem obstruction_count : allObstructions.length = 134 := rfl
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 2000000 in
 theorem all_134_homogeneous_spaces_obstructed :
     allObstructions.all obstructedLocal = true := by
   decide
