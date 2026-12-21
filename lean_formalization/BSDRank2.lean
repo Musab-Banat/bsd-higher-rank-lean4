@@ -24,6 +24,8 @@ import BSDRank2.WeierstrassHeckeCAP
 import BSDRank2.Rank3QuadratureMTTCAP
 import BSDRank2.Rank3Weierstrass20Census
 import BSDRank2.PrimeConductorAtlasCAP
+import BSDRank2.OmegaDeconvolution
+import BSDRank2.StrongArchimedeanBSDCAP
 import BSDRank2.WeierstrassTorsionCAP
 import BSDRank2.ManinModularSymbolCAP
 import BSDRank2.WeierstrassPadicHeightCAP
