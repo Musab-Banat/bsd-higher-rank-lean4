@@ -35,10 +35,14 @@ import BSDRank2.TwoIsogeny1088j1
 import BSDRank2.BSDCertificates
 import BSDRank2.BSDCertificatesV2
 import BSDRank2.TwoIsogenyDescent4Curves
+import BSDRank2.TwoIsogenyDescent8Curves
+import BSDRank2.TwoIsogenyDescent12Curves
+import BSDRank2.TwoIsogenyDescent16Curves
+import BSDCert.Audit
+import BSDRank2.BSDCertificatesV2
+import BSDRank2.TwoIsogenyDescent4Curves
 import BSDRank2.HigherRankStrongBSDCAP
 import BSDRank2.BirchFrickeMTTCAP
-import BSDRank2.OmegaDeconvolution
-import BSDRank2.StrongArchimedeanBSDCAP
 
 -- Kernel Axiom Audit for all 125+ Headline Theorems across Phases I–VI:
 #print axioms BSDRank2.rank2_pinch_forces_semisimple_and_exact_corank
@@ -208,3 +212,17 @@ import BSDRank2.StrongArchimedeanBSDCAP
 #print axioms BSDNonCM.Certificates.sha_trivial_5077a1_p7
 #print axioms BSDNonCM.Certificates.sha_trivial_433a1_p13
 #print axioms BSDNonCM.Certificates.sha_trivial_446d1_p7
+
+-- Phase VIII Waves 3-6: 71/266 Live 5-Gate Certificates & 4/8/12/16-Curve 2-Isogeny Descent:
+#print axioms BSDCertV2.all_certs_count
+#print axioms BSDCertV2.all_71_certs_verified
+#print axioms TwoIsogenyDescent4.all_obstructions_count
+#print axioms TwoIsogenyDescent4.all_28_obstructions_mod16
+#print axioms TwoIsogenyDescent8.all_obstructions_count
+#print axioms TwoIsogenyDescent8.all_46_obstructions_verified
+#print axioms TwoIsogenyDescent12.all_obstructions_count
+#print axioms TwoIsogenyDescent12.all_88_obstructions_verified
+#print axioms TwoIsogenyDescent16.all_obstructions_count
+#print axioms TwoIsogenyDescent16.all_108_obstructions_verified
+#print axioms BSDCert.all_certs_count
+#print axioms BSDCert.all_certs_verified
