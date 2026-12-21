@@ -51,29 +51,20 @@ printf "5 -2\n16231 128\n" | ./bin/hunt_sibling >/dev/null && echo "  [OK] bin/h
 ./bin/birch_mtt_fft --selftest >/dev/null && echo "  [OK] bin/birch_mtt_fft --selftest (3/3)"
 
 echo "[4/7] Building & auditing Lean 4.36.0 unified 4-Tier TCB + Wave 6 BSDCert..."
-lake -d lean_formalization build BSDRank2 BSD2 BSDCert.Audit Audit OpenConjecture bsdrank2
+lake -d lean_formalization build BSDRank2 BSD2 Audit OpenConjecture BSDCert bsdrank2
 
 AUDIT_OUT="$(lake -d lean_formalization env lean lean_formalization/Audit.lean 2>&1)"
 echo "${AUDIT_OUT}" > results/lean_axioms_audit.txt
-if echo "${AUDIT_OUT}" | grep -qE "sorryAx|Lean\.ofReduceBool|Lean\.trustCompiler|declaration uses 'sorry'"; then
-  echo "FATAL: forbidden axiom or sorry detected in Audit.lean!" >&2
-  exit 1
-fi
-echo "  [OK] Audit.lean zero sorryAx / ofReduceBool / trustCompiler (106 declarations)"
-
-BSDCERT_OUT="$(lake -d lean_formalization env lean lean_formalization/BSDCert/Audit.lean 2>&1)"
-if echo "${BSDCERT_OUT}" | grep -qE "sorryAx|Lean\.ofReduceBool|Lean\.trustCompiler|declaration uses 'sorry'"; then
-  echo "FATAL: forbidden axiom or sorry detected in BSDCert/Audit.lean!" >&2
-  exit 1
-fi
-echo "  [OK] BSDCert/Audit.lean zero sorryAx / ofReduceBool / trustCompiler (266 certs)"
+printf '%s\n' "${AUDIT_OUT}" | python3 scripts/audit_axioms.py
+echo "  [OK] Audit.lean passed strict allowlist {propext, Classical.choice, Quot.sound}"
 
 BSDRANK2_OUT="$(lake -d lean_formalization env lean lean_formalization/BSDRank2.lean 2>&1)"
-if echo "${BSDRANK2_OUT}" | grep -qE "sorryAx|Lean\.ofReduceBool|Lean\.trustCompiler|declaration uses 'sorry'"; then
-  echo "FATAL: forbidden axiom or sorry detected in BSDRank2.lean!" >&2
-  exit 1
-fi
-echo "  [OK] BSDRank2.lean zero sorryAx / ofReduceBool / trustCompiler"
+printf '%s\n' "${BSDRANK2_OUT}" | python3 scripts/audit_axioms.py
+echo "  [OK] BSDRank2.lean passed strict allowlist {propext, Classical.choice, Quot.sound}"
+
+BSDCERT_OUT="$(lake -d lean_formalization env lean lean_formalization/BSDCert/Audit.lean 2>&1)"
+printf '%s\n' "${BSDCERT_OUT}" | python3 scripts/audit_axioms.py --expect BSDCert.all_certs_count --expect BSDCert.all_certs_verified
+echo "  [OK] BSDCert/Audit.lean (266 live 5-Gate certs) passed strict allowlist"
 
 OPEN_LOG="$(lake -d lean_formalization env lean lean_formalization/OpenConjecture.lean 2>&1 || true)"
 if ! echo "${OPEN_LOG}" | grep -q "declaration uses 'sorry'"; then
