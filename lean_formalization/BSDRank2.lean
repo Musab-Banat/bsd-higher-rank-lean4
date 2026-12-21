@@ -37,7 +37,7 @@ import BSDRank2.BSDCertificatesV2
 import BSDRank2.TwoIsogenyDescent4Curves
 import BSDRank2.TwoIsogenyDescent8Curves
 import BSDRank2.TwoIsogenyDescent12Curves
-import BSDRank2.TwoIsogenyDescent16Curves
+import BSDRank2.TwoIsogenyDescent20Curves
 import BSDCert.Audit
 import BSDRank2.BSDCertificatesV2
 import BSDRank2.TwoIsogenyDescent4Curves
@@ -222,7 +222,7 @@ import BSDRank2.BirchFrickeMTTCAP
 #print axioms TwoIsogenyDescent8.all_46_obstructions_verified
 #print axioms TwoIsogenyDescent12.all_obstructions_count
 #print axioms TwoIsogenyDescent12.all_88_obstructions_verified
-#print axioms TwoIsogenyDescent16.all_obstructions_count
-#print axioms TwoIsogenyDescent16.all_108_obstructions_verified
+#print axioms TwoIsogenyDescent20Curves.obstruction_count
+#print axioms TwoIsogenyDescent20Curves.all_134_homogeneous_spaces_obstructed
 #print axioms BSDCert.all_certs_count
 #print axioms BSDCert.all_certs_verified
