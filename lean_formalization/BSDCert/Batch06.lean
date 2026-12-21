@@ -3,7 +3,7 @@ import BSDCert.Core
 /-!
 # BSD 5-Gate Certificate Batch 06
 
-Rows 86..102 of 266 (17 certificates).
+Rows 86..102 of 308 (17 certificates).
 Pure Lean 4.36.0 kernel verification via `by decide` (zero `native_decide`).
 -/
 
