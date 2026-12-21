@@ -17,3 +17,6 @@ name = "OpenConjecture"
 [[lean_exe]]
 name = "bsdrank2"
 root = "Main"
+
+[[lean_lib]]
+name = "BSDCert"

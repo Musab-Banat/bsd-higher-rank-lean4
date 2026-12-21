@@ -72,7 +72,7 @@ $(BIN_DIR)/birch_mtt_fft: src/cpp/birch_mtt_fft.cpp | $(BIN_DIR)
 	$(CXX) $(CXXFLAGS_AVX2) -std=c++17 $< -o $@
 
 lean:
-	export PATH="$$HOME/.elan/bin:$$PATH" && lake -d lean_formalization build BSDRank2 BSD2 Audit OpenConjecture bsdrank2
+	export PATH="$$HOME/.elan/bin:$$PATH" && lake -d lean_formalization build BSDRank2 BSD2 BSDCert.Audit Audit OpenConjecture bsdrank2
 
 papers:
 	cd paper && for doc in bsd_higher_rank_pinch math_comp_noncm_bsd cpp_lean4_bsd_kernel; do \
