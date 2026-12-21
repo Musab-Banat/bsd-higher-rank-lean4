@@ -9,7 +9,8 @@ HONESTY NOTICE: We have NOT proved the Birch and Swinnerton-Dyer conjecture in g
 The Lean kernel certifies all finite arithmetic gates (Gate 0, Gate 1 Dickson surjectivity,
 Gate 2 p-saturation non-vanishing, Gate 5 leading-term unit match). The analytic p-adic
 L-values and p-adic regulators are external PARI/GP 2.15.2 outputs, and Sha[p^inf]=0
-is conditional on Burungale-Castella-Skinner (2024/2026) and Schneider (1985).
+is conditional on Burungale-Castella-Skinner (2024/2026; non-anomalous hypothesis,
+distinguished for anomalous 5077a1@5 where v_p((1-alpha^-1)^2)=2) and Schneider (1985).
 -/
 
 namespace BSDCertV2
@@ -37,6 +38,18 @@ def modPos (a : Int) (p : Nat) : Nat :=
   ((a % m + m) % m).toNat
 
 /-- Legendre symbol (a/p) for odd prime p, returning 0, 1, or -1. -/
+def isPrimeNat (p : Nat) : Bool :=
+  if p < 2 then false
+  else
+    let rec loop (d fuel : Nat) : Bool :=
+      match fuel with
+      | 0 => true
+      | f + 1 =>
+        if d * d > p then true
+        else if p % d == 0 then false
+        else loop (d + 1) f
+    loop 2 p
+
 def legendre (a : Int) (p : Nat) : Int :=
   let r := modPos a p
   if r == 0 then 0
@@ -71,6 +84,8 @@ def checkCert (c : FiveGateCert) : Bool :=
   let p := c.p
   let g0_base :=
     p >= 5 &&
+    isPrimeNat p &&
+    c.rank >= 1 &&
     c.N % p != 0 &&
     modPos c.ap p != 0 &&
     c.tam % p != 0 &&
@@ -81,6 +96,9 @@ def checkCert (c : FiveGateCert) : Bool :=
     else modPos (Int.ofNat (p + 1) - c.ap) p != 0
   let d1 : Int := c.al1 * c.al1 - 4 * Int.ofNat c.l1
   let d2 : Int := c.al2 * c.al2 - 4 * Int.ofNat c.l2
+  let witnessOk := isPrimeNat c.l1 && c.N % c.l1 != 0 && c.l1 != p && c.al1 * c.al1 <= 4 * Int.ofNat c.l1 &&
+                  isPrimeNat c.l2 && c.N % c.l2 != 0 && c.l2 != p && c.al2 * c.al2 <= 4 * Int.ofNat c.l2 &&
+                  isPrimeNat c.l3 && c.N % c.l3 != 0 && c.l3 != p && c.al3 * c.al3 <= 4 * Int.ofNat c.l3
   let g1_nonsplit := legendre d1 p == -1 && modPos c.al1 p != 0
   let g1_split    := legendre d2 p == 1  && modPos c.al2 p != 0
   let invL3 := powMod (c.l3 % p) (p - 2) p
@@ -91,7 +109,7 @@ def checkCert (c : FiveGateCert) : Bool :=
   let g2_sat := c.satDet % p != 0
   let g5_val := if c.anom then c.vLp == c.vReg + 2 else c.vLp == c.vReg
   let g5_rat := c.ratioMod == 1
-  g0_base && g0_anom && g1_nonsplit && g1_split && g1_exc && g2_sat && g5_val && g5_rat
+  g0_base && g0_anom && witnessOk && g1_nonsplit && g1_split && g1_exc && g2_sat && g5_val && g5_rat
 
 def allCerts : List FiveGateCert := [
   { label := "389a1", N := 389, rank := 2, p := 5, ap := -3, tam := 1, tors := 1, isom := 1, l1 := 3, al1 := -2, l2 := 2, al2 := -2, l3 := 3, al3 := -2, satDet := 2, vLp := 2, vReg := 2, ratioMod := 1, anom := false },
@@ -170,8 +188,5 @@ def allCerts : List FiveGateCert := [
 theorem all_certs_count : allCerts.length = 71 := rfl
 
 theorem all_71_certs_verified : allCerts.all checkCert = true := by decide
-
-#print axioms all_certs_count
-#print axioms all_71_certs_verified
 
 end BSDCertV2

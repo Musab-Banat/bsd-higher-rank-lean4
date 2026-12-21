@@ -13,13 +13,13 @@
        `19047851a1@5,1289,6067` (`v=6`), and `5077a1@661` (`v=4`).
     2. 16 exact `StrongPadicBSDCert` leading-term unit matches with Hensel
        unit root, `log_p(1+p)/p` series (verified in kernel!), `tam`, `tors`,
-       `c_inf`, `omega_n(T)` deconvolution (exact `19047851a1@5` `r=p=5` shift),
-       and `v_L = v_R`.
+       `c_inf`, `omega_{n-1}(T)` deconvolution (exact `19047851a1@5` `r=p=5` shift),
+       and `v_L = v_R`. Note: `omegaShiftM1` and `cRaw` are external inputs; level-`n=3`
+       symbols are re-derived in `BirchFrickeMTTCAP.lean`.
     3. Conditional theorem `strong_pbsd_cert_forces_sha_trivial`.
 -/
 
 import BSDRank2.PadicRegulatorCAP
-import BSD2.Core
 
 namespace BSDRank2
 
@@ -28,7 +28,20 @@ set_option maxHeartbeats 8000000
 
 /-! ## Part 1: Strong p-adic BSD Certificate & Checker (Pure Nat/Int) -/
 
-def v7ModPos (a : Int) (m : Nat) : Nat := ((a % (m : Int) + (m : Int)) % (m : Int)).toNat
+def v7IsPrimeNat (p : Nat) : Bool :=
+  if p < 2 then false
+  else
+    let rec loop (d fuel : Nat) : Bool :=
+      match fuel with
+      | 0 => true
+      | f + 1 =>
+        if d * d > p then true
+        else if p % d == 0 then false
+        else loop (d + 1) f
+    loop 2 p
+
+def v7ModPos (a : Int) (m : Nat) : Nat :=
+  if m == 0 then 0 else ((a % (m : Int) + (m : Int)) % (m : Int)).toNat
 def v7PowMod (b e m : Nat) : Nat :=
   let rec go (base exp acc fuel : Nat) : Nat :=
     match fuel with
@@ -49,20 +62,37 @@ def v7InvMod (a m : Nat) : Nat :=
       let q := r / newr
       go newt (t - q * newt) newr (r - q * newr) f
   v7ModPos (go 0 1 m a (2 * m + 4)) m
-/-- Check `log_p(1+p)/p = sum_{k=1}^{K} (-1)^{k-1} p^{k-1} / k (mod p^e)` (incl. k=p term when e=4, p=5). -/
-def v7CheckLogGammaUnit (p e lgUnit : Nat) : Bool :=
-  let m := p ^ e
-  let maxK := if p == 5 && e >= 4 then e + 1 else e
-  let rec go (k acc fuel : Nat) : Bool :=
+def v7PadicVal (p k : Nat) : Nat :=
+  let rec go (n acc fuel : Nat) : Nat :=
     match fuel with
-    | 0 => lgUnit % m == acc
-    | f + 1 =>
-      let delta :=
-        if k == p then (p ^ (k - 2)) % m
-        else (((p ^ (k - 1)) % m) * v7InvMod k m) % m
-      let acc' := if k % 2 == 1 then (acc + delta) % m else (acc + m - delta) % m
-      go (k + 1) acc' f
-  if e <= 4 && p >= 5 then go 1 0 maxK else true
+    | 0 => acc
+    | f + 1 => if n % p == 0 then go (n / p) (acc + 1) f else acc
+  if p < 2 || k == 0 then 0 else go k 0 k
+
+/-- Check `log_p(1+p)/p = sum_{k>=1} (-1)^{k-1} p^{k-1} / k (mod p^e)` for arbitrary `e` and odd prime `p >= 5`. -/
+def v7CheckLogGammaUnit (p e lgUnit : Nat) : Bool :=
+  if p < 5 || !v7IsPrimeNat p then false
+  else if e == 0 then true
+  else
+    let m := p ^ e
+    let maxFuel := e + e / (p - 1) + 4
+    let rec go (k acc fuel : Nat) : Bool :=
+      match fuel with
+      | 0 => false
+      | f + 1 =>
+        let vk := v7PadicVal p k
+        let netExp := (k - 1) - vk
+        if k > e && netExp >= e then lgUnit % m == acc
+        else if netExp >= e then go (k + 1) acc f
+        else
+          let kUnit := k / (p ^ vk)
+          let invK := v7InvMod kUnit m
+          if ((kUnit % m) * invK) % m != 1 then false
+          else
+            let delta := (((p ^ netExp) % m) * invK) % m
+            let acc' := if k % 2 == 1 then (acc + delta) % m else (acc + m - delta) % m
+            go (k + 1) acc' f
+    go 1 0 maxFuel
 
 structure StrongPadicBSDCert where
   label        : String
@@ -76,6 +106,7 @@ structure StrongPadicBSDCert where
   nLvl         : Nat
   alpha        : Nat
   logGammaUnit : Nat
+  c1Raw        : Nat
   cRaw         : Nat
   omegaShiftM1 : Int
   cCorrMod     : Nat
@@ -90,18 +121,24 @@ def StrongPadicBSDCert.isValid (C : StrongPadicBSDCert) : Bool :=
   let aM := v7ModPos C.ap C.p
   let hensel := v7ModPos ((C.alpha : Int) * (C.alpha : Int) - C.ap * (C.alpha : Int) + pInt) modN == 0 &&
                 C.alpha % C.p == aM
-  let goodOrd := C.p >= 5 && C.N % C.p != 0 && aM != 0 &&
+  let goodOrd := C.p >= 5 && v7IsPrimeNat C.p && C.nLvl >= 2 && C.r >= 1 && C.r <= C.p &&
+                 (C.cInf == 1 || C.cInf == 2) &&
+                 C.N % C.p != 0 && aM != 0 &&
                  v7ModPos ((C.p + 1 : Int) - C.ap) C.p != 0 &&
-                 C.tam % C.p != 0 && C.tors % C.p != 0 && C.vReg >= C.r
+                 C.tam % C.p != 0 && C.tors % C.p != 0 && C.vReg >= C.r &&
+                 ((C.alpha % modOk) * v7InvMod (C.alpha % modOk) modOk) % modOk == 1
   let lgOk := v7CheckLogGammaUnit C.p (C.nLvl - 1) C.logGammaUnit
+  let m1Ok := 0 <= C.omegaShiftM1 && C.omegaShiftM1 < (C.p : Int) &&
+              v7ModPos (-(C.c1Raw : Int) + C.omegaShiftM1 * (modOk : Int)) modN == 0
   let omShift : Int := C.omegaShiftM1 * (v7BinomNat modOk C.r : Int)
   let cInfCheck := (C.cCorrMod * C.cInf) % modOk == v7ModPos (-(C.cRaw : Int) + omShift) modOk
   let lhs := (C.cCorrMod * v7PowMod C.logGammaUnit C.r modOk * (C.alpha % modOk) * (C.alpha % modOk) * (C.tors * C.tors)) % modOk
   let am1 := v7ModPos ((C.alpha : Int) - 1) modOk
   let rhs := (((am1 * am1) % modOk) * C.tam * (C.regDivPR % modOk)) % modOk
   let vL := C.vReg - C.r
-  let divCheck := modOk > C.p ^ vL && C.cCorrMod % (C.p ^ vL) == 0 && C.cCorrMod % (C.p ^ (vL + 1)) != 0
-  goodOrd && hensel && lgOk && cInfCheck && divCheck && (lhs == rhs)
+  let divCheck := modOk > C.p ^ vL && C.cCorrMod % (C.p ^ vL) == 0 && C.cCorrMod % (C.p ^ (vL + 1)) != 0 &&
+                  C.regDivPR % (C.p ^ vL) == 0 && C.regDivPR % (C.p ^ (vL + 1)) != 0
+  goodOrd && hensel && lgOk && m1Ok && cInfCheck && divCheck && (lhs == rhs)
 
 /-- Conditional deduction: under BCS/Perrin-Riou/Schneider valuation identity
     `v_p(c_r(L_p)) = v_p(Reg_p) - r + v_p(#Sha[p^inf])` (and `#Sha < inf`),
@@ -257,112 +294,112 @@ def pbsdV7_5077a1_p7 : StrongPadicBSDCert :=
   { label := "5077a1", N := 5077, r := 3, p := 7, ap := -4
     tam := 1, tors := 1, cInf := 2, nLvl := 3
     alpha := 304, logGammaUnit := 22
-    cRaw := 87, omegaShiftM1 := 0, cCorrMod := 30
+    c1Raw := 98, cRaw := 87, omegaShiftM1 := 2, cCorrMod := 30
     vReg := 3, regDivPR := 22 }
 
 def pbsdV7_24546a1_p5 : StrongPadicBSDCert :=
   { label := "24546a1", N := 24546, r := 3, p := 5, ap := -3
     tam := 4, tors := 1, cInf := 1, nLvl := 5
     alpha := 2907, logGammaUnit := 361
-    cRaw := 75, omegaShiftM1 := 0, cCorrMod := 550
+    c1Raw := 1250, cRaw := 75, omegaShiftM1 := 2, cCorrMod := 550
     vReg := 5, regDivPR := 550 }
 
 def pbsdV7_24301a1_p5 : StrongPadicBSDCert :=
   { label := "24301a1", N := 24301, r := 3, p := 5, ap := -2
     tam := 1, tors := 1, cInf := 1, nLvl := 3
     alpha := 113, logGammaUnit := 11
-    cRaw := 60, omegaShiftM1 := 0, cCorrMod := 15
+    c1Raw := 100, cRaw := 60, omegaShiftM1 := 4, cCorrMod := 15
     vReg := 4, regDivPR := 15 }
 
 def pbsdV7_11197a1_p7 : StrongPadicBSDCert :=
   { label := "11197a1", N := 11197, r := 3, p := 7, ap := -5
     tam := 1, tors := 1, cInf := 2, nLvl := 3
     alpha := 16, logGammaUnit := 22
-    cRaw := 329, omegaShiftM1 := 0, cCorrMod := 7
+    c1Raw := 245, cRaw := 329, omegaShiftM1 := 5, cCorrMod := 7
     vReg := 4, regDivPR := 28 }
 
 def pbsdV7_12279a1_p7 : StrongPadicBSDCert :=
   { label := "12279a1", N := 12279, r := 3, p := 7, ap := -4
     tam := 2, tors := 1, cInf := 2, nLvl := 3
     alpha := 304, logGammaUnit := 22
-    cRaw := 35, omegaShiftM1 := 0, cCorrMod := 7
+    c1Raw := 196, cRaw := 35, omegaShiftM1 := 4, cCorrMod := 7
     vReg := 4, regDivPR := 14 }
 
 def pbsdV7_21443a1_p7 : StrongPadicBSDCert :=
   { label := "21443a1", N := 21443, r := 3, p := 7, ap := -2
     tam := 1, tors := 1, cInf := 1, nLvl := 3
     alpha := 222, logGammaUnit := 22
-    cRaw := 154, omegaShiftM1 := 0, cCorrMod := 42
+    c1Raw := 98, cRaw := 154, omegaShiftM1 := 2, cCorrMod := 42
     vReg := 4, regDivPR := 35 }
 
 def pbsdV7_21858a1_p7 : StrongPadicBSDCert :=
   { label := "21858a1", N := 21858, r := 3, p := 7, ap := -5
     tam := 4, tors := 1, cInf := 1, nLvl := 3
     alpha := 16, logGammaUnit := 22
-    cRaw := 329, omegaShiftM1 := 0, cCorrMod := 14
+    c1Raw := 98, cRaw := 329, omegaShiftM1 := 2, cCorrMod := 14
     vReg := 4, regDivPR := 14 }
 
 def pbsdV7_21443a1_p11 : StrongPadicBSDCert :=
   { label := "21443a1", N := 21443, r := 3, p := 11, ap := -6
     tam := 1, tors := 1, cInf := 1, nLvl := 3
     alpha := 742, logGammaUnit := 56
-    cRaw := 990, omegaShiftM1 := 0, cCorrMod := 99
+    c1Raw := 968, cRaw := 990, omegaShiftM1 := 8, cCorrMod := 99
     vReg := 4, regDivPR := 11 }
 
 def pbsdV7_25383a1_p11 : StrongPadicBSDCert :=
   { label := "25383a1", N := 25383, r := 3, p := 11, ap := -4
     tam := 2, tors := 1, cInf := 2, nLvl := 3
     alpha := 271, logGammaUnit := 56
-    cRaw := 550, omegaShiftM1 := 0, cCorrMod := 88
+    c1Raw := 0, cRaw := 550, omegaShiftM1 := 0, cCorrMod := 88
     vReg := 4, regDivPR := 33 }
 
 def pbsdV7_20888a1_p13 : StrongPadicBSDCert :=
   { label := "20888a1", N := 20888, r := 3, p := 13, ap := -7
     tam := 8, tors := 1, cInf := 2, nLvl := 3
     alpha := 1033, logGammaUnit := 79
-    cRaw := 1118, omegaShiftM1 := 0, cCorrMod := 117
+    c1Raw := 507, cRaw := 1118, omegaShiftM1 := 3, cCorrMod := 117
     vReg := 4, regDivPR := 65 }
 
 def pbsdV7_21858a1_p13 : StrongPadicBSDCert :=
   { label := "21858a1", N := 21858, r := 3, p := 13, ap := -5
     tam := 4, tors := 1, cInf := 1, nLvl := 3
     alpha := 1282, logGammaUnit := 79
-    cRaw := 1339, omegaShiftM1 := 0, cCorrMod := 13
+    c1Raw := 169, cRaw := 1339, omegaShiftM1 := 1, cCorrMod := 13
     vReg := 4, regDivPR := 156 }
 
 def pbsdV7_22481a1_p17 : StrongPadicBSDCert :=
   { label := "22481a1", N := 22481, r := 3, p := 17, ap := -6
     tam := 1, tors := 1, cInf := 1, nLvl := 3
     alpha := 2068, logGammaUnit := 137
-    cRaw := 1649, omegaShiftM1 := 0, cCorrMod := 85
+    c1Raw := 1156, cRaw := 1649, omegaShiftM1 := 4, cCorrMod := 85
     vReg := 4, regDivPR := 204 }
 
 def pbsdV7_24546a1_p17 : StrongPadicBSDCert :=
   { label := "24546a1", N := 24546, r := 3, p := 17, ap := -4
     tam := 4, tors := 1, cInf := 1, nLvl := 3
     alpha := 4841, logGammaUnit := 137
-    cRaw := 272, omegaShiftM1 := 0, cCorrMod := 17
+    c1Raw := 4046, cRaw := 272, omegaShiftM1 := 14, cCorrMod := 17
     vReg := 4, regDivPR := 153 }
 
 def pbsdV7_21858a1_p19 : StrongPadicBSDCert :=
   { label := "21858a1", N := 21858, r := 3, p := 19, ap := -7
     tam := 4, tors := 1, cInf := 1, nLvl := 3
     alpha := 5256, logGammaUnit := 172
-    cRaw := 5890, omegaShiftM1 := 0, cCorrMod := 247
+    c1Raw := 6137, cRaw := 5890, omegaShiftM1 := 17, cCorrMod := 247
     vReg := 4, regDivPR := 342 }
 
 def pbsdV7_234446a1_p7 : StrongPadicBSDCert :=
   { label := "234446a1", N := 234446, r := 4, p := 7, ap := -5
     tam := 2, tors := 1, cInf := 2, nLvl := 4
     alpha := 1045, logGammaUnit := 71
-    cRaw := 987, omegaShiftM1 := 0, cCorrMod := 21
+    c1Raw := 0, cRaw := 987, omegaShiftM1 := 0, cCorrMod := 21
     vReg := 5, regDivPR := 238 }
 
 def pbsdV7_19047851a1_p5 : StrongPadicBSDCert :=
   { label := "19047851a1", N := 19047851, r := 5, p := 5, ap := -3
     tam := 1, tors := 1, cInf := 1, nLvl := 4
     alpha := 407, logGammaUnit := 111
-    cRaw := 560, omegaShiftM1 := 2, cCorrMod := 115
+    c1Raw := 250, cRaw := 560, omegaShiftM1 := 2, cCorrMod := 115
     vReg := 6, regDivPR := 35 }
 
 /-! ## Part 4: Headline Phase VIII (`v7.0.0`) Theorems -/

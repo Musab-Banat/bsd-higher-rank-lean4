@@ -3,10 +3,12 @@
 // Breaks PARI/GP's O(N) `msfromell` memory wall for large composite conductors
 // (e.g. Rank-3 double zero 24546a1@5, Rank-4 234446a1@7, Rank-5 19047851a1@5).
 //
-// Exact Fricke identity (verified to < 1e-11 on 389a1, 433a1, 446d1, 5077a1):
+// Exact Fricke identity (heuristic 80-bit long double, non-interval):
 //   [a / q]_E^+ = -(1 / Omega_E^+) * sum_{n=1}^M (a_n / n) * exp(-c n) *
 //                    (cos(2 pi n a / q) + w_E * cos(2 pi n * invNa / q))
 // where c = 2*pi / (q * sqrt(N)), invNa = -(N*a)^{-1} mod q, and gcd(q, N) = 1.
+// Sign/period convention: outputs -c_inf * c_j(P_n) / scale (scale=1 for disc>0,
+// scale=2 for disc<0), where P_n(T) == L_p(T) (mod p^n, omega_{n-1}(T)).
 //
 // Single-pass optimization:
 //   Accumulate B[r] = sum_{n <= M, n == r (mod q)} (a_n / n) * exp(-c n) ONCE
@@ -54,6 +56,21 @@ static uint64_t mul_mod(uint64_t a, uint64_t b, uint64_t m) {
     return (uint64_t)((__uint128_t)a * b % m);
 }
 
+static bool is_prime_u64(uint64_t n) {
+    if (n < 2) return false;
+    for (uint64_t d = 2; d * d <= n; ++d) if (n % d == 0) return false;
+    return true;
+}
+
+static uint64_t must_mod_inv(int64_t a, int64_t m, const char* ctx) {
+    int64_t inv = mod_inv(a, m);
+    if (inv < 0) {
+        std::fprintf(stderr, "ERROR: mod_inv failed in %s (a=%lld, m=%lld)\n", ctx, (long long)a, (long long)m);
+        std::exit(2);
+    }
+    return (uint64_t)inv;
+}
+
 static uint64_t pow_mod(uint64_t a, uint64_t e, uint64_t m) {
     uint64_t res = 1 % m;
     a %= m;
@@ -94,20 +111,29 @@ static std::vector<int64_t> compute_level_symbols(
     const long double PI = acosl(-1.0L);
     const long double c = (2.0L * PI) / ((long double)q * sqrtl((long double)N));
 
-    // Precompute B[r] in single pass over n = 1..M
-    std::vector<long double> B(q, 0.0L);
+    // Precompute B[r] with Kahan summation in single pass over n = 1..M
+    std::vector<long double> B(q, 0.0L), comp(q, 0.0L);
     uint64_t r = 1 % q;
     long double exp_step = expl(-c);
     long double e = exp_step;
-    // Re-sync exp every 4096 steps to avoid accumulated rounding drift
+    bool tail_small = false;
     for (uint64_t n = 1; n <= M; ++n) {
         if ((n & 4095) == 0) e = expl(-c * (long double)n);
-        if (e < 1e-22L) break;
+        if (e < 1e-20L) { tail_small = true; break; }
         int32_t a_n = an[n - 1];
-        if (a_n != 0) B[r] += ((long double)a_n * e) / (long double)n;
+        if (a_n != 0) {
+            long double y = ((long double)a_n * e) / (long double)n - comp[r];
+            long double t = B[r] + y;
+            comp[r] = (t - B[r]) - y;
+            B[r] = t;
+        }
         e *= exp_step;
         r++;
         if (r == q) r = 0;
+    }
+    if (!tail_small && expl(-c * (long double)M) > 1e-12L) {
+        std::fprintf(stderr, "WARNING: M=%llu may truncate tail (exp(-cM)=%.2e) at q=%llu\n",
+                     (unsigned long long)M, (double)expl(-c * (long double)M), (unsigned long long)q);
     }
 
     // Precompute cos(2*pi*k/q) for k = 0..q-1
@@ -123,6 +149,7 @@ static std::vector<int64_t> compute_level_symbols(
     if (q == 1) {
         // [0/1]_+ = L(E, 1) / Om_plus (always 0 for rank >= 1)
         long double val = -(scale * (1.0L + (long double)wE) * B[0]) / Om;
+        if (!std::isfinite(val) || fabsl(val) > 9.0e18L) { std::fprintf(stderr, "ERROR: non-finite/overflow [0/1]_+\n"); std::exit(2); }
         int64_t iv = llroundl(val);
         max_err = fabsl(val - (long double)iv);
         sym[0] = iv;
@@ -135,7 +162,8 @@ static std::vector<int64_t> compute_level_symbols(
     uint64_t half = q / 2;
     for (uint64_t a = 1; a <= half; ++a) {
         if (a % p == 0) continue;
-        int64_t invNa_s = mod_inv((int64_t)(N % q) * (int64_t)a % (int64_t)q, (int64_t)q);
+        int64_t na_mod = (int64_t)((__uint128_t)(N % q) * (__uint128_t)a % (__uint128_t)q);
+        int64_t invNa_s = mod_inv(na_mod, (int64_t)q);
         if (invNa_s < 0) {
             std::fprintf(stderr, "ERROR: gcd(N, q) != 1\n");
             std::exit(2);
@@ -153,6 +181,7 @@ static std::vector<int64_t> compute_level_symbols(
             k2 += invNa; if (k2 >= q) k2 -= q;
         }
         long double val = -(scale * (s1 + (long double)wE * s2)) / Om;
+        if (!std::isfinite(val) || fabsl(val) > 9.0e18L) { std::fprintf(stderr, "ERROR: non-finite/overflow symbol at a=%llu/%llu\n", (unsigned long long)a, (unsigned long long)q); std::exit(2); }
         int64_t iv = llroundl(val);
         long double err = fabsl(val - (long double)iv);
         if (err > max_err) max_err = err;
@@ -198,11 +227,18 @@ int main(int argc, char** argv) {
         return 1;
     }
 
+    if (p < 5 || !is_prime_u64(p) || n_lvl < 2 || M == 0 || Om <= 0.0L || !std::isfinite(Om) || (disc_sgn != 1 && disc_sgn != -1) || rank < 0) {
+        std::fprintf(stderr, "ERROR: invalid arguments (require prime p>=5, n>=2, M>0, Om>0, disc_sgn in {-1,1})\n");
+        return 1;
+    }
     // For disc > 0, E.omega[1] already makes [a/q]_+ an integer; for disc < 0, 2*[a/q]_+ is an integer.
     long double scale = (disc_sgn > 0) ? 1.0L : 2.0L;
 
     uint64_t q = 1;
-    for (int i = 0; i < n_lvl; ++i) q *= p;
+    for (int i = 0; i < n_lvl; ++i) {
+        if (q > ((uint64_t)INT64_MAX) / p) { std::fprintf(stderr, "ERROR: q=p^n overflow\n"); return 1; }
+        q *= p;
+    }
     uint64_t qp = q / p;
     uint64_t qpp = (n_lvl >= 2) ? (qp / p) : 0;
 
@@ -235,8 +271,7 @@ int main(int argc, char** argv) {
 
     // Compute exact MTT series P_n(E, T) = sum_{a in (Z/qZ)^x} mu_alpha(a/q) * (1+T)^{k(a)} mod (q, T^{rank+1})
     uint64_t alpha = hensel_unit_root(ap, p, q);
-    int64_t inv_a_s = mod_inv((int64_t)alpha, (int64_t)q);
-    uint64_t inv_alpha = (uint64_t)inv_a_s;
+    uint64_t inv_alpha = must_mod_inv((int64_t)alpha, (int64_t)q, "alpha");
     uint64_t inv_alpha_n = pow_mod(inv_alpha, (uint64_t)n_lvl, q);
     uint64_t inv_alpha_np1 = mul_mod(inv_alpha_n, inv_alpha, q);
 
@@ -264,8 +299,8 @@ int main(int argc, char** argv) {
         if (s_n[a] != 0) nz_sym++;
         // Teichmuller omega(a) = a^{p^{n-1}} mod q
         uint64_t teich = pow_mod(a, ord_gamma, q);
-        int64_t inv_t = mod_inv((int64_t)teich, (int64_t)q);
-        uint64_t u = mul_mod(a, (uint64_t)inv_t, q); // == 1 (mod p)
+        uint64_t inv_t = must_mod_inv((int64_t)teich, (int64_t)q, "teich");
+        uint64_t u = mul_mod(a, inv_t, q); // == 1 (mod p)
         uint64_t k = dlog[(u - 1) / p];
 
         int64_t sn_a = s_n[a];
@@ -279,30 +314,20 @@ int main(int argc, char** argv) {
         for (int j = 1; j <= R; ++j) {
             if (k < (uint64_t)j) binom[j] = 0;
             else {
-                // Direct exact integer product divided by j! (avoid non-invertible p in j!)
-                // Since j <= 5 and p >= 5: if j == p, factor out p carefully using uint128
-                if (j < (int)p) {
-                    int64_t invj = mod_inv(j, (int64_t)q);
-                    binom[j] = mul_mod(mul_mod(binom[j - 1], (k - j + 1) % q, q), (uint64_t)invj, q);
-                } else {
-                    // exact for j <= 5, p == 5 -> C(k, 5) = k(k-1)(k-2)(k-3)(k-4)/120
-                    // Compute mod 5*q using __uint128_t safely (since q <= 125^2 -> fits only if k small)
-                    // Better: divide out the unique factor of 5 from {k, k-1, k-2, k-3, k-4}
-                    uint64_t num = 1;
-                    bool div5 = false;
-                    for (int t = 0; t < j; ++t) {
-                        uint64_t f = k - t;
-                        if (!div5 && f % p == 0) { f /= p; div5 = true; }
-                        num = mul_mod(num, f % q, q);
-                    }
-                    uint64_t den = 1;
-                    for (int t = 1; t <= j; ++t) {
-                        uint64_t f = (uint64_t)t;
-                        if (f % p == 0) f /= p;
-                        den = mul_mod(den, f, q);
-                    }
-                    binom[j] = mul_mod(num, (uint64_t)mod_inv((int64_t)den, (int64_t)q), q);
+                // Exact C(k, j) mod q for arbitrary j by tracking exact p-adic valuations
+                uint64_t num = 1, den = 1;
+                int64_t e_p = 0;
+                for (int t = 0; t < j; ++t) {
+                    uint64_t fn = k - (uint64_t)t;
+                    while (fn % p == 0) { fn /= p; e_p++; }
+                    num = mul_mod(num, fn % q, q);
+                    uint64_t fd = (uint64_t)(t + 1);
+                    while (fd % p == 0) { fd /= p; e_p--; }
+                    den = mul_mod(den, fd % q, q);
                 }
+                uint64_t val_b = mul_mod(num, must_mod_inv((int64_t)den, (int64_t)q, "binom_den"), q);
+                if (e_p > 0) val_b = mul_mod(val_b, pow_mod(p, (uint64_t)e_p, q), q);
+                binom[j] = val_b;
             }
         }
         for (int j = 0; j <= R; ++j) {
@@ -311,11 +336,10 @@ int main(int argc, char** argv) {
     }
 
     // Divide out scale (2 if disc < 0) modulo q (safe since p >= 5 is odd)
-    uint64_t inv_scale = (disc_sgn > 0) ? 1 : (uint64_t)mod_inv(2, (int64_t)q);
+    uint64_t inv_scale = (disc_sgn > 0) ? 1 : must_mod_inv(2, (int64_t)q, "scale");
     for (int j = 0; j <= R; ++j) coeffs[j] = mul_mod(coeffs[j], inv_scale, q);
 
-    // Note: in case of rounding error > 1e-4, flag immediately
-    bool err_ok = (err0 < 1e-4L) && (err1 < 1e-4L) && (n_lvl < 2 || err2 < 1e-4L);
+    bool err_ok = (err0 < 1e-7L) && (err1 < 1e-7L) && (n_lvl < 2 || err2 < 1e-7L);
     bool up_pass = (n_lvl < 2) || (up_bad == 0);
 
     std::printf("MTT %-10s N=%8llu r=%d p=%4llu n=%d q=%5llu ap=%4lld | err=(%.2e,%.2e,%.2e) %s | Up=%llu/%llu %s | nz=%llu/%llu | alpha=%llu\n",
@@ -337,7 +361,10 @@ int main(int argc, char** argv) {
         while (t % p == 0) { t /= p; v_cr++; }
         std::printf(" (=%llu*%llu^%d)", (unsigned long long)t, (unsigned long long)p, v_cr);
     }
-    std::printf("\n");
+    int max_vp = 0;
+    for (int j = 1; j <= R; ++j) { int vj = 0; int t = j; while (t % (int)p == 0) { t /= (int)p; vj++; } if (vj > max_vp) max_vp = vj; }
+    int valid_exp = (n_lvl - 1 > max_vp) ? (n_lvl - 1 - max_vp) : 0;
+    std::printf(" [omega_%d valid mod %llu^%d]\n", n_lvl - 1, (unsigned long long)p, valid_exp);
     if (argc >= 13 && std::strncmp(argv[12], "--dump-sym=", 11) == 0) {
         const char* outp = argv[12] + 11;
         FILE* fp = std::fopen(outp, "w");

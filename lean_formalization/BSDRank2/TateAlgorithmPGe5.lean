@@ -27,6 +27,18 @@ structure LocalRedResult where
   c_p     : Nat
   deriving DecidableEq, Repr
 
+def isPrimeNat (p : Nat) : Bool :=
+  if p < 2 then false
+  else
+    let rec loop (d fuel : Nat) : Bool :=
+      match fuel with
+      | 0 => true
+      | f + 1 =>
+        if d * d > p then true
+        else if p % d == 0 then false
+        else loop (d + 1) f
+    loop 2 p
+
 def padicValOpt (p : Nat) (z : Int) : Option Nat :=
   if z == 0 then none
   else if p < 2 then some 0
@@ -131,64 +143,72 @@ def countCubicRootsModP (c4' c6' : Int) (p : Nat) : Nat :=
   let g := polyGcd q upSubU p
   if g.isEmpty then 0 else g.size - 1
 
-def tatePGe5 (p : Nat) (c4 c6 Δ : Int) : LocalRedResult :=
-  let v4_0 := padicValOpt p c4
-  let v6_0 := padicValOpt p c6
-  let k : Nat :=
-    match v4_0, v6_0 with
-    | none, some v6 => v6 / 6
-    | some v4, none => v4 / 4
-    | some v4, some v6 => Nat.min (v4 / 4) (v6 / 6)
-    | none, none => 0
-  let pInt : Int := p
-  let c4m := c4 / (pInt ^ (4 * k))
-  let c6m := c6 / (pInt ^ (6 * k))
-  let Δm  := Δ  / (pInt ^ (12 * k))
-  let v4  := padicValOpt p c4m
-  let v6  := padicValOpt p c6m
-  let vD  := (padicValOpt p Δm).getD 0
-  if vD == 0 then
-    { kodaira := .I0, f_p := 0, c_p := 1 }
-  else if v4 == some 0 then
-    let c_p := if isQuadraticResidue (-c6m) p then vD else if vD % 2 == 0 then 2 else 1
-    { kodaira := .In vD, f_p := 1, c_p }
-  else if v4 == some 2 && v6 == some 3 && vD > 6 then
-    let n    := vD - 6
-    let c6'  := c6m / (pInt ^ 3)
-    let Δ₀   := Δm  / (pInt ^ vD)
-    let disc := if n % 2 == 0 then Δ₀ else c6' * Δ₀
-    let c_p  := if isQuadraticResidue disc p then 4 else 2
-    { kodaira := .Ins n, f_p := 2, c_p }
+def tatePGe5Checked (p : Nat) (c4 c6 Δ : Int) : Option LocalRedResult :=
+  if p < 5 || !isPrimeNat p || Δ == 0 || c4 ^ 3 - c6 ^ 2 != 1728 * Δ then none
   else
-    match vD with
-    | 2 => { kodaira := .II,   f_p := 2, c_p := 1 }
-    | 3 => { kodaira := .III,  f_p := 2, c_p := 2 }
-    | 4 =>
-      let c_p := if isQuadraticResidue (-6 * (c6m / (pInt ^ 2))) p then 3 else 1
-      { kodaira := .IV, f_p := 2, c_p }
-    | 6 =>
-      let roots := countCubicRootsModP (c4m / (pInt ^ 2)) (c6m / (pInt ^ 3)) p
-      { kodaira := .I0s, f_p := 2, c_p := 1 + roots }
-    | 8 =>
-      let c_p := if isQuadraticResidue (-6 * (c6m / (pInt ^ 4))) p then 3 else 1
-      { kodaira := .IVs, f_p := 2, c_p }
-    | 9 => { kodaira := .IIIs, f_p := 2, c_p := 2 }
-    | _ => { kodaira := .IIs,  f_p := 2, c_p := 1 }
+    let v4_0 := padicValOpt p c4
+    let v6_0 := padicValOpt p c6
+    let k : Nat :=
+      match v4_0, v6_0 with
+      | none, some v6 => v6 / 6
+      | some v4, none => v4 / 4
+      | some v4, some v6 => Nat.min (v4 / 4) (v6 / 6)
+      | none, none => 0
+    let pInt : Int := p
+    let c4m := c4 / (pInt ^ (4 * k))
+    let c6m := c6 / (pInt ^ (6 * k))
+    let Δm  := Δ  / (pInt ^ (12 * k))
+    let v4  := padicValOpt p c4m
+    let v6  := padicValOpt p c6m
+    match padicValOpt p Δm with
+    | none => none
+    | some vD =>
+      if vD == 0 then
+        some { kodaira := .I0, f_p := 0, c_p := 1 }
+      else if v4 == some 0 then
+        let c_p := if isQuadraticResidue (-c6m) p then vD else if vD % 2 == 0 then 2 else 1
+        some { kodaira := .In vD, f_p := 1, c_p }
+      else if v4 == some 2 && v6 == some 3 && vD > 6 then
+        let n    := vD - 6
+        let c6'  := c6m / (pInt ^ 3)
+        let Δ₀   := Δm  / (pInt ^ vD)
+        let disc := if n % 2 == 0 then Δ₀ else c6' * Δ₀
+        let c_p  := if isQuadraticResidue disc p then 4 else 2
+        some { kodaira := .Ins n, f_p := 2, c_p }
+      else
+        match vD with
+        | 2  => some { kodaira := .II,   f_p := 2, c_p := 1 }
+        | 3  => some { kodaira := .III,  f_p := 2, c_p := 2 }
+        | 4  =>
+          let c_p := if isQuadraticResidue (-6 * (c6m / (pInt ^ 2))) p then 3 else 1
+          some { kodaira := .IV, f_p := 2, c_p }
+        | 6  =>
+          let roots := countCubicRootsModP (c4m / (pInt ^ 2)) (c6m / (pInt ^ 3)) p
+          some { kodaira := .I0s, f_p := 2, c_p := 1 + roots }
+        | 8  =>
+          let c_p := if isQuadraticResidue (-6 * (c6m / (pInt ^ 4))) p then 3 else 1
+          some { kodaira := .IVs, f_p := 2, c_p }
+        | 9  => some { kodaira := .IIIs, f_p := 2, c_p := 2 }
+        | 10 => some { kodaira := .IIs,  f_p := 2, c_p := 1 }
+        | _  => none
+
+def tatePGe5 (p : Nat) (c4 c6 Δ : Int) : Option LocalRedResult :=
+  tatePGe5Checked p c4 c6 Δ
 
 theorem tate_389a1_at_389 :
-    tatePGe5 389 112 (-856) 389 = { kodaira := .In 1, f_p := 1, c_p := 1 } := by
+    tatePGe5Checked 389 112 (-856) 389 = some { kodaira := .In 1, f_p := 1, c_p := 1 } := by
   decide
 
 theorem tate_433a1_at_433 :
-    tatePGe5 433 1 (-217) (-433) = { kodaira := .In 1, f_p := 1, c_p := 1 } := by
+    tatePGe5Checked 433 1 (-865) (-433) = some { kodaira := .In 1, f_p := 1, c_p := 1 } := by
   decide
 
 theorem tate_446d1_at_223 :
-    tatePGe5 223 201 (-2845) 892 = { kodaira := .In 1, f_p := 1, c_p := 1 } := by
+    tatePGe5Checked 223 201 (-2565) 892 = some { kodaira := .In 1, f_p := 1, c_p := 1 } := by
   decide
 
 theorem tate_5077a1_at_5077 :
-    tatePGe5 5077 336 (-1512) 5077 = { kodaira := .In 1, f_p := 1, c_p := 1 } := by
+    tatePGe5Checked 5077 336 (-5400) 5077 = some { kodaira := .In 1, f_p := 1, c_p := 1 } := by
   decide
 
 end BSDNonCM.Tate

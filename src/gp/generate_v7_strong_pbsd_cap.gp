@@ -64,7 +64,7 @@ emit_reg_clean(name, lbl, r, p, precK, E, S) = {
   [v, padic_int(reg / p^v, p, precK - v)];
 };
 
-emit_pbsd_cert(name, lbl, r, p, n_lvl, c_r_raw, m1_shift, precK, E, S) = {
+emit_pbsd_cert(name, lbl, r, p, n_lvl, c_1_raw, c_r_raw, m1_shift, precK, E, S) = {
   my(N = ellglobalred(E)[1], tam = ellglobalred(E)[3], tors = elltors(E)[1], ap = ellap(E, p));
   my(cinf = if(E.disc > 0, 2, 1));
   my(reg = ellpadicregulator(E, p, precK + 6, S));
@@ -83,7 +83,7 @@ emit_pbsd_cert(name, lbl, r, p, n_lvl, c_r_raw, m1_shift, precK, E, S) = {
   wl(Str("  { label := \"", lbl, "\", N := ", N, ", r := ", r, ", p := ", p, ", ap := ", ap));
   wl(Str("    tam := ", tam, ", tors := ", tors, ", cInf := ", cinf, ", nLvl := ", n_lvl));
   wl(Str("    alpha := ", alpha, ", logGammaUnit := ", lg_u));
-  wl(Str("    cRaw := ", c_r_raw, ", omegaShiftM1 := ", m1_shift, ", cCorrMod := ", c_corr));
+  wl(Str("    c1Raw := ", c_1_raw, ", cRaw := ", c_r_raw, ", omegaShiftM1 := ", m1_shift, ", cCorrMod := ", c_corr));
   wl(Str("    vReg := ", vreg, ", regDivPR := ", reg_div, " }"));
   wl("");
 };
@@ -119,7 +119,6 @@ get_ES(lbl) = {
   wl("-/");
   wl("");
   wl("import BSDRank2.PadicRegulatorCAP");
-  wl("import BSD2.Core");
   wl("");
   wl("namespace BSDRank2");
   wl("");
@@ -129,7 +128,11 @@ get_ES(lbl) = {
 
   wl("/-! ## Part 1: Strong p-adic BSD Certificate & Checker (Pure Nat/Int) -/");
   wl("");
-  wl("def v7ModPos (a : Int) (m : Nat) : Nat := ((a % (m : Int) + (m : Int)) % (m : Int)).toNat");
+  wl("def v7IsPrimeNat (p : Nat) : Bool :=");
+  wl("  if p < 2 then false else");
+  wl("    let rec loop (d fuel : Nat) : Bool := match fuel with | 0 => true | f+1 => if d*d > p then true else if p%d==0 then false else loop (d+1) f");
+  wl("    loop 2 p");
+  wl("def v7ModPos (a : Int) (m : Nat) : Nat := if m == 0 then 0 else ((a % (m : Int) + (m : Int)) % (m : Int)).toNat");
   wl("def v7PowMod (b e m : Nat) : Nat :=");
   wl("  let rec go (base exp acc fuel : Nat) : Nat :=");
   wl("    match fuel with");
@@ -150,20 +153,21 @@ get_ES(lbl) = {
   wl("      let q := r / newr");
   wl("      go newt (t - q * newt) newr (r - q * newr) f");
   wl("  v7ModPos (go 0 1 m a (2 * m + 4)) m");
-  wl("/-- Check `log_p(1+p)/p = sum_{k=1}^{K} (-1)^{k-1} p^{k-1} / k (mod p^e)` (incl. k=p term when e=4, p=5). -/");
+  wl("def v7PadicVal (p k : Nat) : Nat :=");
+  wl("  let rec go (n acc fuel : Nat) : Nat := match fuel with | 0 => acc | f+1 => if n%p==0 then go (n/p) (acc+1) f else acc");
+  wl("  if p < 2 || k == 0 then 0 else go k 0 k");
   wl("def v7CheckLogGammaUnit (p e lgUnit : Nat) : Bool :=");
-  wl("  let m := p ^ e");
-  wl("  let maxK := if p == 5 && e >= 4 then e + 1 else e");
-  wl("  let rec go (k acc fuel : Nat) : Bool :=");
-  wl("    match fuel with");
-  wl("    | 0 => lgUnit % m == acc");
-  wl("    | f + 1 =>");
-  wl("      let delta :=");
-  wl("        if k == p then (p ^ (k - 2)) % m");
-  wl("        else (((p ^ (k - 1)) % m) * v7InvMod k m) % m");
-  wl("      let acc' := if k % 2 == 1 then (acc + delta) % m else (acc + m - delta) % m");
-  wl("      go (k + 1) acc' f");
-  wl("  if e <= 4 && p >= 5 then go 1 0 maxK else true");
+  wl("  if p < 5 || !v7IsPrimeNat p then false else if e == 0 then true else");
+  wl("    let m := p ^ e");
+  wl("    let rec go (k acc fuel : Nat) : Bool := match fuel with");
+  wl("      | 0 => false");
+  wl("      | f+1 => let vk := v7PadicVal p k; let ne := (k-1)-vk");
+  wl("        if k > e && ne >= e then lgUnit % m == acc else if ne >= e then go (k+1) acc f else");
+  wl("        let ku := k/(p^vk); let ik := v7InvMod ku m");
+  wl("        if ((ku%m)*ik)%m != 1 then false else");
+  wl("        let d := (((p^ne)%m)*ik)%m");
+  wl("        go (k+1) (if k%2==1 then (acc+d)%m else (acc+m-d)%m) f");
+  wl("    go 1 0 (e + e/(p-1) + 4)");
   wl("");
   wl("structure StrongPadicBSDCert where");
   wl("  label        : String");
@@ -177,6 +181,7 @@ get_ES(lbl) = {
   wl("  nLvl         : Nat");
   wl("  alpha        : Nat");
   wl("  logGammaUnit : Nat");
+  wl("  c1Raw        : Nat");
   wl("  cRaw         : Nat");
   wl("  omegaShiftM1 : Int");
   wl("  cCorrMod     : Nat");
@@ -191,18 +196,21 @@ get_ES(lbl) = {
   wl("  let aM := v7ModPos C.ap C.p");
   wl("  let hensel := v7ModPos ((C.alpha : Int) * (C.alpha : Int) - C.ap * (C.alpha : Int) + pInt) modN == 0 &&");
   wl("                C.alpha % C.p == aM");
-  wl("  let goodOrd := C.p >= 5 && C.N % C.p != 0 && aM != 0 &&");
+  wl("  let goodOrd := C.p >= 5 && v7IsPrimeNat C.p && C.nLvl >= 2 && C.r >= 1 && C.r <= C.p &&");
+  wl("                 (C.cInf == 1 || C.cInf == 2) && C.N % C.p != 0 && aM != 0 &&");
   wl("                 v7ModPos ((C.p + 1 : Int) - C.ap) C.p != 0 &&");
-  wl("                 C.tam % C.p != 0 && C.tors % C.p != 0 && C.vReg >= C.r");
+  wl("                 C.tam % C.p != 0 && C.tors % C.p != 0 && C.vReg >= C.r &&");
+  wl("                 ((C.alpha % modOk) * v7InvMod (C.alpha % modOk) modOk) % modOk == 1");
   wl("  let lgOk := v7CheckLogGammaUnit C.p (C.nLvl - 1) C.logGammaUnit");
+  wl("  let m1Ok := 0 <= C.omegaShiftM1 && C.omegaShiftM1 < (C.p : Int) && v7ModPos (-(C.c1Raw : Int) + C.omegaShiftM1 * (modOk : Int)) modN == 0");
   wl("  let omShift : Int := C.omegaShiftM1 * (v7BinomNat modOk C.r : Int)");
   wl("  let cInfCheck := (C.cCorrMod * C.cInf) % modOk == v7ModPos (-(C.cRaw : Int) + omShift) modOk");
   wl("  let lhs := (C.cCorrMod * v7PowMod C.logGammaUnit C.r modOk * (C.alpha % modOk) * (C.alpha % modOk) * (C.tors * C.tors)) % modOk");
   wl("  let am1 := v7ModPos ((C.alpha : Int) - 1) modOk");
   wl("  let rhs := (((am1 * am1) % modOk) * C.tam * (C.regDivPR % modOk)) % modOk");
   wl("  let vL := C.vReg - C.r");
-  wl("  let divCheck := modOk > C.p ^ vL && C.cCorrMod % (C.p ^ vL) == 0 && C.cCorrMod % (C.p ^ (vL + 1)) != 0");
-  wl("  goodOrd && hensel && lgOk && cInfCheck && divCheck && (lhs == rhs)");
+  wl("  let divCheck := modOk > C.p ^ vL && C.cCorrMod % (C.p ^ vL) == 0 && C.cCorrMod % (C.p ^ (vL + 1)) != 0 && C.regDivPR % (C.p ^ vL) == 0 && C.regDivPR % (C.p ^ (vL + 1)) != 0");
+  wl("  goodOrd && hensel && lgOk && m1Ok && cInfCheck && divCheck && (lhs == rhs)");
   wl("");
   wl("/-- Conditional deduction: under BCS/Perrin-Riou/Schneider valuation identity");
   wl("    `v_p(c_r(L_p)) = v_p(Reg_p) - r + v_p(#Sha[p^inf])` (and `#Sha < inf`),");
@@ -245,27 +253,27 @@ get_ES(lbl) = {
   wl("");
   /* [name, lbl, r, p, n_lvl, c_r_raw, m1_shift, precK] */
   pbsd_cases = [
-    ["5077a1_p7",     "5077a1",     3,  7, 3,   87, 0,  6],
-    ["24546a1_p5",    "24546a1",    3,  5, 5,   75, 0,  9],
-    ["24301a1_p5",    "24301a1",    3,  5, 3,   60, 0,  7],
-    ["11197a1_p7",    "11197a1",    3,  7, 3,  329, 0,  7],
-    ["12279a1_p7",    "12279a1",    3,  7, 3,   35, 0,  7],
-    ["21443a1_p7",    "21443a1",    3,  7, 3,  154, 0,  7],
-    ["21858a1_p7",    "21858a1",    3,  7, 3,  329, 0,  7],
-    ["21443a1_p11",   "21443a1",    3, 11, 3,  990, 0,  7],
-    ["25383a1_p11",   "25383a1",    3, 11, 3,  550, 0,  7],
-    ["20888a1_p13",   "20888a1",    3, 13, 3, 1118, 0,  7],
-    ["21858a1_p13",   "21858a1",    3, 13, 3, 1339, 0,  7],
-    ["22481a1_p17",   "22481a1",    3, 17, 3, 1649, 0,  7],
-    ["24546a1_p17",   "24546a1",    3, 17, 3,  272, 0,  7],
-    ["21858a1_p19",   "21858a1",    3, 19, 3, 5890, 0,  7],
-    ["234446a1_p7",   "234446a1",   4,  7, 4,  987, 0,  8],
-    ["19047851a1_p5", "19047851a1", 5,  5, 4,  560, 2,  9]
+    ["5077a1_p7",     "5077a1",     3,  7, 3,   98,   87,  2,  6],
+    ["24546a1_p5",    "24546a1",    3,  5, 5, 1250,   75,  2,  9],
+    ["24301a1_p5",    "24301a1",    3,  5, 3,  100,   60,  4,  7],
+    ["11197a1_p7",    "11197a1",    3,  7, 3,  245,  329,  5,  7],
+    ["12279a1_p7",    "12279a1",    3,  7, 3,  196,   35,  4,  7],
+    ["21443a1_p7",    "21443a1",    3,  7, 3,   98,  154,  2,  7],
+    ["21858a1_p7",    "21858a1",    3,  7, 3,   98,  329,  2,  7],
+    ["21443a1_p11",   "21443a1",    3, 11, 3,  968,  990,  8,  7],
+    ["25383a1_p11",   "25383a1",    3, 11, 3,    0,  550,  0,  7],
+    ["20888a1_p13",   "20888a1",    3, 13, 3,  507, 1118,  3,  7],
+    ["21858a1_p13",   "21858a1",    3, 13, 3,  169, 1339,  1,  7],
+    ["22481a1_p17",   "22481a1",    3, 17, 3, 1156, 1649,  4,  7],
+    ["24546a1_p17",   "24546a1",    3, 17, 3, 4046,  272, 14,  7],
+    ["21858a1_p19",   "21858a1",    3, 19, 3, 6137, 5890, 17,  7],
+    ["234446a1_p7",   "234446a1",   4,  7, 4,    0,  987,  0,  8],
+    ["19047851a1_p5", "19047851a1", 5,  5, 4,  250,  560,  2,  9]
   ];
   for(i = 1, #pbsd_cases,
     my(pc = pbsd_cases[i]);
     my(es = get_ES(pc[2]));
-    emit_pbsd_cert(pc[1], pc[2], pc[3], pc[4], pc[5], pc[6], pc[7], pc[8], es[1], es[2]);
+    emit_pbsd_cert(pc[1], pc[2], pc[3], pc[4], pc[5], pc[6], pc[7], pc[8], pc[9], es[1], es[2]);
   );
 
   wl("/-! ## Part 4: Headline Phase VIII (`v7.0.0`) Theorems -/");

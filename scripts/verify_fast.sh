@@ -12,7 +12,7 @@ if [[ -z "${LEAN_BIN}" ]]; then
 fi
 
 echo "================================================================="
-echo "  BSD Higher-Rank Non-CM Lab v7.0.0 — Fast CI Verification Suite "
+echo "  BSD Higher-Rank Non-CM Lab v8.0.0 — Fast CI Verification Suite "
 echo "================================================================="
 
 echo "[1/7] Verifying GP P^1(F_N) provenances & Phase I-III core scripts..."
@@ -48,6 +48,7 @@ printf "5 -2\n16231 128\n" | ./bin/hunt_sibling >/dev/null && echo "  [OK] bin/h
 ./bin/atlas_supersing_ord --selftest >/dev/null && echo "  [OK] bin/atlas_supersing_ord --selftest (8/8)"
 ./bin/multirank_reg_scan --selftest >/dev/null && echo "  [OK] bin/multirank_reg_scan --selftest"
 ./bin/ps_rank3 --fast >/dev/null && echo "  [OK] bin/ps_rank3 --fast (4/4)"
+./bin/birch_mtt_fft --selftest >/dev/null && echo "  [OK] bin/birch_mtt_fft --selftest (3/3)"
 
 echo "[4/7] Building & auditing Lean 4.36.0 unified 4-Tier TCB..."
 lake -d lean_formalization build BSDRank2 BSD2 Audit OpenConjecture bsdrank2
@@ -58,7 +59,7 @@ if echo "${AUDIT_OUT}" | grep -qE "sorryAx|Lean\.ofReduceBool|Lean\.trustCompile
   echo "FATAL: forbidden axiom or sorry detected in Audit.lean!" >&2
   exit 1
 fi
-echo "  [OK] Audit.lean zero sorryAx / ofReduceBool / trustCompiler (90+ declarations)"
+echo "  [OK] Audit.lean zero sorryAx / ofReduceBool / trustCompiler (106 declarations)"
 
 BSDRANK2_OUT="$(lake -d lean_formalization env lean lean_formalization/BSDRank2.lean 2>&1)"
 if echo "${BSDRANK2_OUT}" | grep -qE "sorryAx|Lean\.ofReduceBool|Lean\.trustCompiler|declaration uses 'sorry'"; then
@@ -73,7 +74,7 @@ if ! echo "${OPEN_LOG}" | grep -q "declaration uses 'sorry'"; then
 fi
 echo "  [OK] OpenConjecture.lean isolates Tier-4 open conjecture"
 
-lake -d lean_formalization exe bsdrank2 >/dev/null && echo "  [OK] lake exe bsdrank2 (Stages [1]..[23])"
+lake -d lean_formalization exe bsdrank2 >/dev/null && echo "  [OK] lake exe bsdrank2 (Stages [1]..[24])"
 
 echo "[5/7] Compiling & verifying all three LaTeX manuscripts..."
 if command -v pdflatex >/dev/null 2>&1; then

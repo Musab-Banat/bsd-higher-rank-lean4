@@ -37,6 +37,8 @@ import BSDRank2.BSDCertificatesV2
 import BSDRank2.TwoIsogenyDescent4Curves
 import BSDRank2.HigherRankStrongBSDCAP
 import BSDRank2.BirchFrickeMTTCAP
+import BSDRank2.OmegaDeconvolution
+import BSDRank2.StrongArchimedeanBSDCAP
 
 -- Kernel Axiom Audit for all 125+ Headline Theorems across Phases I–VI:
 #print axioms BSDRank2.rank2_pinch_forces_semisimple_and_exact_corank

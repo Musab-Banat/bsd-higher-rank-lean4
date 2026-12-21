@@ -13,7 +13,8 @@ CPP_SRCS := \
 	$(BIN_DIR)/atlas_supersing_ord \
 	$(BIN_DIR)/multirank_reg_scan \
 	$(BIN_DIR)/ps_rank3 \
-	$(BIN_DIR)/birch_mtt_general
+	$(BIN_DIR)/birch_mtt_general \
+	$(BIN_DIR)/birch_mtt_fft
 
 UNAME_M := $(shell uname -m)
 ifeq ($(UNAME_M),x86_64)
@@ -65,6 +66,9 @@ $(BIN_DIR)/ps_rank3: src/cpp/ps_rank3.cpp | $(BIN_DIR)
 	$(CXX) $(CXXFLAGS_AVX2) $< -o $@
 
 $(BIN_DIR)/birch_mtt_general: src/cpp/birch_mtt_general.cpp | $(BIN_DIR)
+	$(CXX) $(CXXFLAGS_AVX2) -std=c++17 $< -o $@
+
+$(BIN_DIR)/birch_mtt_fft: src/cpp/birch_mtt_fft.cpp | $(BIN_DIR)
 	$(CXX) $(CXXFLAGS_AVX2) -std=c++17 $< -o $@
 
 lean:
