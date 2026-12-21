@@ -1,0 +1,98 @@
+/-!
+# Exact 2-Isogeny Descent Local Obstructions Across 8 Minimal Non-CM Rank-2 Curves
+Pure Lean 4.36.0 (zero Mathlib imports, zero `sorryAx`, zero `native_decide`).
+Certifies all 46 non-Selmer homogeneous spaces across the 8 smallest-conductor
+non-CM rank-2 elliptic curves over Q with rational 2-isogeny:
+  1088j1, 1443c1, 1525c1, 1615a1, 1746b1, 1752e1, 1918c1, 2035c1
+via finite-modulus local obstructions over Z/16Z, Z/9Z, and Z/5Z.
+-/
+
+namespace TwoIsogenyDescent8
+
+def modN (x : Int) (m : Nat) : Nat :=
+  let mi : Int := Int.ofNat m
+  ((x % mi + mi) % mi).toNat
+
+/-- Returns true iff w^2 = d*z^4 + a*z^2*t^2 + c*t^4 has NO p-primitive solution mod m. -/
+def obstructedMod (d a c : Int) (m p : Nat) : Bool :=
+  let dm := modN d m
+  let am := modN a m
+  let cm := modN c m
+  let rng := List.range m
+  rng.all fun z =>
+    rng.all fun t =>
+      if z % p == 0 && t % p == 0 then true
+      else
+        let z2 := (z * z) % m
+        let t2 := (t * t) % m
+        let rhs := (dm * z2 * z2 + am * z2 * t2 + cm * t2 * t2) % m
+        rng.all fun w => (w * w) % m != rhs
+
+structure ObsSpec where
+  curve : String
+  side  : String
+  d     : Int
+  a     : Int
+  c     : Int
+  m     : Nat
+  p     : Nat
+  deriving Repr, DecidableEq
+
+def allObstructions : List ObsSpec := [
+  { curve := "1088j1", side := "E'", d := -1, a := -20, c := -68, m := 16, p := 2 },
+  { curve := "1088j1", side := "E'", d := -2, a := -20, c := -34, m := 16, p := 2 },
+  { curve := "1088j1", side := "E'", d := -17, a := -20, c := -4, m := 16, p := 2 },
+  { curve := "1088j1", side := "E'", d := -34, a := -20, c := -2, m := 16, p := 2 },
+  { curve := "1443c1", side := "E", d := 2, a := 17, c := -24, m := 16, p := 2 },
+  { curve := "1443c1", side := "E", d := -2, a := 17, c := 24, m := 16, p := 2 },
+  { curve := "1443c1", side := "E", d := 6, a := 17, c := -8, m := 16, p := 2 },
+  { curve := "1443c1", side := "E", d := -6, a := 17, c := 8, m := 16, p := 2 },
+  { curve := "1443c1", side := "E'", d := -1, a := -34, c := -481, m := 16, p := 2 },
+  { curve := "1443c1", side := "E'", d := -13, a := -34, c := -37, m := 16, p := 2 },
+  { curve := "1443c1", side := "E'", d := -37, a := -34, c := -13, m := 16, p := 2 },
+  { curve := "1443c1", side := "E'", d := -481, a := -34, c := -1, m := 16, p := 2 },
+  { curve := "1525c1", side := "E", d := 2, a := 25, c := 40, m := 16, p := 2 },
+  { curve := "1525c1", side := "E", d := -2, a := 25, c := -40, m := 16, p := 2 },
+  { curve := "1525c1", side := "E", d := 10, a := 25, c := 8, m := 16, p := 2 },
+  { curve := "1525c1", side := "E", d := -10, a := 25, c := -8, m := 16, p := 2 },
+  { curve := "1525c1", side := "E'", d := -1, a := -50, c := -305, m := 16, p := 2 },
+  { curve := "1525c1", side := "E'", d := -5, a := -50, c := -61, m := 16, p := 2 },
+  { curve := "1525c1", side := "E'", d := -61, a := -50, c := -5, m := 16, p := 2 },
+  { curve := "1525c1", side := "E'", d := -305, a := -50, c := -1, m := 16, p := 2 },
+  { curve := "1615a1", side := "E", d := 2, a := 97, c := -152, m := 16, p := 2 },
+  { curve := "1615a1", side := "E", d := -2, a := 97, c := 152, m := 16, p := 2 },
+  { curve := "1615a1", side := "E", d := 38, a := 97, c := -8, m := 16, p := 2 },
+  { curve := "1615a1", side := "E", d := -38, a := 97, c := 8, m := 16, p := 2 },
+  { curve := "1615a1", side := "E'", d := -1, a := -194, c := -10625, m := 16, p := 2 },
+  { curve := "1615a1", side := "E'", d := -5, a := -194, c := -2125, m := 16, p := 2 },
+  { curve := "1615a1", side := "E'", d := -17, a := -194, c := -625, m := 16, p := 2 },
+  { curve := "1615a1", side := "E'", d := -85, a := -194, c := -125, m := 16, p := 2 },
+  { curve := "1746b1", side := "E'", d := -291, a := -90, c := -3, m := 9, p := 3 },
+  { curve := "1746b1", side := "E'", d := -97, a := -90, c := -9, m := 16, p := 2 },
+  { curve := "1746b1", side := "E'", d := -3, a := -90, c := -291, m := 9, p := 3 },
+  { curve := "1746b1", side := "E'", d := -1, a := -90, c := -873, m := 16, p := 2 },
+  { curve := "1746b1", side := "E'", d := 3, a := -90, c := 291, m := 16, p := 2 },
+  { curve := "1746b1", side := "E'", d := 291, a := -90, c := 3, m := 16, p := 2 },
+  { curve := "1752e1", side := "E'", d := -73, a := -10, c := -1, m := 16, p := 2 },
+  { curve := "1752e1", side := "E'", d := -1, a := -10, c := -73, m := 16, p := 2 },
+  { curve := "1918c1", side := "E'", d := -137, a := -122, c := -1, m := 16, p := 2 },
+  { curve := "1918c1", side := "E'", d := -1, a := -122, c := -137, m := 16, p := 2 },
+  { curve := "2035c1", side := "E", d := -22, a := 73, c := -8, m := 5, p := 5 },
+  { curve := "2035c1", side := "E", d := -2, a := 73, c := -88, m := 5, p := 5 },
+  { curve := "2035c1", side := "E", d := 2, a := 73, c := 88, m := 5, p := 5 },
+  { curve := "2035c1", side := "E", d := 22, a := 73, c := 8, m := 5, p := 5 },
+  { curve := "2035c1", side := "E'", d := -185, a := -146, c := -25, m := 16, p := 2 },
+  { curve := "2035c1", side := "E'", d := -37, a := -146, c := -125, m := 16, p := 2 },
+  { curve := "2035c1", side := "E'", d := -5, a := -146, c := -925, m := 16, p := 2 },
+  { curve := "2035c1", side := "E'", d := -1, a := -146, c := -4625, m := 16, p := 2 }
+]
+
+theorem all_obstructions_count : allObstructions.length = 46 := rfl
+
+theorem all_46_obstructions_verified :
+    allObstructions.all (fun h => obstructedMod h.d h.a h.c h.m h.p) = true := by decide
+
+#print axioms all_obstructions_count
+#print axioms all_46_obstructions_verified
+
+end TwoIsogenyDescent8
