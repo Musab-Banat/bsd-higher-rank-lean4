@@ -19,6 +19,7 @@ import BSDCert.Batch17
 import BSDCert.Batch18
 import BSDCert.Batch19
 import BSDCert.Batch20
+import BSDCert.CoreV2
 
 /-!
 # BSD 5-Gate Certificate Aggregate Audit
@@ -126,3 +127,7 @@ end BSDCert
 #print axioms BSDCert.batch20_verified
 #print axioms BSDCert.all_certs_count
 #print axioms BSDCert.all_certs_verified
+#print axioms BSDCertCoreV2.anomalous_hasse_lt_sq
+#print axioms BSDCertCoreV2.anomalous_euler_vp_le_one
+#print axioms BSDCertCoreV2.wave8_tampole_count
+#print axioms BSDCertCoreV2.wave8_tampole_verified
