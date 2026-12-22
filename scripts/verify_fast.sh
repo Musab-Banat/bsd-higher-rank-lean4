@@ -67,7 +67,7 @@ echo "  [OK] BSDRank2.lean passed strict allowlist {propext, Classical.choice, Q
 
 BSDCERT_OUT="$(lake -d lean_formalization env lean lean_formalization/BSDCert/Audit.lean 2>&1)"
 printf '%s\n' "${BSDCERT_OUT}" | python3 scripts/audit_axioms.py --expect BSDCert.all_certs_count --expect BSDCert.all_certs_verified
-echo "  [OK] BSDCert/Audit.lean (308 live 5-Gate certs) passed strict allowlist"
+echo "  [OK] BSDCert/Audit.lean (323 live 5-Gate certs) passed strict allowlist"
 
 OPEN_LOG="$(lake -d lean_formalization env lean lean_formalization/OpenConjecture.lean 2>&1 || true)"
 if ! echo "${OPEN_LOG}" | grep -q "declaration uses 'sorry'"; then
