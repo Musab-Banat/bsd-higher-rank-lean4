@@ -1,3 +1,5 @@
+import BSDCert.Core
+
 /-!
 # Strong p-adic BSD 5-Gate Certificate Core V2 (Pure Lean 4.36.0)
 
@@ -12,7 +14,6 @@ Upgrades `BSDCert/Core.lean` to support:
   - Activates the 4 Wave-8 anomalous TamPole certificates (`1466b1@5`, `1594a1@5`, `1957a1@5`, `2757a1@5`)
   - STATUS: UNCOMPILED (Layer-1 static-audited; awaiting Lean 4.36.0 CI #68)
 -/
-import BSDCert.Core
 
 namespace BSDCertCoreV2
 
@@ -39,28 +40,29 @@ theorem anomalous_hasse_lt_sq (p : Nat) (ap : Int)
   have hp_i : (p : Int) ≥ 5 := by omega
   have h4p_lt_pp : 4 * (p : Int) < (p : Int) * (p : Int) := by
     exact Int.mul_lt_mul_of_pos_right (by omega) (by omega)
-  have hap_lt_p : ap < (p : Int) := by
-    by_contra h
-    have hge : (p : Int) ≤ ap := by omega
-    have hpp_le : (p : Int) * (p : Int) ≤ ap * ap := by
-      have h1 : (p : Int) * (p : Int) ≤ (p : Int) * ap :=
-        Int.mul_le_mul_of_nonneg_left hge (by omega)
-      have h2 : (p : Int) * ap ≤ ap * ap :=
-        Int.mul_le_mul_of_nonneg_right hge (by omega)
-      exact Int.le_trans h1 h2
-    omega
-  have hneg_lt_ap : -((p : Int)) < ap := by
-    by_contra h
-    have hle : ap ≤ -((p : Int)) := by omega
-    have hge : (p : Int) ≤ -ap := by omega
-    have hpp_le : (p : Int) * (p : Int) ≤ (-ap) * (-ap) := by
-      have h1 : (p : Int) * (p : Int) ≤ (p : Int) * (-ap) :=
-        Int.mul_le_mul_of_nonneg_left hge (by omega)
-      have h2 : (p : Int) * (-ap) ≤ (-ap) * (-ap) :=
-        Int.mul_le_mul_of_nonneg_right hge (by omega)
-      exact Int.le_trans h1 h2
-    rw [Int.neg_mul_neg] at hpp_le
-    omega
+  have hap_lt_p : ap < (p : Int) :=
+    if h : ap < (p : Int) then h
+    else
+      have hge : (p : Int) ≤ ap := by omega
+      have hpp_le : (p : Int) * (p : Int) ≤ ap * ap := by
+        have h1 : (p : Int) * (p : Int) ≤ (p : Int) * ap :=
+          Int.mul_le_mul_of_nonneg_left hge (by omega)
+        have h2 : (p : Int) * ap ≤ ap * ap :=
+          Int.mul_le_mul_of_nonneg_right hge (by omega)
+        exact Int.le_trans h1 h2
+      False.elim (by omega)
+  have hneg_lt_ap : -((p : Int)) < ap :=
+    if h : -((p : Int)) < ap then h
+    else
+      have hge : (p : Int) ≤ -ap := by omega
+      have hpp_le : (p : Int) * (p : Int) ≤ (-ap) * (-ap) := by
+        have h1 : (p : Int) * (p : Int) ≤ (p : Int) * (-ap) :=
+          Int.mul_le_mul_of_nonneg_left hge (by omega)
+        have h2 : (p : Int) * (-ap) ≤ (-ap) * (-ap) :=
+          Int.mul_le_mul_of_nonneg_right hge (by omega)
+        exact Int.le_trans h1 h2
+      have hneg : (-ap) * (-ap) = ap * ap := Int.neg_mul_neg ap ap
+      False.elim (by rw [hneg] at hpp_le; omega)
   have h_two_p_lt_pp : 2 * (p : Int) + 1 < (p : Int) * (p : Int) := by
     have h3 : 3 * (p : Int) ≤ (p : Int) * (p : Int) := by
       exact Int.mul_le_mul_of_nonneg_right (by omega) (by omega)
@@ -76,13 +78,13 @@ theorem anomalous_euler_vp_le_one (p : Nat) (ap : Int)
   have ⟨hpos, hlt⟩ := anomalous_hasse_lt_sq p ap hp hh
   have hpp_pos : (0 : Int) < (p : Int) * (p : Int) := by
     exact Int.mul_pos (by omega) (by omega)
-  have hk_pos : 0 < k := by
-    by_contra hle
-    have hk0 : k ≤ 0 := by omega
-    have hmul : (p : Int) * (p : Int) * k ≤ (p : Int) * (p : Int) * 0 :=
-      Int.mul_le_mul_of_nonneg_left hk0 (Int.le_of_lt hpp_pos)
-    rw [Int.mul_zero] at hmul
-    omega
+  have hk_pos : 0 < k :=
+    if h : 0 < k then h
+    else
+      have hk0 : k ≤ 0 := by omega
+      have hmul : (p : Int) * (p : Int) * k ≤ (p : Int) * (p : Int) * 0 :=
+        Int.mul_le_mul_of_nonneg_left hk0 (Int.le_of_lt hpp_pos)
+      False.elim (by rw [Int.mul_zero] at hmul; omega)
   have hk_ge1 : 1 ≤ k := by omega
   have hmul_ge : (p : Int) * (p : Int) * 1 ≤ (p : Int) * (p : Int) * k :=
     Int.mul_le_mul_of_nonneg_left hk_ge1 (Int.le_of_lt hpp_pos)

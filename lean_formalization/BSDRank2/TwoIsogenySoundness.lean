@@ -1,3 +1,5 @@
+import BSDRank2.TwoIsogenyDescentWave8_4Curves
+
 /-!
 # Semantic Soundness of 2-Isogeny Local Obstruction Verifier (Pure Lean 4.36.0)
 
@@ -12,7 +14,6 @@ semantically rules out every primitive local solution `w² = d·z⁴ + a·z²·t
     (`19 % 3 = 1 ≠ 0` yet `(19 % 16) % 3 = 3 % 3 = 0`).
   - STATUS: UNCOMPILED (Layer-1 static-audited; awaiting Lean 4.36.0 CI #68)
 -/
-import BSDRank2.TwoIsogenyDescentWave8_4Curves
 
 namespace TwoIsogenySoundness
 
