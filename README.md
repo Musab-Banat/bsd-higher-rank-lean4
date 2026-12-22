@@ -73,3 +73,10 @@ Entrypoints: `BSDRank2.lean`, `BSD2.lean`, `Audit.lean` (`106` `#print axioms` c
 - `src/gp/{bsd_analytic_cap,generate_analytic_cap_lean,generate_50curve_cap_lean,generate_v4_rank3_weierstrass_cap,generate_v6_torsion_cap,generate_v6_manin_cap,generate_v6_height_cap,generate_v6_higher_rank_atlas_cap,generate_v7_strong_pbsd_cap}.gp`: Deterministic emitters for Phase III--VIII Lean kernel CAP certificates.
 - `src/gp/{rank2_atlas_100k,anomalous_62M,verify_32667367,kolyvagin_point_d7_p5,kolyvagin_multicurve,multirank_degeneracy_atlas,kurihara,higher_gz_twist7}.gp`: Deep non-CM `389a1` ($< 62\mathrm{M}$), $p_2 = 32{,}667{,}367$, quintic $P_{19}^{\mathrm{Kol}}$, cubic multi-curve Kolyvagin/Kurihara Track 4, and 8-curve $< 100\mathrm{k}$ atlas verification scripts.
 - `src/python/{crosscheck_independent,bsd_rank2_engine,selmer_descent_model}.py` & `src/sage/crosscheck_sagemath.py`: Independent pure-Python BigInt Manin + formal-group + $P_{19}^{\mathrm{Kol}}$ verifier, derived-Heegner descent models, and SageMath referee cross-checks.
+
+---
+
+## Authorship & AI Assistance Disclosure
+
+- **Author:** Mus'ab Banat (Independent Researcher, ORCID: [0000-0001-9132-3849](https://orcid.org/0000-0001-9132-3849)).
+- **AI Assistance Disclosure:** This repository and its accompanying documentation were developed by the sole human author with documented assistance from AI coding and mathematical-research assistants (*Google Antigravity* and *Google Gemini*) for code/script drafting, Lean 4 proof-tactic exploration, verification automation, and manuscript preparation. All mathematical claims, scope boundaries, limitations, and formal kernel audits are explicitly separated and independently reviewed.
