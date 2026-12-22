@@ -42,6 +42,7 @@ import BSDRank2.TwoIsogenyDescent12Curves
 import BSDRank2.TwoIsogenyDescent20Curves
 import BSDRank2.TwoIsogenyDescent16Curves
 import BSDRank2.TwoIsogenyDescentWave8_4Curves
+import BSDRank2.TwoIsogenySoundness
 import BSDCert.Audit
 import BSDRank2.HigherRankStrongBSDCAP
 import BSDRank2.BirchFrickeMTTCAP
@@ -228,3 +229,9 @@ import BSDRank2.BirchFrickeMTTCAP
 #print axioms TwoIsogenyDescent20Curves.all_134_homogeneous_spaces_obstructed
 #print axioms BSDCert.all_certs_count
 #print axioms BSDCert.all_certs_verified
+#print axioms TwoIsogenyDescent16.all_obstructions_count
+#print axioms TwoIsogenyDescent16.all_108_obstructions_verified
+#print axioms TwoIsogenyDescentWave8.all_obstructions_count
+#print axioms TwoIsogenyDescentWave8.all_32_obstructions_verified
+#print axioms TwoIsogenySoundness.obstructedLocal_arch_sound
+#print axioms TwoIsogenySoundness.obstructedLocal_mod_sound
