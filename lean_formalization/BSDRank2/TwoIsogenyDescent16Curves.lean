@@ -23,6 +23,7 @@ def obstructedLocal (d a c : Int) (m p : Nat) : Bool :=
     let am := modN a m
     let cm := modN c m
     let rng := List.range m
+    let sqs := rng.map fun w => (w * w) % m
     rng.all fun z =>
       rng.all fun t =>
         if z % p == 0 && t % p == 0 then true
@@ -30,7 +31,7 @@ def obstructedLocal (d a c : Int) (m p : Nat) : Bool :=
           let z2 := (z * z) % m
           let t2 := (t * t) % m
           let rhs := (dm * z2 * z2 + am * z2 * t2 + cm * t2 * t2) % m
-          rng.all fun w => (w * w) % m != rhs
+          !sqs.contains rhs
 
 structure ObsSpec where
   curve : String
@@ -155,6 +156,8 @@ def allObstructions : List ObsSpec := [
 
 theorem all_obstructions_count : allObstructions.length = 108 := rfl
 
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 2000000 in
 theorem all_108_obstructions_verified :
     allObstructions.all (fun h => obstructedLocal h.d h.a h.c h.m h.p) = true := by decide
 
