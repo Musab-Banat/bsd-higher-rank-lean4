@@ -21,6 +21,33 @@ from typing import Dict, List, Set, Tuple
 
 ALLOWED_AXIOMS: Set[str] = {"propext", "Classical.choice", "Quot.sound"}
 
+# Documented Tier-3 conditional domain axioms declared in BSD2/ (for Audit.lean only).
+BSD2_TIER3_AXIOMS: Set[str] = {
+    "BSD2.E389",
+    "BSD2.K389",
+    "BSD2.Kim389",
+    "BSD2.excludedSettled389",
+    "BSD2.kuriharaBridge_p5",
+    "BSD2.kuriharaBridge_p7",
+    "BSD2.kuriharaComputed389",
+    "BSD2.l3Bridge389",
+    "BSD2.manin389",
+    "BSD2.ord16231_389",
+    "BSD2.ord32667367_389",
+    "BSD2.ordLp16231",
+    "BSD2.ordReg32667367",
+    "BSD2.ordinary50kSettled389",
+    "BSD2.ramMult389",
+    "BSD2.rank389",
+    "BSD2.reg16231_nz",
+    "BSD2.reg32667367_nz",
+    "BSD2.sha2_389",
+    "BSD2.steinWuthrich389",
+    "BSD2.supersingBridge_p107",
+    "BSD2.surj389",
+    "BSD2.unit16231_389",
+}
+
 DEPENDS_RE = re.compile(
     r"^'([^']+)'\s+depends on axioms:\s*\[(.*?)\]\s*$"
 )
@@ -70,7 +97,9 @@ def parse_axiom_reports(text: str) -> List[Tuple[str, List[str]]]:
 def audit_reports(
     reports: List[Tuple[str, List[str]]],
     expected_theorems: List[str] | None = None,
+    allowed_axioms: Set[str] | None = None,
 ) -> Tuple[bool, List[str]]:
+    allow = allowed_axioms if allowed_axioms is not None else ALLOWED_AXIOMS
     errors: List[str] = []
     if not reports:
         return False, ["No `#print axioms` declarations found in input (fail-closed)."]
@@ -78,7 +107,7 @@ def audit_reports(
     seen: Dict[str, List[str]] = {}
     for thm, axioms in reports:
         seen[thm] = axioms
-        disallowed = [a for a in axioms if a not in ALLOWED_AXIOMS]
+        disallowed = [a for a in axioms if a not in allow]
         if disallowed:
             native_hits = [a for a in disallowed if NATIVE_DECIDE_RE.search(a)]
             detail = f"disallowed axioms {disallowed}"
@@ -109,6 +138,11 @@ def main() -> int:
         default=[],
         help="Theorem name that must appear in the `#print axioms` output (repeatable).",
     )
+    parser.add_argument(
+        "--allow-bsd2-tier3",
+        action="store_true",
+        help="Also allow the 23 documented Tier-3 conditional BSD2.* domain axioms (for Audit.lean only).",
+    )
     args = parser.parse_args()
 
     if args.input_file:
@@ -116,11 +150,17 @@ def main() -> int:
     else:
         text = sys.stdin.read()
 
+    allow = ALLOWED_AXIOMS | (BSD2_TIER3_AXIOMS if args.allow_bsd2_tier3 else set())
     reports = parse_axiom_reports(text)
-    ok, errors = audit_reports(reports, expected_theorems=args.expect or None)
+    ok, errors = audit_reports(
+        reports,
+        expected_theorems=args.expect or None,
+        allowed_axioms=allow,
+    )
 
     if ok:
-        print(f"PASS: Audited {len(reports)} theorem(s); all use strictly subsets of {sorted(ALLOWED_AXIOMS)}.")
+        scope = "standard + documented BSD2 Tier-3" if args.allow_bsd2_tier3 else f"strictly subsets of {sorted(ALLOWED_AXIOMS)}"
+        print(f"PASS: Audited {len(reports)} theorem(s); all use {scope}.")
         return 0
 
     print("FAIL: Axiom audit failed:", file=sys.stderr)
