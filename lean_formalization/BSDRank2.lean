@@ -40,9 +40,9 @@ import BSDRank2.TwoIsogenyDescent4Curves
 import BSDRank2.TwoIsogenyDescent8Curves
 import BSDRank2.TwoIsogenyDescent12Curves
 import BSDRank2.TwoIsogenyDescent20Curves
+import BSDRank2.TwoIsogenyDescent16Curves
+import BSDRank2.TwoIsogenyDescentWave8_4Curves
 import BSDCert.Audit
-import BSDRank2.BSDCertificatesV2
-import BSDRank2.TwoIsogenyDescent4Curves
 import BSDRank2.HigherRankStrongBSDCAP
 import BSDRank2.BirchFrickeMTTCAP
 
