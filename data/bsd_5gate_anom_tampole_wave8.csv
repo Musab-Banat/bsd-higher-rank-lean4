@@ -1,0 +1,5 @@
+label,N,rank,p,ap,tamagawa,torsion,isogeny_class_size,l1,al1,l2,al2,l3,al3,u3,sat_ok,sat_primes,sat_det_mod_p,prec,v_Lp,v_Reg,ratio_mod_p,anomalous,v_tam,batch
+1466b1,1466,2,5,-4,10,1,1,3,-3,13,-4,3,-3,3,1,"17,29",3,6,2,-1,1,1,1,Wave8-TamPole
+1594a1,1594,2,5,-4,10,1,1,3,-3,47,7,3,-3,3,1,"19,29",2,6,2,-1,1,1,1,Wave8-TamPole
+1957a1,1957,2,5,-4,5,1,1,2,1,3,-1,2,1,3,1,"17,59",1,6,2,-1,1,1,1,Wave8-TamPole
+2757a1,2757,2,5,-4,5,1,1,7,-4,2,-2,7,-4,3,1,"13,37",3,6,2,-1,1,1,1,Wave8-TamPole
