@@ -4,7 +4,7 @@ import BSDRank2.TwoIsogenyDescent20Curves
 # Wave-10 Unified Semantic Soundness for All 134 2-Isogeny Obstructions (20 Curves, Pure Lean 4.36.0)
 
 Zero Mathlib imports, zero `sorryAx`, zero `native_decide`, zero `_native.*`, zero `by_contra`.
-Imports placed strictly before `/-!` per Lean 4.36.0 Layer-1 gate.
+Imports placed strictly before the module docstring per Lean 4.36.0 Layer-1 gate.
 Certifies semantic soundness (both Archimedean `s.m = 0` and modular `0 < s.m`, `0 < s.p`,
 `s.p ∣ s.m` via `Nat.mod_mod_of_dvd`) for all 134 homogeneous spaces in
 `TwoIsogenyDescent20Curves.allObstructions` (`1088j1`–`2688q1`).
