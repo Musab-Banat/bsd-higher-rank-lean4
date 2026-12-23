@@ -45,6 +45,7 @@ import BSDRank2.TwoIsogenyDescentWave8_4Curves
 import BSDRank2.TwoIsogenySoundness
 import BSDCert.Wave11AnomBatch
 import BSDCert.Wave12Batch
+import BSDCert.Wave13Batch
 import BSDCert.StrictUpgradeV2
 import BSDRank2.TwoIsogeny20Soundness
 import BSDRank2.TwoIsogenyWave8Soundness
@@ -253,3 +254,5 @@ import BSDRank2.BirchFrickeMTTCAP
 #print axioms BSDCertWave11.wave11_anom_verified
 #print axioms BSDCertWave12.wave12_count
 #print axioms BSDCertWave12.wave12_verified
+#print axioms BSDCertWave13.wave13_count
+#print axioms BSDCertWave13.wave13_verified
