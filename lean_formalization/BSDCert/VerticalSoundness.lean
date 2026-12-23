@@ -120,7 +120,7 @@ theorem isPrimeNat_sound (n : Nat) (hp : isPrimeNat n = true) :
           exact hno_odd d (by omega) hdsq hd_odd ⟨q, hq⟩
         else
           have hqle : q ≤ d := by omega
-          have hqsq : q * q ≤ n := by rw [hq, Nat.mul_comm]; exact Nat.mul_le_mul_left q hqle
+          have hqsq : q * q ≤ n := by rw [hq]; exact Nat.mul_le_mul_right q hqle
           have hq_dvd : q ∣ n := ⟨d, by rw [hq, Nat.mul_comm]⟩
           have hq_odd : q % 2 = 1 := hdiv_even_absurd q hq_ge2 hq_dvd
           exact hno_odd q (by omega) hqsq hq_odd hq_dvd
@@ -128,6 +128,15 @@ theorem isPrimeNat_sound (n : Nat) (hp : isPrimeNat n = true) :
 -- ============================================================
 -- 2. Signed Integer Lift: `obstructedLocal_mod_int_sound`
 -- ============================================================
+
+private theorem ofNat_emod' (a b : Nat) :
+    Int.ofNat (a % b) = Int.ofNat a % Int.ofNat b := rfl
+
+private theorem ofNat_add' (a b : Nat) :
+    Int.ofNat (a + b) = Int.ofNat a + Int.ofNat b := rfl
+
+private theorem ofNat_mul' (a b : Nat) :
+    Int.ofNat (a * b) = Int.ofNat a * Int.ofNat b := rfl
 
 private theorem int_emod_toNat_nat (x : Int) (m : Nat) (hm : 0 < m) :
     Int.ofNat (x % (m : Int)).toNat = x % (m : Int) := by
@@ -137,7 +146,7 @@ private theorem int_emod_toNat_nat (x : Int) (m : Nat) (hm : 0 < m) :
 private theorem int_emod_toNat_dvd (z : Int) (p m : Nat) (hm : 0 < m) (hpm : p ∣ m) :
     (z % (m : Int)).toNat % p = (z % (p : Int)).toNat := by
   have hcast : Int.ofNat ((z % (m : Int)).toNat % p) = Int.ofNat (z % (p : Int)).toNat := by
-    rw [Int.ofNat_emod, int_emod_toNat_nat z m hm]
+    rw [ofNat_emod', int_emod_toNat_nat z m hm]
     have hpm_i : (p : Int) ∣ (m : Int) := Int.ofNat_dvd.mpr hpm
     rw [Int.emod_emod_of_dvd z hpm_i]
     have hp_ne : (p : Int) ≠ 0 := by
@@ -152,11 +161,20 @@ private theorem int_emod_toNat_dvd (z : Int) (p m : Nat) (hm : 0 < m) (hpm : p �
 
 private theorem int_modNat_eq_emod (x : Int) (m : Nat) (hm : 0 < m) :
     Int.ofNat (modNat x m) = x % (m : Int) := by
-  unfold modNat
   have hm_ne : (m : Int) ≠ 0 := by omega
-  have hpos : (m : Int) > 0 := by omega
-  have hnonneg : 0 ≤ (x % (m : Int) + (m : Int)) % (m : Int) := Int.emod_nonneg _ hm_ne
-  rw [Int.toNat_of_nonneg hnonneg, Int.add_emod, Int.emod_self, Int.add_zero, Int.emod_emod]
+  have h1 : Int.ofNat (x % (m : Int)).toNat = x % (m : Int) :=
+    Int.toNat_of_nonneg (Int.emod_nonneg x hm_ne)
+  simpa [modNat, Int.add_emod, Int.emod_self, Int.add_zero, Int.emod_emod] using h1
+
+private theorem mul_mod_congr {a1 a2 b1 b2 m : Int}
+    (ha : a1 % m = a2 % m) (hb : b1 % m = b2 % m) :
+    (a1 * b1) % m = (a2 * b2) % m := by
+  rw [Int.mul_emod, ha, hb, ← Int.mul_emod]
+
+private theorem add_mod_congr {a1 a2 b1 b2 m : Int}
+    (ha : a1 % m = a2 % m) (hb : b1 % m = b2 % m) :
+    (a1 + b1) % m = (a2 + b2) % m := by
+  rw [Int.add_emod, ha, hb, ← Int.add_emod]
 
 /-- Signed integer lifting of `TwoIsogenySoundness.obstructedLocal_mod_sound`:
     if `obstructedLocal s = true` with `0 < s.m`, `0 < s.p`, `s.p ∣ s.m`, then no
@@ -177,41 +195,53 @@ theorem obstructedLocal_mod_int_sound (s : ObsSpec)
   have ht_eq : Int.ofNat tN = t % (s.m : Int) := int_emod_toNat_nat t s.m hm_pos
   have hprimN : ¬ (zN % s.p = 0 ∧ tN % s.p = 0) := by
     intro ⟨hz0, ht0⟩
-    have hz_i : (z % (s.p : Int)).toNat = 0 := by
-      have := int_emod_toNat_dvd z s.p s.m hm_pos hpm; omega
-    have ht_i : (t % (s.p : Int)).toNat = 0 := by
-      have := int_emod_toNat_dvd t s.p s.m hm_pos hpm; omega
+    have hz_d := int_emod_toNat_dvd z s.p s.m hm_pos hpm
+    have ht_d := int_emod_toNat_dvd t s.p s.m hm_pos hpm
+    have hz_i : (z % (s.p : Int)).toNat = 0 := hz_d.symm.trans hz0
+    have ht_i : (t % (s.p : Int)).toNat = 0 := ht_d.symm.trans ht0
     have hp_ne : (s.p : Int) ≠ 0 := by omega
     have hzp : z % (s.p : Int) = 0 := by
-      have := Int.toNat_of_nonneg (Int.emod_nonneg z hp_ne); omega
+      have h := Int.toNat_of_nonneg (Int.emod_nonneg z hp_ne)
+      rw [hz_i] at h
+      exact h.symm
     have htp : t % (s.p : Int) = 0 := by
-      have := Int.toNat_of_nonneg (Int.emod_nonneg t hp_ne); omega
+      have h := Int.toNat_of_nonneg (Int.emod_nonneg t hp_ne)
+      rw [ht_i] at h
+      exact h.symm
     exact hprim ⟨hzp, htp⟩
   have hneq := obstructedLocal_mod_sound s hm_pos hp_pos hpm hobs wN zN tN hprimN
   apply hneq
   apply Int.ofNat.inj
   have hL : Int.ofNat (((wN % s.m) * (wN % s.m)) % s.m) = (w * w) % (s.m : Int) := by
-    rw [Int.ofNat_emod, Int.ofNat_mul, Int.ofNat_emod, hw_eq, Int.emod_emod, ← Int.mul_emod]
+    rw [ofNat_emod', ofNat_mul', ofNat_emod', hw_eq, Int.emod_emod, ← Int.mul_emod]
   have hz2 : Int.ofNat (((zN % s.m) * (zN % s.m)) % s.m) = (z * z) % (s.m : Int) := by
-    rw [Int.ofNat_emod, Int.ofNat_mul, Int.ofNat_emod, hz_eq, Int.emod_emod, ← Int.mul_emod]
+    rw [ofNat_emod', ofNat_mul', ofNat_emod', hz_eq, Int.emod_emod, ← Int.mul_emod]
   have ht2 : Int.ofNat (((tN % s.m) * (tN % s.m)) % s.m) = (t * t) % (s.m : Int) := by
-    rw [Int.ofNat_emod, Int.ofNat_mul, Int.ofNat_emod, ht_eq, Int.emod_emod, ← Int.mul_emod]
+    rw [ofNat_emod', ofNat_mul', ofNat_emod', ht_eq, Int.emod_emod, ← Int.mul_emod]
   have hz4 : Int.ofNat ((((zN % s.m) * (zN % s.m)) % s.m) * (((zN % s.m) * (zN % s.m)) % s.m) % s.m) =
       ((z * z) * (z * z)) % (s.m : Int) := by
-    rw [Int.ofNat_emod, Int.ofNat_mul, hz2, ← Int.mul_emod]
+    rw [ofNat_emod', ofNat_mul', hz2, ← Int.mul_emod]
   have ht4 : Int.ofNat ((((tN % s.m) * (tN % s.m)) % s.m) * (((tN % s.m) * (tN % s.m)) % s.m) % s.m) =
       ((t * t) * (t * t)) % (s.m : Int) := by
-    rw [Int.ofNat_emod, Int.ofNat_mul, ht2, ← Int.mul_emod]
+    rw [ofNat_emod', ofNat_mul', ht2, ← Int.mul_emod]
   rw [hL, heq]
-  simp only [Int.ofNat_emod, Int.ofNat_add, Int.ofNat_mul,
+  simp only [ofNat_emod', ofNat_add', ofNat_mul',
              int_modNat_eq_emod s.d s.m hm_pos,
              int_modNat_eq_emod s.a s.m hm_pos,
              int_modNat_eq_emod s.c s.m hm_pos,
-             hz2, ht2, hz4, ht4, Int.mul_assoc]
-  rw [Int.add_emod, Int.add_emod, Int.mul_emod, Int.mul_emod, Int.mul_emod,
-      Int.mul_emod (s.a % (s.m : Int)), Int.emod_emod, Int.emod_emod, Int.emod_emod,
-      ← Int.mul_emod, ← Int.mul_emod, ← Int.mul_emod,
-      ← Int.mul_emod, ← Int.add_emod, ← Int.add_emod]
+             hz2, ht2, hz4, ht4]
+  have ht_d : (s.d % (s.m : Int) * (((z * z) * (z * z)) % (s.m : Int))) % (s.m : Int) =
+      (s.d * (z * z) * (z * z)) % (s.m : Int) := by
+    rw [Int.mul_assoc]
+    exact mul_mod_congr (Int.emod_emod _ _) (Int.emod_emod _ _)
+  have ht_a : (s.a % (s.m : Int) * ((z * z) % (s.m : Int)) * ((t * t) % (s.m : Int))) % (s.m : Int) =
+      (s.a * (z * z) * (t * t)) % (s.m : Int) :=
+    mul_mod_congr (mul_mod_congr (Int.emod_emod _ _) (Int.emod_emod _ _)) (Int.emod_emod _ _)
+  have ht_c : (s.c % (s.m : Int) * (((t * t) * (t * t)) % (s.m : Int))) % (s.m : Int) =
+      (s.c * (t * t) * (t * t)) % (s.m : Int) := by
+    rw [Int.mul_assoc]
+    exact mul_mod_congr (Int.emod_emod _ _) (Int.emod_emod _ _)
+  exact (add_mod_congr (add_mod_congr ht_d ht_a) ht_c).symm
 
 -- ============================================================
 -- 3. Weierstrass Provenance Bridge (Eliminating `ap` Oracle)
@@ -231,19 +261,28 @@ structure WeierstrassModel where
 def goodRedMod (w : WeierstrassModel) (q : Nat) : Bool :=
   isPrimeNat q && ((w.disc % (q : Int) + (q : Int)) % (q : Int) != 0)
 
-/-- Counts affine `F_q`-solutions to `y² + a₁xy + a₃y = x³ + a₂x² + a₄x + a₆`. -/
+/-- Counts affine `F_q`-solutions to `y² + a₁xy + a₃y = x³ + a₂x² + a₄x + a₆`
+    using pre-reduced `Nat` coefficients for fast kernel reduction. -/
+private def countYNat (q a1 a3 xi rhs : Nat) : Nat → Nat → Nat
+  | 0, acc => acc
+  | y + 1, acc =>
+    let lhs := (y * y + a1 * xi * y + a3 * y) % q
+    countYNat q a1 a3 xi rhs y (if lhs == rhs then acc + 1 else acc)
+
+private def countXYNat (q a1 a2 a3 a4 a6 : Nat) : Nat → Nat → Nat
+  | 0, acc => acc
+  | x + 1, acc =>
+    let rhs := (x * x * x + a2 * x * x + a4 * x + a6) % q
+    let c := countYNat q a1 a3 x rhs q 0
+    countXYNat q a1 a2 a3 a4 a6 x (acc + c)
+
 def affPointCount (w : WeierstrassModel) (q : Nat) : Nat :=
-  let qi : Int := q
-  let rng := List.range q
-  rng.foldl (fun acc x =>
-    let xi : Int := x
-    let rhs := (xi * xi * xi + w.a2 * xi * xi + w.a4 * xi + w.a6) % qi
-    let rhsP := (rhs + qi) % qi
-    acc + (rng.filter (fun y =>
-      let yi : Int := y
-      let lhs := (yi * yi + w.a1 * xi * yi + w.a3 * yi) % qi
-      (lhs + qi) % qi == rhsP)).length
-  ) 0
+  let a1N := modNat w.a1 q
+  let a2N := modNat w.a2 q
+  let a3N := modNat w.a3 q
+  let a4N := modNat w.a4 q
+  let a6N := modNat w.a6 q
+  countXYNat q a1N a2N a3N a4N a6N q 0
 
 /-- Frobenius trace computed directly from the Weierstrass equation. -/
 def apFromWeierstrass (w : WeierstrassModel) (q : Nat) : Int :=
