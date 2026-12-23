@@ -4,7 +4,7 @@ import BSDCert.CoreV2
 # Wave-11 Anomalous Ordinary 5-Gate Certificates (Pure Lean 4.36.0, Strict CoreV2)
 
 Zero Mathlib imports, zero `sorryAx`, zero `native_decide`, zero `_native.*`, zero `by_contra`.
-Imports placed strictly before `/-!` per Lean 4.36.0 Layer-1 gate.
+Imports placed strictly before the module docstring per Lean 4.36.0 Layer-1 gate.
 Computes and certifies the first 2 anomalous ordinary pairs (`anom = true`, `v_p(Reg_p) = 0`,
 `v_p(L_p^(2)) = 2`, calibrated `ratio_mod_p = 1` with `c_inf = 2` verified against `389a1@5`
 and `433a1@5` in PARI/GP 2.15.2):
