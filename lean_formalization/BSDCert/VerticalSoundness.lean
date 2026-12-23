@@ -128,41 +128,42 @@ theorem isPrimeNat_sound (n : Nat) (hp : isPrimeNat n = true) :
 -- ============================================================
 -- 2. Signed Integer Lift: `obstructedLocal_mod_int_sound`
 -- ============================================================
+private theorem nat_eq_of_cast_eq {a b : Nat} (h : (a : Int) = (b : Int)) : a = b :=
+  Int.ofNat.inj h
+  
+private theorem cast_emod' (a b : Nat) :
+    ((a % b : Nat) : Int) = (a : Int) % (b : Int) := rfl
 
-private theorem ofNat_emod' (a b : Nat) :
-    Int.ofNat (a % b) = Int.ofNat a % Int.ofNat b := rfl
+private theorem cast_add' (a b : Nat) :
+    ((a + b : Nat) : Int) = (a : Int) + (b : Int) := rfl
 
-private theorem ofNat_add' (a b : Nat) :
-    Int.ofNat (a + b) = Int.ofNat a + Int.ofNat b := rfl
-
-private theorem ofNat_mul' (a b : Nat) :
-    Int.ofNat (a * b) = Int.ofNat a * Int.ofNat b := rfl
+private theorem cast_mul' (a b : Nat) :
+    ((a * b : Nat) : Int) = (a : Int) * (b : Int) := rfl
 
 private theorem int_emod_toNat_nat (x : Int) (m : Nat) (hm : 0 < m) :
-    Int.ofNat (x % (m : Int)).toNat = x % (m : Int) := by
+    ((x % (m : Int)).toNat : Int) = x % (m : Int) := by
   have hm_ne : (m : Int) ≠ 0 := by omega
   exact Int.toNat_of_nonneg (Int.emod_nonneg x hm_ne)
 
 private theorem int_emod_toNat_dvd (z : Int) (p m : Nat) (hm : 0 < m) (hpm : p ∣ m) :
     (z % (m : Int)).toNat % p = (z % (p : Int)).toNat := by
-  have hcast : Int.ofNat ((z % (m : Int)).toNat % p) = Int.ofNat (z % (p : Int)).toNat := by
-    rw [ofNat_emod', int_emod_toNat_nat z m hm]
-    have hpm_i : (p : Int) ∣ (m : Int) := Int.ofNat_dvd.mpr hpm
-    rw [Int.emod_emod_of_dvd z hpm_i]
-    have hp_ne : (p : Int) ≠ 0 := by
-      intro hp0
-      have hp_nat : p = 0 := by omega
-      subst hp_nat
-      rcases hpm with ⟨k, hk⟩
-      simp at hk
-      omega
-    exact (Int.toNat_of_nonneg (Int.emod_nonneg z hp_ne)).symm
-  exact Int.ofNat.inj hcast
+  apply nat_eq_of_cast_eq
+  rw [cast_emod', int_emod_toNat_nat z m hm]
+  have hpm_i : (p : Int) ∣ (m : Int) := Int.ofNat_dvd.mpr hpm
+  rw [Int.emod_emod_of_dvd z hpm_i]
+  have hp_ne : (p : Int) ≠ 0 := by
+    intro hp0
+    have hp_nat : p = 0 := by omega
+    subst hp_nat
+    rcases hpm with ⟨k, hk⟩
+    simp at hk
+    omega
+  exact (Int.toNat_of_nonneg (Int.emod_nonneg z hp_ne)).symm
 
 private theorem int_modNat_eq_emod (x : Int) (m : Nat) (hm : 0 < m) :
-    Int.ofNat (modNat x m) = x % (m : Int) := by
+    ((modNat x m : Nat) : Int) = x % (m : Int) := by
   have hm_ne : (m : Int) ≠ 0 := by omega
-  have h1 : Int.ofNat (x % (m : Int)).toNat = x % (m : Int) :=
+  have h1 : ((x % (m : Int)).toNat : Int) = x % (m : Int) :=
     Int.toNat_of_nonneg (Int.emod_nonneg x hm_ne)
   simpa [modNat, Int.add_emod, Int.emod_self, Int.add_zero, Int.emod_emod] using h1
 
@@ -190,9 +191,9 @@ theorem obstructedLocal_mod_int_sound (s : ObsSpec)
   let wN := (w % (s.m : Int)).toNat
   let zN := (z % (s.m : Int)).toNat
   let tN := (t % (s.m : Int)).toNat
-  have hw_eq : Int.ofNat wN = w % (s.m : Int) := int_emod_toNat_nat w s.m hm_pos
-  have hz_eq : Int.ofNat zN = z % (s.m : Int) := int_emod_toNat_nat z s.m hm_pos
-  have ht_eq : Int.ofNat tN = t % (s.m : Int) := int_emod_toNat_nat t s.m hm_pos
+  have hw_eq : (wN : Int) = w % (s.m : Int) := int_emod_toNat_nat w s.m hm_pos
+  have hz_eq : (zN : Int) = z % (s.m : Int) := int_emod_toNat_nat z s.m hm_pos
+  have ht_eq : (tN : Int) = t % (s.m : Int) := int_emod_toNat_nat t s.m hm_pos
   have hprimN : ¬ (zN % s.p = 0 ∧ tN % s.p = 0) := by
     intro ⟨hz0, ht0⟩
     have hz_d := int_emod_toNat_dvd z s.p s.m hm_pos hpm
@@ -211,35 +212,35 @@ theorem obstructedLocal_mod_int_sound (s : ObsSpec)
     exact hprim ⟨hzp, htp⟩
   have hneq := obstructedLocal_mod_sound s hm_pos hp_pos hpm hobs wN zN tN hprimN
   apply hneq
-  apply Int.ofNat.inj
-  have hL : Int.ofNat (((wN % s.m) * (wN % s.m)) % s.m) = (w * w) % (s.m : Int) := by
-    rw [ofNat_emod', ofNat_mul', ofNat_emod', hw_eq, Int.emod_emod, ← Int.mul_emod]
-  have hz2 : Int.ofNat (((zN % s.m) * (zN % s.m)) % s.m) = (z * z) % (s.m : Int) := by
-    rw [ofNat_emod', ofNat_mul', ofNat_emod', hz_eq, Int.emod_emod, ← Int.mul_emod]
-  have ht2 : Int.ofNat (((tN % s.m) * (tN % s.m)) % s.m) = (t * t) % (s.m : Int) := by
-    rw [ofNat_emod', ofNat_mul', ofNat_emod', ht_eq, Int.emod_emod, ← Int.mul_emod]
-  have hz4 : Int.ofNat ((((zN % s.m) * (zN % s.m)) % s.m) * (((zN % s.m) * (zN % s.m)) % s.m) % s.m) =
+  apply nat_eq_of_cast_eq
+  have hL : ((((wN % s.m) * (wN % s.m)) % s.m : Nat) : Int) = (w * w) % (s.m : Int) := by
+    rw [cast_emod', cast_mul', cast_emod', hw_eq, Int.emod_emod, ← Int.mul_emod]
+  have hz2 : ((((zN % s.m) * (zN % s.m)) % s.m : Nat) : Int) = (z * z) % (s.m : Int) := by
+    rw [cast_emod', cast_mul', cast_emod', hz_eq, Int.emod_emod, ← Int.mul_emod]
+  have ht2 : ((((tN % s.m) * (tN % s.m)) % s.m : Nat) : Int) = (t * t) % (s.m : Int) := by
+    rw [cast_emod', cast_mul', cast_emod', ht_eq, Int.emod_emod, ← Int.mul_emod]
+  have hz4 : (((((zN % s.m) * (zN % s.m)) % s.m) * (((zN % s.m) * (zN % s.m)) % s.m) % s.m : Nat) : Int) =
       ((z * z) * (z * z)) % (s.m : Int) := by
-    rw [ofNat_emod', ofNat_mul', hz2, ← Int.mul_emod]
-  have ht4 : Int.ofNat ((((tN % s.m) * (tN % s.m)) % s.m) * (((tN % s.m) * (tN % s.m)) % s.m) % s.m) =
+    rw [cast_emod', cast_mul', hz2, ← Int.mul_emod]
+  have ht4 : (((((tN % s.m) * (tN % s.m)) % s.m) * (((tN % s.m) * (tN % s.m)) % s.m) % s.m : Nat) : Int) =
       ((t * t) * (t * t)) % (s.m : Int) := by
-    rw [ofNat_emod', ofNat_mul', ht2, ← Int.mul_emod]
+    rw [cast_emod', cast_mul', ht2, ← Int.mul_emod]
   rw [hL, heq]
-  simp only [ofNat_emod', ofNat_add', ofNat_mul',
+  simp only [cast_emod', cast_add', cast_mul',
              int_modNat_eq_emod s.d s.m hm_pos,
              int_modNat_eq_emod s.a s.m hm_pos,
              int_modNat_eq_emod s.c s.m hm_pos,
              hz2, ht2, hz4, ht4]
   have ht_d : (s.d % (s.m : Int) * (((z * z) * (z * z)) % (s.m : Int))) % (s.m : Int) =
       (s.d * (z * z) * (z * z)) % (s.m : Int) := by
-    rw [Int.mul_assoc]
+    rw [Int.mul_assoc s.d (z * z) (z * z)]
     exact mul_mod_congr (Int.emod_emod _ _) (Int.emod_emod _ _)
   have ht_a : (s.a % (s.m : Int) * ((z * z) % (s.m : Int)) * ((t * t) % (s.m : Int))) % (s.m : Int) =
       (s.a * (z * z) * (t * t)) % (s.m : Int) :=
     mul_mod_congr (mul_mod_congr (Int.emod_emod _ _) (Int.emod_emod _ _)) (Int.emod_emod _ _)
   have ht_c : (s.c % (s.m : Int) * (((t * t) * (t * t)) % (s.m : Int))) % (s.m : Int) =
       (s.c * (t * t) * (t * t)) % (s.m : Int) := by
-    rw [Int.mul_assoc]
+    rw [Int.mul_assoc s.c (t * t) (t * t)]
     exact mul_mod_congr (Int.emod_emod _ _) (Int.emod_emod _ _)
   exact (add_mod_congr (add_mod_congr ht_d ht_a) ht_c).symm
 
