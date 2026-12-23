@@ -48,6 +48,7 @@ import BSDCert.Wave12Batch
 import BSDCert.Wave13Batch
 import BSDCert.Wave14Batch
 import BSDCert.Wave15Batch
+import BSDCert.Wave16Batch
 import BSDCert.StrictUpgradeV2
 import BSDRank2.TwoIsogeny20Soundness
 import BSDRank2.TwoIsogenyWave8Soundness
@@ -262,3 +263,5 @@ import BSDRank2.BirchFrickeMTTCAP
 #print axioms BSDCertWave14.wave14_verified
 #print axioms BSDCertWave15.wave15_count
 #print axioms BSDCertWave15.wave15_verified
+#print axioms BSDCertWave16.wave16_count
+#print axioms BSDCertWave16.wave16_verified
