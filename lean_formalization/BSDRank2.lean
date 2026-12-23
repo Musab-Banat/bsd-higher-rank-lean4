@@ -43,6 +43,10 @@ import BSDRank2.TwoIsogenyDescent20Curves
 import BSDRank2.TwoIsogenyDescent16Curves
 import BSDRank2.TwoIsogenyDescentWave8_4Curves
 import BSDRank2.TwoIsogenySoundness
+import BSDCert.Wave11AnomBatch
+import BSDCert.StrictUpgradeV2
+import BSDRank2.TwoIsogeny20Soundness
+import BSDRank2.TwoIsogenyWave8Soundness
 import BSDCert.Audit
 import BSDRank2.HigherRankStrongBSDCAP
 import BSDRank2.BirchFrickeMTTCAP
@@ -235,3 +239,14 @@ import BSDRank2.BirchFrickeMTTCAP
 #print axioms TwoIsogenyDescentWave8.all_32_obstructions_verified
 #print axioms TwoIsogenySoundness.obstructedLocal_arch_sound
 #print axioms TwoIsogenySoundness.obstructedLocal_mod_sound
+#print axioms TwoIsogenyWave8Soundness.wave8_all_32_valid_spec
+#print axioms TwoIsogenyWave8Soundness.wave8_all_32_semantically_sound
+#print axioms TwoIsogeny20Soundness.obstructedLocal20_arch_sound
+#print axioms TwoIsogeny20Soundness.obstructedLocal20_mod_sound
+#print axioms TwoIsogeny20Soundness.curves20_all_134_valid_spec
+#print axioms TwoIsogeny20Soundness.curves20_all_134_semantically_sound
+#print axioms BSDCertStrictV2.all_323_extra_v2_verified
+#print axioms BSDCertStrictV2.all_323_strict_verified
+#print axioms BSDCertStrictV2.total_327_strict_certs_count
+#print axioms BSDCertWave11.wave11_anom_count
+#print axioms BSDCertWave11.wave11_anom_verified
