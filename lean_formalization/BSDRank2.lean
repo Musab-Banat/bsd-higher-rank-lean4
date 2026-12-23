@@ -50,6 +50,7 @@ import BSDCert.Wave14Batch
 import BSDCert.Wave15Batch
 import BSDCert.Wave16Batch
 import BSDCert.Wave17Batch
+import BSDCert.VerticalSoundness
 import BSDCert.StrictUpgradeV2
 import BSDRank2.TwoIsogeny20Soundness
 import BSDRank2.TwoIsogenyWave8Soundness
@@ -268,3 +269,9 @@ import BSDRank2.BirchFrickeMTTCAP
 #print axioms BSDCertWave16.wave16_verified
 #print axioms BSDCertWave17.wave17_count
 #print axioms BSDCertWave17.wave17_verified
+#print axioms BSDCertVertical.isPrimeNat_sound
+#print axioms BSDCertVertical.obstructedLocal_mod_int_sound
+#print axioms BSDCertVertical.weierstrass_disc_nonzero_mod
+#print axioms BSDCertVertical.ap_provenance_sound
+#print axioms BSDCertVertical.singular_counterexample_rejected
+#print axioms BSDCertVertical.wave8_wave11_ap_provenance_verified
