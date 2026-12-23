@@ -5,7 +5,7 @@ import BSDRank2.TwoIsogenySoundness
 # Wave-10 Unified Semantic Soundness for All 32 Wave-8 2-Isogeny Obstructions (Pure Lean 4.36.0)
 
 Zero Mathlib imports, zero `sorryAx`, zero `native_decide`, zero `_native.*`, zero `by_contra`.
-Imports placed strictly before `/-!` per Lean 4.36.0 Layer-1 gate.
+Imports placed strictly before the module docstring per Lean 4.36.0 Layer-1 gate.
 Closes the final hypothesis gap by kernel-verifying `s.m = 0 ∨ (0 < s.p ∧ s.p ∣ s.m)`
 for all 32 entries of `TwoIsogenyDescentWave8.allObstructions`, and composing it with
 `TwoIsogenySoundness.obstructedLocal_arch_sound` / `obstructedLocal_mod_sound`.
