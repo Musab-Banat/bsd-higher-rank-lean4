@@ -6,7 +6,7 @@ import BSDCert.Audit
 # Strict CoreV2 Guard Upgrade Across All 323 Legacy Certificates (+ 4 TamPole = 327)
 
 Zero Mathlib imports, zero `sorryAx`, zero `native_decide`, zero `_native.*`, zero `by_contra`.
-Imports placed strictly before `/-!` per Lean 4.36.0 Layer-1 gate.
+Imports placed strictly before the module docstring per Lean 4.36.0 Layer-1 gate.
 Upgrades all 323 legacy certificates in `BSDCert.Batch01..20` to satisfy the three strict
 `BSDCertCoreV2` guards (odd-step `isPrimeNat`, Hasse bounds `ap² ≤ 4p` / `al_i² ≤ 4l_i`,
 and coprimality `N % p ≠ 0`, `N % l_i ≠ 0`, `l_i ≠ p`) without duplicating certificate data.
