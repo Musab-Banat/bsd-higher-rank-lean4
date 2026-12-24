@@ -4,11 +4,11 @@
 
 ## 1. Latest Verified CI Baseline
 - **Repository:** `Musab-Banat/bsd-higher-rank-lean4` (`main`)
-- **Verified Commit:** `da07705` (`Wave 18`)
-- **GitHub Actions Run:** `CI #110` (`#51387560741`) — **SUCCESS (GREEN, `3m 39s`)**
+- **Verified Commit:** `a8a36b0` (`Wave 19`)
+- **GitHub Actions Run:** `CI #118` — **SUCCESS (GREEN)**
 - **Toolchain:** `leanprover/lean4:v4.36.0`
-- **Verified Counts:** **`366` unique `CI-VERIFIED` 5-gate certificates** + **`166/166` semantically sound 2-isogeny spaces** + **`6/6` vertical soundness bridges (`BSDCertVertical`)** (`0` orphan `.lean` files).
-- **Axiom Enforcement:** Strict allowlist `{propext, Classical.choice, Quot.sound}` on `BSDRank2.lean` (`207` `#print axioms` verified at `CI #110`) and `BSDCert/Audit.lean` (`46` `#print axioms`), plus explicit 23-axiom `BSD2_TIER3_AXIOMS` allowlist + forbidden-construct grep guard on `Audit.lean` via `scripts/audit_axioms.py` (`0 sorryAx`, `0 native_decide`, `0 _native.*`, `0 ofReduceBool`, `0 trustCompiler`).
+- **Verified Counts:** **`366` unique `CI-VERIFIED` 5-gate certificates** + **`166/166` semantically sound 2-isogeny spaces** + **`6/6` vertical soundness bridges (`BSDCertVertical`)** + **`100` unique Weierstrass `ap` provenance tuples** (`89 + 16 - 5` overlapping; `0` orphan `.lean` files).
+- **Axiom Enforcement:** Strict allowlist `{propext, Classical.choice, Quot.sound}` on `BSDRank2.lean` (`216` `#print axioms` verified at `CI #118`, `217` staged with `cInfFromDisc_sound`) and `BSDCert/Audit.lean` (`46` `#print axioms`), plus explicit 23-axiom `BSD2_TIER3_AXIOMS` allowlist + forbidden-construct grep guard on `Audit.lean` via `scripts/audit_axioms.py` (`0 sorryAx`, `0 native_decide`, `0 _native.*`, `0 ofReduceBool`, `0 trustCompiler`).
 
 ## 2. Verified Lemma Registry (Reusable Bricks)
 
@@ -39,6 +39,8 @@
 | `BSD2.section6_axioms_consistent` & `section6_axioms_independent_of_shaFinite` | Tier 3 | Explicit interface (`23` `BSD2.*` axioms) | `CI-VERIFIED` (`CI #103`, `2bede68`) | Non-circularity & independence of Tier-3 external inputs |
 | `OpenConjecture.lean` (`BSD2.sha389_finite`) | Tier 4 | Isolated `sorry` | Isolated | Intentionally excluded from `Audit.lean`; marks open conjecture boundary |
 | `BSDCertVertical` (`isPrimeNat_sound`, `obstructedLocal_mod_int_sound`, `weierstrass_disc_nonzero_mod`, `ap_provenance_sound`, `singular_counterexample_rejected`, `wave8_wave11_ap_provenance_verified`) | Tier 1 | `{propext, Classical.choice, Quot.sound}` | `CI-VERIFIED` (`CI #110`, `da07705`) | Closes 3 vertical soundness bridges: `isPrimeNat` soundness, `Int` lift of `obstructedLocal_mod_sound`, and minimal Weierstrass `ap` provenance guarded by `disc ≢ 0 (mod q)` |
+| `BSDCertStatements` (`tateDisc`, `cInfFromDisc`, `cInfFromDisc_sound`, `StrongBSDLeadingCoeffHolds`, `CertV2ProvenanceValid`, `certV2_provenance_implies_prime_good_red`, `strong_bsd_provenance_rejects_singular`, `strong_bsd_provenance_non_vacuous`) | Tier 1 (Layer-3 spec) | `{propext, Classical.choice, Quot.sound}` | `UNCOMPILED` (Wave-20 upgrade on `CI #118`; pending CI) | Separates Strong BSD target from proof batches; adds Tate discriminant, `c∞ = 2 ↔ Δ(E) > 0`, and `l3/al3` Gate-2 provenance |
+| `BSDCertProvWave12_17` (`provBatch1..4_verified`, `wave12_17_provenance_count`, `wave12_17_all_89_ap_provenance_verified`) | Tier 2 | `{propext, Classical.choice, Quot.sound}` | `CI-VERIFIED` (`CI #118`, `a8a36b0`; docstring corrected in Wave 20) | 89 tuples across 24 non-CM rank-2 curves; **100 unique tuples** total when combined with Wave 8/11 (16 tuples, 5 overlapping) |
 
 ## 3. Rejected Dead-Ends & Red-Team Obstructions (Do Not Repeat)
 - **`[DEAD-END | Docstring-Before-Import]`:** Placing `/-! ... -/` module docstrings **before** `import` lines fails Lean `4.36.0` header parsing (`CI #72`). **Fix:** always place all `import` lines at the very top of every `.lean` file (`906f717`, `CI #73 GREEN`).
@@ -53,3 +55,5 @@
 - **`[DEAD-END | SlowTrialDiv-Decide]`:** Using `+1` trial division in `isPrimeNat` wastes kernel reduction steps; namespace `BSDCertV2` collides with `BSDCertificatesV2.lean`. **Fix:** `BSDCertCoreV2` + odd-step `+2` `isPrimeOddAux` (`CI #73 GREEN`).
 - **`[DEAD-END | Orphan-Lean-Files]` & `[DEAD-END | Blacklist-Grep-Only]` & `[DEAD-END | Stale-Manifest-CI66]`:** Resolved via 0-orphan Layer-1 gate, strict `scripts/audit_axioms.py`, and synced `MANIFEST.sha256` (`CI #67`–`#110 GREEN`).
 - **`[DEAD-END | Int.ofNat-vs-Nat.cast-Rewrite-CI108]`:** Mixing `Int.ofNat` and `Nat.cast` (`↑n`) in syntactic `rw` steps fails Lean `4.36.0` pattern matching (`CI #108`, `efb7ea1`), and unparameterized `rw [Int.mul_assoc]` reassociates inner squares `(z * z) * (z * z)` before outer products. **Fix:** unify casts via `nat_eq_of_cast_eq`/`cast_emod'`/`cast_mul'` and pass explicit arguments `Int.mul_assoc s.d (z * z) (z * z)` (`e412826`, `CI #110 GREEN`).
+- **`[DEAD-END | Missing-l3-al3-Provenance-CI118]`:** Checking only `(p, l1, l2)` in `CertV2ProvenanceValid` leaves Gate 2's `(l3, al3)` unguarded. **Fix:** enforce `checkApProvenance w c.l3 c.al3 = true` and derive `cInf` from `tateDisc (a1..a6)` in Wave 20 (`6828f97`).
+- **`[DEAD-END | DoubleCount-105-vs-100-Tuples]`:** Summing Wave 12–17 (`89`) and Wave 8/11 (`16`) double-counts 5 overlapping tuples (`m446d1@3,5`, `m709a1@3`, `m997c1@3,5`). **Fix:** report **`100` unique tuples** (`66caea8`).
