@@ -51,6 +51,8 @@ import BSDCert.Wave15Batch
 import BSDCert.Wave16Batch
 import BSDCert.Wave17Batch
 import BSDCert.VerticalSoundness
+import BSDCert.StrongBSDStatements
+import BSDCert.WeierstrassProvenanceWave12_17
 import BSDCert.StrictUpgradeV2
 import BSDRank2.TwoIsogeny20Soundness
 import BSDRank2.TwoIsogenyWave8Soundness
@@ -275,3 +277,12 @@ import BSDRank2.BirchFrickeMTTCAP
 #print axioms BSDCertVertical.ap_provenance_sound
 #print axioms BSDCertVertical.singular_counterexample_rejected
 #print axioms BSDCertVertical.wave8_wave11_ap_provenance_verified
+#print axioms BSDCertStatements.certV2_provenance_implies_prime_good_red
+#print axioms BSDCertStatements.strong_bsd_provenance_rejects_singular
+#print axioms BSDCertStatements.strong_bsd_provenance_non_vacuous
+#print axioms BSDCertProvWave12_17.provBatch1_verified
+#print axioms BSDCertProvWave12_17.provBatch2_verified
+#print axioms BSDCertProvWave12_17.provBatch3_verified
+#print axioms BSDCertProvWave12_17.provBatch4_verified
+#print axioms BSDCertProvWave12_17.wave12_17_provenance_count
+#print axioms BSDCertProvWave12_17.wave12_17_all_89_ap_provenance_verified
