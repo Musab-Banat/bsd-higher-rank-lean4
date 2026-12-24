@@ -5,17 +5,18 @@ import BSDCert.VerticalSoundness
 # Layer-3 Separated Target Statements for Strong BSD (Pure Lean 4.36.0)
 
 Zero Mathlib imports, zero `sorryAx`, zero `native_decide`, zero `_native.*`, zero `by_contra`.
-Following the Layer-3 Formal Statement Review gate (`2026-12-24`):
+Following the Layer-3 Formal Statement Review gate (`2026-12-24`) and Red-Team audit
+of `CI #118` (`main@a8a36b0`):
   1. Separates target Strong BSD specifications and anti-vacuity guards from proof batches.
-  2. Explicitly distinguishes **Strong BSD** (leading coefficient formula, `Sha[p^∞]`,
-     non-CM `r ≥ 2` over `ℚ`) from **Weak BSD** (rank equality only, `ord_{s=1} L(E,s) = r`).
-  3. Explicitly requires `cInf` (`1` or `2`) to appear in the leading-coefficient relation
-     (closing the unused-field observation from our Layer-3 audit of `StrongArchimedeanBSDCAP.lean`).
-  4. Ties `CertV2` directly to `WeierstrassModel` provenance (`isPrimeNat_sound` +
-     `disc ≢ 0 (mod q)` + `apFromWeierstrass`) for all three primes `p`, `l1`, `l2`.
+  2. Explicitly computes Tate's discriminant `tateDisc w` from `(a1, a2, a3, a4, a6)`
+     instead of trusting `w.disc` manually, and binds `cInf = cInfFromDisc w`
+     (`c∞ = 2 ↔ tateDisc w > 0`).
+  3. Upgrades `CertV2ProvenanceValid` to verify ALL FOUR primes `(p, l1, l2, l3)` and
+     `(ap, al1, al2, al3)` required by Gate 2 (closing the `l3/al3` omission).
+  4. Rejects unanchored dummy specs and singular models (`y² = x³ mod 5`).
 
 Honesty Gate: «لم أثبت المسألة» — Strong BSD over `ℚ` for non-CM `r ≥ 2` remains open.
-STATUS: UNCOMPILED (Layer-1 + Layer-3 audited; awaiting Wave-19 CI)
+STATUS: UNCOMPILED (Layer-1 + Layer-3 audited; awaiting Wave-20 CI)
 -/
 
 namespace BSDCertStatements
@@ -23,9 +24,33 @@ namespace BSDCertStatements
 open BSDCertCoreV2
 open BSDCertVertical
 
+/-- Exact Tate discriminant `Δ(E)` computed directly from Weierstrass coefficients
+    `(a1, a2, a3, a4, a6)` over `ℤ` (never trusting `w.disc` manually). -/
+def tateDisc (w : WeierstrassModel) : Int :=
+  let b2 := w.a1 * w.a1 + 4 * w.a2
+  let b4 := 2 * w.a4 + w.a1 * w.a3
+  let b6 := w.a3 * w.a3 + 4 * w.a6
+  let b8 := w.a1 * w.a1 * w.a6 + 4 * w.a2 * w.a6 - w.a1 * w.a3 * w.a4 +
+            w.a2 * w.a3 * w.a3 - w.a4 * w.a4
+  -b2 * b2 * b8 - 8 * b4 * b4 * b4 - 27 * b6 * b6 + 9 * b2 * b4 * b6
+
+/-- Number of real connected components `c∞ ∈ {1, 2}` derived strictly from the sign
+    of Tate's discriminant: `c∞ = 2 ↔ Δ(E) > 0`. -/
+def cInfFromDisc (w : WeierstrassModel) : Nat :=
+  if 0 < tateDisc w then 2 else 1
+
+theorem cInfFromDisc_sound (w : WeierstrassModel) :
+    (cInfFromDisc w = 1 ∨ cInfFromDisc w = 2) ∧
+    (cInfFromDisc w = 2 ↔ 0 < tateDisc w) := by
+  unfold cInfFromDisc
+  split
+  · rename_i hpos
+    exact ⟨Or.inr rfl, ⟨fun _ => hpos, fun _ => rfl⟩⟩
+  · rename_i hnpos
+    exact ⟨Or.inl rfl, ⟨fun h => by cases h, fun h => False.elim (hnpos h)⟩⟩
+
 /-- Explicit mathematical signature separating **Strong BSD** (leading coefficient formula)
-    from Weak BSD (which asserts only `ord_{s=1} L(E,s) = r` and leaves `shaOrder`
-    and the leading coefficient undetermined).
+    from Weak BSD (which asserts only `ord_{s=1} L(E,s) = r`).
     All quantities are exact rational-scaled positive integers:
       `lrNum * tors^2 * scaleDen = shaOrder * omegaReal * cInf * regNum * tamProd * lrDen`. -/
 structure StrongBSDLeadingCoeffSpec where
@@ -44,14 +69,17 @@ structure StrongBSDLeadingCoeffSpec where
   scaleDen   : Nat
   deriving Repr, DecidableEq
 
-/-- Non-degenerate Strong BSD target predicate for non-CM higher-rank (`r ≥ 2`) curves:
-    explicitly binds `cInf ∈ {1, 2}` into the leading-coefficient identity and enforces
-    strict positivity of every factor so the statement cannot hold vacuously. -/
-def StrongBSDLeadingCoeffHolds (S : StrongBSDLeadingCoeffSpec) : Prop :=
+/-- Non-degenerate Strong BSD target predicate anchored to a concrete minimal
+    Weierstrass model `w`: requires nonsingular `tateDisc w ≠ 0`, `tateDisc w = w.disc`,
+    and binds `S.cInf = cInfFromDisc w` (`c∞ = 2 ↔ Δ(E) > 0`), preventing dummy `1 = 1`
+    unanchored instances. -/
+def StrongBSDLeadingCoeffHolds (w : WeierstrassModel) (S : StrongBSDLeadingCoeffSpec) : Prop :=
   S.isNonCM = true ∧
   2 ≤ S.rank ∧
   0 < S.conductor ∧
-  (S.cInf = 1 ∨ S.cInf = 2) ∧
+  tateDisc w ≠ 0 ∧
+  tateDisc w = w.disc ∧
+  S.cInf = cInfFromDisc w ∧
   0 < S.tors ∧
   0 < S.tamProd ∧
   0 < S.shaOrder ∧
@@ -62,50 +90,60 @@ def StrongBSDLeadingCoeffHolds (S : StrongBSDLeadingCoeffSpec) : Prop :=
   S.lrNum * (S.tors * S.tors) * S.scaleDen =
     S.shaOrder * S.omegaReal * S.cInf * S.regNum * S.tamProd * S.lrDen
 
-/-- Full vertical provenance specification tying a `CertV2` certificate directly to its
-    minimal `WeierstrassModel`: enforces all 5 gates in `checkCertV2` AND verifies
-    primality, good reduction (`disc ≢ 0 mod q`), and exact Frobenius trace from the
-    Weierstrass equation for all three primes `p`, `l1`, `l2`. -/
+/-- Full vertical provenance specification tying a `FiveGateCertV2` certificate directly
+    to its minimal `WeierstrassModel`: enforces `tateDisc w = w.disc`, all 5 gates in
+    `checkCertV2`, AND primality, good reduction (`disc ≢ 0 mod q`), and exact Frobenius
+    traces from `w` for **all four primes `p`, `l1`, `l2`, `l3`** (closing `l3/al3` gap). -/
 def CertV2ProvenanceValid (w : WeierstrassModel) (c : FiveGateCertV2) : Prop :=
+  tateDisc w = w.disc ∧
   checkCertV2 c = true ∧
   checkApProvenance w c.p c.ap = true ∧
   checkApProvenance w c.l1 c.al1 = true ∧
-  checkApProvenance w c.l2 c.al2 = true
+  checkApProvenance w c.l2 c.al2 = true ∧
+  checkApProvenance w c.l3 c.al3 = true
 
 /-- **Layer-3 Soundness Bridge:** Any certificate satisfying `CertV2ProvenanceValid w c`
-    automatically has genuinely prime `p`, `l1`, `l2` (via `isPrimeNat_sound`),
-    good reduction (`disc ≢ 0 mod q`) at all three primes, and kernel-certified
-    Frobenius traces `ap`, `al1`, `al2` computed directly from `w`. -/
+    has verified Tate discriminant `tateDisc w = w.disc`, genuinely prime `p, l1, l2, l3`,
+    good reduction (`disc ≢ 0 mod q`) at all four primes, and kernel-certified Frobenius
+    traces `ap, al1, al2, al3` computed directly from `w`. -/
 theorem certV2_provenance_implies_prime_good_red (w : WeierstrassModel) (c : FiveGateCertV2)
     (h : CertV2ProvenanceValid w c) :
+    tateDisc w = w.disc ∧
     (2 ≤ c.p ∧ ∀ d, 2 ≤ d → d < c.p → ¬ (d ∣ c.p)) ∧
     (2 ≤ c.l1 ∧ ∀ d, 2 ≤ d → d < c.l1 → ¬ (d ∣ c.l1)) ∧
     (2 ≤ c.l2 ∧ ∀ d, 2 ≤ d → d < c.l2 → ¬ (d ∣ c.l2)) ∧
+    (2 ≤ c.l3 ∧ ∀ d, 2 ≤ d → d < c.l3 → ¬ (d ∣ c.l3)) ∧
     ((w.disc % (c.p : Int) + (c.p : Int)) % (c.p : Int) ≠ 0) ∧
     ((w.disc % (c.l1 : Int) + (c.l1 : Int)) % (c.l1 : Int) ≠ 0) ∧
     ((w.disc % (c.l2 : Int) + (c.l2 : Int)) % (c.l2 : Int) ≠ 0) ∧
+    ((w.disc % (c.l3 : Int) + (c.l3 : Int)) % (c.l3 : Int) ≠ 0) ∧
     apFromWeierstrass w c.p = c.ap ∧
     apFromWeierstrass w c.l1 = c.al1 ∧
-    apFromWeierstrass w c.l2 = c.al2 := by
-  rcases h with ⟨_, hp, hl1, hl2⟩
+    apFromWeierstrass w c.l2 = c.al2 ∧
+    apFromWeierstrass w c.l3 = c.al3 := by
+  rcases h with ⟨htd, _, hp, hl1, hl2, hl3⟩
   have hdp := weierstrass_disc_nonzero_mod w c.p c.ap hp
   have hdl1 := weierstrass_disc_nonzero_mod w c.l1 c.al1 hl1
   have hdl2 := weierstrass_disc_nonzero_mod w c.l2 c.al2 hl2
+  have hdl3 := weierstrass_disc_nonzero_mod w c.l3 c.al3 hl3
   have hap := ap_provenance_sound w c.p c.ap hp
   have hal1 := ap_provenance_sound w c.l1 c.al1 hl1
   have hal2 := ap_provenance_sound w c.l2 c.al2 hl2
-  exact ⟨isPrimeNat_sound c.p hdp.1,
+  have hal3 := ap_provenance_sound w c.l3 c.al3 hl3
+  exact ⟨htd,
+         isPrimeNat_sound c.p hdp.1,
          isPrimeNat_sound c.l1 hdl1.1,
          isPrimeNat_sound c.l2 hdl2.1,
-         hdp.2, hdl1.2, hdl2.2,
-         hap.2, hal1.2, hal2.2⟩
+         isPrimeNat_sound c.l3 hdl3.1,
+         hdp.2, hdl1.2, hdl2.2, hdl3.2,
+         hap.2, hal1.2, hal2.2, hal3.2⟩
 
 /-- **Layer-3 Anti-Vacuity Negative Guard:** Pairing any certificate having `p = 5`
     with the singular cuspidal model `y² = x³` (`disc = 0`) is provably rejected. -/
 theorem strong_bsd_provenance_rejects_singular (c : FiveGateCertV2) (hp5 : c.p = 5) (hap0 : c.ap = 0) :
     ¬ CertV2ProvenanceValid singularCuspidal c := by
   intro h
-  have hcheck := h.2.1
+  have hcheck := h.2.2.1
   rw [hp5, hap0] at hcheck
   have hrej := singular_counterexample_rejected.2
   rw [hrej] at hcheck
@@ -120,8 +158,9 @@ def witness446d1_p17 : FiveGateCertV2 :=
 
 theorem strong_bsd_provenance_non_vacuous :
     CertV2ProvenanceValid m446d1 witness446d1_p17 := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> decide
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide
 
+#print axioms cInfFromDisc_sound
 #print axioms certV2_provenance_implies_prime_good_red
 #print axioms strong_bsd_provenance_rejects_singular
 #print axioms strong_bsd_provenance_non_vacuous
