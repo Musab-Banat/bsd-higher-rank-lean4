@@ -11,7 +11,7 @@ Extends the `BSDCertVertical.checkApProvenance` bridge (`isPrimeNat q` ∧ `disc
 primes up to `p = 43`).
 
 Combined with `BSDCertVertical.wave8_wave11_ap_provenance_verified` (16 tuples), this brings
-kernel-certified Weierstrass Frobenius trace provenance to **105 tuples** (`0` `ap` oracle).
+kernel-certified Weierstrass Frobenius trace provenance to **100 unique tuples** (`89 + 16 - 5` overlapping: `m446d1@3,5`, `m709a1@3`, `m997c1@3,5`; `0` `ap` oracle).
 STATUS: UNCOMPILED (Layer-1 + Layer-3 audited; awaiting Wave-19 CI)
 -/
 
