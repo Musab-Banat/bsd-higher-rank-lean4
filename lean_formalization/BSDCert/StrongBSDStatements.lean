@@ -66,7 +66,7 @@ def StrongBSDLeadingCoeffHolds (S : StrongBSDLeadingCoeffSpec) : Prop :=
     minimal `WeierstrassModel`: enforces all 5 gates in `checkCertV2` AND verifies
     primality, good reduction (`disc ≢ 0 mod q`), and exact Frobenius trace from the
     Weierstrass equation for all three primes `p`, `l1`, `l2`. -/
-def CertV2ProvenanceValid (w : WeierstrassModel) (c : CertV2) : Prop :=
+def CertV2ProvenanceValid (w : WeierstrassModel) (c : FiveGateCertV2) : Prop :=
   checkCertV2 c = true ∧
   checkApProvenance w c.p c.ap = true ∧
   checkApProvenance w c.l1 c.al1 = true ∧
@@ -76,7 +76,7 @@ def CertV2ProvenanceValid (w : WeierstrassModel) (c : CertV2) : Prop :=
     automatically has genuinely prime `p`, `l1`, `l2` (via `isPrimeNat_sound`),
     good reduction (`disc ≢ 0 mod q`) at all three primes, and kernel-certified
     Frobenius traces `ap`, `al1`, `al2` computed directly from `w`. -/
-theorem certV2_provenance_implies_prime_good_red (w : WeierstrassModel) (c : CertV2)
+theorem certV2_provenance_implies_prime_good_red (w : WeierstrassModel) (c : FiveGateCertV2)
     (h : CertV2ProvenanceValid w c) :
     (2 ≤ c.p ∧ ∀ d, 2 ≤ d → d < c.p → ¬ (d ∣ c.p)) ∧
     (2 ≤ c.l1 ∧ ∀ d, 2 ≤ d → d < c.l1 → ¬ (d ∣ c.l1)) ∧
@@ -102,7 +102,7 @@ theorem certV2_provenance_implies_prime_good_red (w : WeierstrassModel) (c : Cer
 
 /-- **Layer-3 Anti-Vacuity Negative Guard:** Pairing any certificate having `p = 5`
     with the singular cuspidal model `y² = x³` (`disc = 0`) is provably rejected. -/
-theorem strong_bsd_provenance_rejects_singular (c : CertV2) (hp5 : c.p = 5) (hap0 : c.ap = 0) :
+theorem strong_bsd_provenance_rejects_singular (c : FiveGateCertV2) (hp5 : c.p = 5) (hap0 : c.ap = 0) :
     ¬ CertV2ProvenanceValid singularCuspidal c := by
   intro h
   have hcheck := h.2.1
@@ -113,7 +113,7 @@ theorem strong_bsd_provenance_rejects_singular (c : CertV2) (hp5 : c.p = 5) (hap
 
 /-- **Layer-3 Anti-Vacuity Positive Guard:** Witness that `CertV2ProvenanceValid`
     is non-vacuously satisfiable on a genuine non-CM rank-2 curve (`446d1@17`). -/
-def witness446d1_p17 : CertV2 :=
+def witness446d1_p17 : FiveGateCertV2 :=
   { label := "446d1", N := 446, rank := 2, p := 17, ap := 1, tam := 2, tors := 1, isom := 1,
     l1 := 3, al1 := -3, l2 := 5, al2 := -4, l3 := 3, al3 := -3,
     satDet := 10, vLp := 2, vReg := 0, ratioMod := 1, anom := true }
