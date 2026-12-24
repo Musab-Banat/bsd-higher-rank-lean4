@@ -277,6 +277,7 @@ import BSDRank2.BirchFrickeMTTCAP
 #print axioms BSDCertVertical.ap_provenance_sound
 #print axioms BSDCertVertical.singular_counterexample_rejected
 #print axioms BSDCertVertical.wave8_wave11_ap_provenance_verified
+#print axioms BSDCertStatements.cInfFromDisc_sound
 #print axioms BSDCertStatements.certV2_provenance_implies_prime_good_red
 #print axioms BSDCertStatements.strong_bsd_provenance_rejects_singular
 #print axioms BSDCertStatements.strong_bsd_provenance_non_vacuous
