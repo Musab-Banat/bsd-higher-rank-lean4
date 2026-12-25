@@ -4,11 +4,11 @@
 
 ## 1. Latest Verified CI Baseline
 - **Repository:** `Musab-Banat/bsd-higher-rank-lean4` (`main`)
-- **Verified Commit:** `dae3cbf` (`Wave 28`)
-- **GitHub Actions Run:** `CI #153` (`#51764855292`) — **SUCCESS (GREEN, `2m 43s`)**
+- **Verified Commit:** `b8f4b97` (`Wave 30c`)
+- **GitHub Actions Run:** `CI #166` (`#51793626672`) — **SUCCESS (GREEN)**
 - **Toolchain:** `leanprover/lean4:v4.36.0`
-- **Verified Counts:** **`366` unique `CI-VERIFIED` 5-gate certificates** + **`166/166` semantically sound 2-isogeny spaces** + **`6/6` vertical soundness bridges (`BSDCertVertical`)** + **`100` unique Weierstrass `ap` provenance tuples** (`89 + 16 - 5` overlapping; `0` orphan `.lean` files).
-- **Axiom Enforcement:** Strict allowlist `{propext, Classical.choice, Quot.sound}` on `BSDRank2.lean` (`220` `#print axioms` verified at `CI #153`, incl. `checkCertV2_implies_anomalous_euler_bound`, `0` violations) and `BSDCert/Audit.lean` (`46` `#print axioms`), plus explicit 23-axiom `BSD2_TIER3_AXIOMS` allowlist + forbidden-construct grep guard on `Audit.lean` via `scripts/audit_axioms.py` (`0 sorryAx`, `0 native_decide`, `0 _native.*`, `0 ofReduceBool`, `0 trustCompiler`).
+- **Verified Counts:** **`366` unique `CI-VERIFIED` 5-gate certificates** + **`166/166` semantically sound 2-isogeny spaces** + **`7/7` vertical soundness theorems (incl. `short_weierstrass_good_red_nonsingular`) (`BSDCertVertical`)** + **`100` unique Weierstrass `ap` provenance tuples** (`89 + 16 - 5` overlapping; `0` orphan `.lean` files).
+- **Axiom Enforcement:** Strict allowlist `{propext, Classical.choice, Quot.sound}` on `BSDRank2.lean` (`221` `#print axioms` verified at `CI #166`, incl. `checkCertV2_implies_anomalous_euler_bound`, `0` violations) and `BSDCert/Audit.lean` (`46` `#print axioms`), plus explicit 23-axiom `BSD2_TIER3_AXIOMS` allowlist + forbidden-construct grep guard on `Audit.lean` via `scripts/audit_axioms.py` (`0 sorryAx`, `0 native_decide`, `0 _native.*`, `0 ofReduceBool`, `0 trustCompiler`).
 
 ## 2. Verified Lemma Registry (Reusable Bricks)
 
@@ -38,7 +38,7 @@
 | `BSD2.heegner_cannot_upper_bound_rank2` & `plecticDet_rational_rank2_vanishes` | Tier 1 | Standard only | `CI-VERIFIED` (`CI #103`, `2bede68`) | Structural no-go lemmas (rank-2 Heegner & rational plectic obstructions) |
 | `BSD2.section6_axioms_consistent` & `section6_axioms_independent_of_shaFinite` | Tier 3 | Explicit interface (`23` `BSD2.*` axioms) | `CI-VERIFIED` (`CI #103`, `2bede68`) | Non-circularity & independence of Tier-3 external inputs |
 | `OpenConjecture.lean` (`BSD2.sha389_finite`) | Tier 4 | Isolated `sorry` | Isolated | Intentionally excluded from `Audit.lean`; marks open conjecture boundary |
-| `BSDCertVertical` (`isPrimeNat_sound`, `obstructedLocal_mod_int_sound`, `weierstrass_disc_nonzero_mod`, `ap_provenance_sound`, `singular_counterexample_rejected`, `wave8_wave11_ap_provenance_verified`) | Tier 1 | `{propext, Classical.choice, Quot.sound}` | `CI-VERIFIED` (`CI #110`, `da07705`) | Closes 3 vertical soundness bridges: `isPrimeNat` soundness, `Int` lift of `obstructedLocal_mod_sound`, and minimal Weierstrass `ap` provenance guarded by `disc ≢ 0 (mod q)` |
+| `BSDCertVertical` (`isPrimeNat_sound`, `obstructedLocal_mod_int_sound`, `weierstrass_disc_nonzero_mod`, `ap_provenance_sound`, `singular_counterexample_rejected`, `wave8_wave11_ap_provenance_verified`, `short_weierstrass_good_red_nonsingular`) | Tier 1 | `{propext, Classical.choice, Quot.sound}` | `CI-VERIFIED` (`CI #166`, `b8f4b97`) | Closes 3 vertical soundness bridges: `isPrimeNat` soundness, `Int` lift of `obstructedLocal_mod_sound`, and minimal Weierstrass `ap` provenance guarded by `disc ≢ 0 (mod q)` |
 | `BSDCertStatements` (`tateDisc`, `cInfFromDisc`, `cInfFromDisc_sound`, `StrongBSDLeadingCoeffHolds`, `CertV2ProvenanceValid`, `certV2_provenance_implies_prime_good_red`, `strong_bsd_provenance_rejects_singular`, `strong_bsd_provenance_non_vacuous`) | Tier 1 (Layer-3 spec) | `{propext, Classical.choice, Quot.sound}` | `CI-VERIFIED` (all 6 theorems incl. 9/9 `arch_all9_cInf_matches_tateDisc`; `CI #142`, `34f3fc2`) | Separates Strong BSD target from proof batches; adds Tate discriminant, `c∞ = 2 ↔ Δ(E) > 0`, and `l3/al3` Gate-2 provenance |
 | `BSDCertProvWave12_17` (`provBatch1..4_verified`, `wave12_17_provenance_count`, `wave12_17_all_89_ap_provenance_verified`) | Tier 2 | `{propext, Classical.choice, Quot.sound}` | `CI-VERIFIED` (`CI #118`, `a8a36b0`; docstring corrected in Wave 20) | 89 tuples across 24 non-CM rank-2 curves; **100 unique tuples** total when combined with Wave 8/11 (16 tuples, 5 overlapping) |
 
@@ -59,3 +59,5 @@
 - **`[DEAD-END | DoubleCount-105-vs-100-Tuples]`:** Summing Wave 12–17 (`89`) and Wave 8/11 (`16`) double-counts 5 overlapping tuples (`m446d1@3,5`, `m709a1@3`, `m997c1@3,5`). **Fix:** report **`100` unique tuples** (`66caea8`).
 - **`[DEAD-END | Lean4-UnaryMinus-After-Let-CI124]`:** Starting the body of `tateDisc` with `-b2 * b2 * b8` immediately after `let b8 := ...` parsed as binary subtraction extending `b8`, and bare `by cases h` inside `⟨...⟩` consumed the tuple comma. **Fix:** lead with `9 * b2 * b4 * b6 - ...` and wrap `absurd h (by decide)` (`d7866ee`, verified in `CI #127`).
 - **`[DEAD-END | DoubleCount-cInf-In-StrongArchCAP]`:** Multiplying `baseLo/baseHi` by `cInf` in `StrongArchimedeanBSDCAP.lean` would double-count `cInf = 2`, because PARI/GP verification on `389a1` (`disc=389, 2*omega1=4.980425...`) and `433a1` (`disc=-433, omega1=4.214710...`) confirms `omLo/omHi` already stores the full real period `Ω_E = c_∞ · ω_1`. **Fix:** document accurately in `RESEARCH_CLAIMS.csv` (`BSD-CLM-007`, Class D) rather than mutating `baseLo/baseHi`.
+- **[DEAD-END | Set-Tactic-Absent-In-Core-CI162]:** Using set in pure Lean 4.36.0 Core fails with unknown tactic (CI #162, d1a67d2). Fix: use Core let.
+- **[DEAD-END | Implicit-Binders-In-Have-Lambda-CI164]:** Leaving implicit {a b c} unbound in fun ⟨k, hk⟩ makes them inaccessible (CI #164, a4b958a). Fix: bind explicitly fun {_ _ c} / fun {a b _} (35dd8cc, CI #166 GREEN).
