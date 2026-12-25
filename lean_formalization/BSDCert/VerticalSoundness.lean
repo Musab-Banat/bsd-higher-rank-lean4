@@ -348,11 +348,19 @@ theorem short_weierstrass_good_red_nonsingular (q A B x y : Int)
     (hdy : q ∣ (2 * y))
     (hdx : q ∣ (3 * x * x + A)) : False := by
   apply hgood
-  set f  : Int := x * x * x + A * x + B
-  set df : Int := 3 * x * x + A
-  set g  : Int := 2 * A * x + 3 * B
-  have h1 : q ∣ (2 * y) * (2 * y) := Int.dvd_mul_of_dvd_left hdy (2 * y)
-  have h2 : q ∣ 4 * (y * y - f) := Int.dvd_mul_of_dvd_right hcurve 4
+  let f  : Int := x * x * x + A * x + B
+  let df : Int := 3 * x * x + A
+  let g  : Int := 2 * A * x + 3 * B
+  have dvd_mul_l : ∀ {a b c : Int}, a ∣ b → a ∣ b * c :=
+    fun ⟨k, hk⟩ => ⟨k * c, by rw [hk, Int.mul_assoc]⟩
+  have dvd_mul_r : ∀ {a b c : Int}, a ∣ c → a ∣ b * c :=
+    fun ⟨k, hk⟩ => ⟨b * k, by rw [hk, ← Int.mul_assoc, Int.mul_comm b a, Int.mul_assoc]⟩
+  have dvd_sub_h : ∀ {a b c : Int}, a ∣ b → a ∣ c → a ∣ b - c :=
+    fun ⟨k1, hk1⟩ ⟨k2, hk2⟩ => ⟨k1 - k2, by rw [hk1, hk2, Int.mul_sub]⟩
+  have dvd_neg_h : ∀ {a b : Int}, a ∣ b → a ∣ -b :=
+    fun ⟨k, hk⟩ => ⟨-k, by rw [hk, Int.mul_neg]⟩
+  have h1 : q ∣ (2 * y) * (2 * y) := dvd_mul_l hdy
+  have h2 : q ∣ 4 * (y * y - f) := dvd_mul_r hcurve
   have h4y : (2 * y) * (2 * y) - 4 * (y * y - f) = 4 * f := by
     have hmul : (2 * y) * (2 * y) = 4 * (y * y) := by
       calc (2 * y) * (2 * y)
@@ -363,9 +371,9 @@ theorem short_weierstrass_good_red_nonsingular (q A B x y : Int)
         _ = 4 * (y * y) := rfl
     rw [hmul, Int.mul_sub]; omega
   have h4f : q ∣ 4 * f := by
-    rw [← h4y]; exact Int.dvd_sub h1 h2
-  have h12f : q ∣ 3 * (4 * f) := Int.dvd_mul_of_dvd_right h4f 3
-  have h4xdf : q ∣ (4 * x) * df := Int.dvd_mul_of_dvd_right hdx (4 * x)
+    rw [← h4y]; exact dvd_sub_h h1 h2
+  have h12f : q ∣ 3 * (4 * f) := dvd_mul_r h4f
+  have h4xdf : q ∣ (4 * x) * df := dvd_mul_r hdx
   have h4g_eq : 3 * (4 * f) - (4 * x) * df = 4 * g := by
     have hx3 : (4 * x) * (3 * x * x) = 12 * (x * x * x) := by
       calc (4 * x) * (3 * x * x)
@@ -382,10 +390,9 @@ theorem short_weierstrass_good_red_nonsingular (q A B x y : Int)
     simp only [f, df, g, Int.mul_add, hx3, hax, h2ax]
     omega
   have h4g : q ∣ 4 * g := by
-    rw [← h4g_eq]; exact Int.dvd_sub h12f h4xdf
-  have hT1 : q ∣ (64 * A * A) * df := Int.dvd_mul_of_dvd_right hdx (64 * A * A)
-  have hT2 : q ∣ (12 * (2 * A * x - 3 * B)) * (4 * g) :=
-    Int.dvd_mul_of_dvd_right h4g (12 * (2 * A * x - 3 * B))
+    rw [← h4g_eq]; exact dvd_sub_h h12f h4xdf
+  have hT1 : q ∣ (64 * A * A) * df := dvd_mul_r hdx
+  have hT2 : q ∣ (12 * (2 * A * x - 3 * B)) * (4 * g) := dvd_mul_r h4g
   have hdiff : (64 * A * A) * df - (12 * (2 * A * x - 3 * B)) * (4 * g) =
       16 * (4 * A * A * A + 27 * B * B) := by
     have hsq : (2 * A * x - 3 * B) * (2 * A * x + 3 * B) =
@@ -436,9 +443,11 @@ theorem short_weierstrass_good_red_nonsingular (q A B x y : Int)
     simp only [df, Int.mul_add, hL1, hL2, h4a3, h27b2, Int.mul_sub]
     omega
   have h16 : q ∣ 16 * (4 * A * A * A + 27 * B * B) := by
-    rw [← hdiff]; exact Int.dvd_sub hT1 hT2
-  rw [Int.neg_mul 16 _]
-  exact Int.dvd_neg.mpr h16
+    rw [← hdiff]; exact dvd_sub_h hT1 hT2
+  have hneg16 : -16 * (4 * A * A * A + 27 * B * B) = -(16 * (4 * A * A * A + 27 * B * B)) := by
+    omega
+  rw [hneg16]
+  exact dvd_neg_h h16
 
 #print axioms isPrimeNat_sound
 #print axioms obstructedLocal_mod_int_sound
