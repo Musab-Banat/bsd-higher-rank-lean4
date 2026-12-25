@@ -265,7 +265,7 @@ theorem arch_all9_cInf_matches_tateDisc :
     have e7 : (a1 * a3) * (a1 * a3) = (a1 * a1) * (a3 * a3) := m2 a1 a1 a3 a3
     have e8 : 4 * a2 * a6 = 4 * (a2 * a6) := Int.mul_assoc 4 a2 a6
     simp only [b2, b4, b6, b8, Int.mul_add, Int.add_mul, Int.mul_sub, e1, e2, e3, e4, e5, e6, e7, e8]
-    ome
+    omega
   have h_c4c6 : c4 * c4 * c4 - c6 * c6 =
       1728 * (9 * b2 * b4 * b6 - u * b8 - 8 * b4 * b4 * b4 - 27 * b6 * b6) := by
     have hc4_2 : c4 * c4 = u * u - 48 * (u * b4) + 576 * (b4 * b4) := by
