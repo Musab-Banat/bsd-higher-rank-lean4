@@ -352,9 +352,9 @@ theorem short_weierstrass_good_red_nonsingular (q A B x y : Int)
   let df : Int := 3 * x * x + A
   let g  : Int := 2 * A * x + 3 * B
   have dvd_mul_l : ∀ {a b c : Int}, a ∣ b → a ∣ b * c :=
-    fun ⟨k, hk⟩ => ⟨k * c, by rw [hk, Int.mul_assoc]⟩
+    fun {_ _ c} ⟨k, hk⟩ => ⟨k * c, by rw [hk, Int.mul_assoc]⟩
   have dvd_mul_r : ∀ {a b c : Int}, a ∣ c → a ∣ b * c :=
-    fun ⟨k, hk⟩ => ⟨b * k, by rw [hk, ← Int.mul_assoc, Int.mul_comm b a, Int.mul_assoc]⟩
+    fun {a b _} ⟨k, hk⟩ => ⟨b * k, by rw [hk, ← Int.mul_assoc, Int.mul_comm b a, Int.mul_assoc]⟩
   have dvd_sub_h : ∀ {a b c : Int}, a ∣ b → a ∣ c → a ∣ b - c :=
     fun ⟨k1, hk1⟩ ⟨k2, hk2⟩ => ⟨k1 - k2, by rw [hk1, hk2, Int.mul_sub]⟩
   have dvd_neg_h : ∀ {a b : Int}, a ∣ b → a ∣ -b :=
