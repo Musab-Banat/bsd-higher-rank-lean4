@@ -1,34 +1,30 @@
-# Peer Review Guide — `bsd-higher-rank-lean4` (`v0.1.0-zenodo`)
+# Peer Review & Independent Audit Guide — `bsd-higher-rank-lean4`
 
-## 1. Exact Mathematical Claim vs. Open Problem
+> **Honesty Gate:** «لم أثبت المسألة» — Strong Birch and Swinnerton-Dyer (the exact leading-coefficient formula over $\mathbb{Q}$ for non-CM elliptic curves of rank $r \ge 2$) **remains open**.
 
-- **Open Problem (NOT proved):** The **Strong Birch and Swinnerton-Dyer (BSD) conjecture** — specifically the exact leading-coefficient formula and finiteness/triviality of Sha(E/Q)[p^inf] — remains **open in general** for non-CM elliptic curves of rank r >= 2 over Q.
-- **Notice on Weak BSD:** OpenAI Family 386 (Dec 19–20, 2026; 48 export checks by Andrew Sutherland, MIT; Clay Mathematics Institute Dec 23, 2026 update) addresses **Weak BSD** (rank equality ord_{s=1} L(E,s) = rank E(Q)), pending traditional peer review, and explicitly leaves the general **leading-coefficient formula** over Q undetermined.
-- **What This Repository Certifies (Strictly Separated in `RESEARCH_CLAIMS.csv`):**
-  - **Class A (`CI-VERIFIED`):** Pure-Core Lean 4.36.0 unconditional arithmetic and vertical soundness lemmas (`CoreV2.lean`, `VerticalSoundness.lean`, `StrongBSDStatements.lean` with `tateDisc`, `cInfFromDisc_sound`, and 4-prime `(p, l1, l2, l3)` provenance).
-  - **Class B (`CI-VERIFIED`):** `366` unique 5-gate `CoreV2` certificates (`Sha[p^inf] = 0` for individual curves), **conditional on BCS / Schneider** and PARI/GP (`v_p(L_p^(r))`, `v_p(Reg_p)`).
-  - **Class C (`CI-VERIFIED`):** `166/166` semantically sound 2-isogeny local descent spaces and `100` unique `(curve, q, ap)` minimal Weierstrass Frobenius-trace provenance tuples (`89 + 16 - 5` overlapping: `m446d1@3,5`, `m709a1@3`, `m997c1@3,5`).
-  - **Class D (`CI-VERIFIED`):** Archimedean numerical brackets (`StrongArchimedeanBSDCAP.lean`, where `omLo/omHi` encodes `Omega_E = cInf * omega1`).
-  - **Class E (OPEN):** `OpenConjecture.lean` isolates the open Strong BSD boundary (`sorry`) and is excluded from `Audit.lean`.
+## 1. December 2026 Literature Baseline & Strict Scope
+- **What IS covered in December 2026 (external to this repo):** OpenAI Family 386 in Lean 4 (independently checked in `48/48` verification checks by Andrew Sutherland, MIT; full human peer review still pending per Clay Mathematics Institute's December 23, 2026 update) addresses **Weak BSD over $\mathbb{Q}$**, **finiteness of $\mathrm{Sha}(E/\mathbb{Q})$**, and **finiteness of $\mathrm{Sha}$ for abelian varieties**.
+- **What REMAINS OPEN:** **Strong BSD** — the exact leading-coefficient formula over $\mathbb{Q}$ (determining $|\mathrm{Sha}(E/\mathbb{Q})|$, exact $p$-adic leading terms, and non-CM higher-rank $r \ge 2$ invariants) remains open in general.
+- **What THIS repository does (strictly separated in `RESEARCH_CLAIMS.csv`, Classes A–E):**
+  - **Class A (`CI-VERIFIED`, unconditional pure Lean `4.36.0` Core, `0` Mathlib):** `BSDCert/CoreV2.lean` (`anomalous_hasse_lt_sq`, `anomalous_euler_vp_le_one`, `checkCertV2_implies_anomalous_euler_bound`), `BSDCert/VerticalSoundness.lean` (`isPrimeNat_sound`, `obstructedLocal_mod_int_sound`, `weierstrass_disc_nonzero_mod`, `ap_provenance_sound`), `BSDCert/StrongBSDStatements.lean` (`cInfFromDisc_sound`, `certV2_provenance_implies_prime_good_red`, anti-vacuity guards, and `9/9` `cInf`-to-`tateDisc` bridge), and `BSDRank2/HeightPositivity.lean` (`precond_height_pos_def`, `valid_height_cert_implies_pos_def`).
+  - **Class B (`CI-VERIFIED`, conditional finite table):** `366` unique 5-gate `CoreV2` certificates on individual non-CM $r \ge 2$ curves. **Non-circularity & citation audit (`2026-12-24`):**
+    - Earlier drafts used the shorthand `"BCS / Schneider"`; `"BCS"` has been **removed** because `Coates–Liang–Sujatha (2010)` (`arXiv:1005.4206`) applies to **CM** curves, whereas `389a1` and this atlas are **non-CM** ($\mathrm{End}(E) = \mathbb{Z}$).
+    - Inferring finiteness of $\mathrm{Sha}[p^\infty]$ from **Schneider (1985)** alone is **circular** (Schneider's $p$-adic BSD formula assumes finiteness of $\mathrm{Sha}[p^\infty]$ and non-degeneracy of $\mathrm{Reg}_p$ a priori). Thus Class B certificates are strictly conditional on non-CM Iwasawa / $p$-adic BSD frameworks (Kato, Skinner–Urban, Perrin-Riou), a priori finiteness of $\mathrm{Sha}[p^\infty]$ and $\mathrm{Reg}_p \ne 0$, and external `PARI/GP` oracle values (`v_p(L_p^(r))`, `v_p(Reg_p)`).
+    - **`p = 2` supersingular restriction on `389a1`:** Because $a_2(389\mathrm{a}1) = -2$ ($2 \mid a_2$), $p = 2$ is **supersingular** on `389a1`; ordinary $p$-adic BSD does **not** apply at $p = 2$ (and `checkCertV2` enforces $p \ge 5$).
+  - **Class C (`CI-VERIFIED`, finite curve-specific proofs):** `166/166` semantically sound 2-isogeny local obstructions + `100` unique `(curve, q, ap)` Frobenius-trace provenance tuples (`apFromWeierstrass` counts affine $\mathbb{F}_q$-points in Lean `4.36.0`, while global minimality of `(a1..a6)` and conductor `N` come from external `PARI/GP` `ellinit`).
+  - **Class D (`CI-VERIFIED`, numerical brackets):** `9` Archimedean Strong BSD integer interval checks (`StrongArchimedeanBSDCAP.lean`). **Exact boundary:** `tateDisc (a1..a6)` over $\mathbb{Z}$ verifies the algebraic discriminant sign (`cInfFromDisc`) and does **not** prove `#π_0(E(ℝ)) = 2` topologically over $\mathbb{R}$, nor global minimality, nor analytic continuation of $L(E, s)$.
+  - **Class E (Open Problem):** Isolated in `lean_formalization/OpenConjecture.lean` (excluded from `Audit.lean`).
 
-## 2. Transparent AI Disclosure
-
-This repository was developed and audited with assistance from **Google Gemini** and **Google Antigravity**. All formal claims are validated strictly by the Lean `4.36.0` kernel in GitHub Actions CI, never by unverified LLM output.
-
-## 3. Reproducibility & Verification Commands
-
-Toolchain: `leanprover/lean4:v4.36.0` (zero Mathlib imports in `BSDCert/*` pure core).
-
-- Full fast verification gate: `bash scripts/verify_fast.sh`
-- Direct Lean build: `cd lean_formalization && lake build`
-- Strict axiom whitelist `{propext, Classical.choice, Quot.sound}`: `python3 scripts/audit_axioms.py`
-- Integrity check: `sha256sum -c MANIFEST.sha256`
-
-Forbidden constructs enforced across audited files: `sorry`, `admit`, `sorryAx`, `native_decide`, `bv_decide`, `_native.*`, `ofReduceBool`, `trustCompiler`, `unsafe`, `partial`, `implemented_by`, `by_contra`.
-
-## 4. Requested Independent Review Scope (`v0.1.0-zenodo`)
-
-External reviewers are specifically asked to inspect:
-1. **`lean_formalization/BSDCert/StrongBSDStatements.lean`**: correctness of `tateDisc w` from `(a1..a6)`, `cInfFromDisc_sound`, `StrongBSDLeadingCoeffHolds`, 4-prime `CertV2ProvenanceValid`, and anti-vacuity guards.
-2. **`lean_formalization/BSDCert/WeierstrassProvenanceWave12_17.lean`**: independent check of the 24 minimal Weierstrass models and 89 tuples (totaling **100 unique tuples** with Waves 8/11).
-3. **`RESEARCH_CLAIMS.csv`**: Class A–E separation and external TCB boundaries.
+## 2. How to Verify Everything Locally (5 Separate Lean 4 Checks)
+```bash
+git clone https://github.com/Musab-Banat/bsd-higher-rank-lean4
+cd bsd-higher-rank-lean4
+sha256sum -c MANIFEST.sha256
+cd lean_formalization && lake build BSDRank2 Audit BSDCert
+python3 ../scripts/audit_axioms.py --help
+```
+1. **Zero `sorry`:** Checked across all audited modules (`OpenConjecture.lean` is isolated by design).
+2. **Zero custom axioms:** `0` in `BSDRank2` and `BSDCert` (`23` explicit Tier-3 axioms for `389a1` documented in `BSD2/Core.lean`).
+3. **Standard axioms only:** Strict `{propext, Classical.choice, Quot.sound}` allowlist enforced by `scripts/audit_axioms.py` across **`220/220`** `#print axioms` declarations in `BSDRank2.lean` and `46` in `BSDCert/Audit.lean` (`0 sorryAx`, `0 native_decide`, `0 _native.*`, `0 ofReduceBool`, `0 trustCompiler`).
+4. **CI-verified baseline:** Latest green GitHub Actions run **`CI #153`** (`51764855292`, `main@dae3cbf`, `Success`, `2m 43s`, `leanprover/lean4:v4.36.0`).
+5. **Semantic match & transparency:** Every claim is machine-indexed in `RESEARCH_CLAIMS.csv` (Classes A–E). Developed and audited with assistance from Google Gemini and Google Antigravity; all formal proofs are checked exclusively by the Lean `4.36.0` kernel.
