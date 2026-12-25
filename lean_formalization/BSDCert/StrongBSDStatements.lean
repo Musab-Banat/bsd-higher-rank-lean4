@@ -546,7 +546,7 @@ theorem certV2_provenance_implies_smooth_mod_p (w : WeierstrassModel) (c : FiveG
   have hgood : ¬ ((c.p : Int) ∣ tateDisc w) := by
     intro ⟨k, hk⟩
     apply hdp.2
-    rw [← htd, hk, Int.mul_emod_left, Int.zero_add, Int.emod_self]
+    rw [← htd, hk, Int.mul_emod_right, Int.zero_add, Int.emod_self]
   exact general_weierstrass_prime_ge5_nonsingular w c.p x y hprime hp5 hgood hcurve hdy hdx
   
 #print axioms cInfFromDisc_sound
