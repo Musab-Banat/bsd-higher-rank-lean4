@@ -288,6 +288,9 @@ import BSDRank2.BirchFrickeMTTCAP
 #print axioms BSDCertStatements.general_weierstrass_good_red_nonsingular
 #print axioms BSDCertStatements.general_weierstrass_prime_ge5_nonsingular
 #print axioms BSDCertStatements.certV2_provenance_implies_smooth_mod_p
+#print axioms BSDCertStatements.tateDisc_c4_c6_eq
+#print axioms BSDCertStatements.tateDisc_weierstrassShift_invariant
+#print axioms BSDCertStatements.cInfFromDisc_weierstrassShift_invariant
 #print axioms BSDCertProvWave12_17.provBatch1_verified
 #print axioms BSDCertProvWave12_17.provBatch2_verified
 #print axioms BSDCertProvWave12_17.provBatch3_verified
