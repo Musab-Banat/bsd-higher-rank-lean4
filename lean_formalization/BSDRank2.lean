@@ -284,6 +284,7 @@ import BSDRank2.BirchFrickeMTTCAP
 #print axioms BSDCertStatements.arch_flagship_cInf_matches_tateDisc
 #print axioms BSDCertStatements.arch_all9_cInf_matches_tateDisc
 #print axioms BSDCertCoreV2.checkCertV2_implies_anomalous_euler_bound
+#print axioms BSDCertVertical.short_weierstrass_good_red_nonsingular
 #print axioms BSDCertProvWave12_17.provBatch1_verified
 #print axioms BSDCertProvWave12_17.provBatch2_verified
 #print axioms BSDCertProvWave12_17.provBatch3_verified
