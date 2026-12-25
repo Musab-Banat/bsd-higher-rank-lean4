@@ -800,6 +800,175 @@ theorem cInfFromDisc_weierstrassShift_invariant (w : WeierstrassModel) (r s t : 
     cInfFromDisc (weierstrassShift w r s t) = cInfFromDisc w := by
   unfold cInfFromDisc
   rw [tateDisc_weierstrassShift_invariant w r s t]
+/-- Integral Weierstrass scaling `(a1, a2, a3, a4, a6) ↦ (u·a1, u²·a2, u³·a3, u⁴·a4, u⁶·a6)`
+    (Silverman AEC III.1 Table 1.2), scaling Tate's discriminant by `u^12`. -/
+def weierstrassScale (w : WeierstrassModel) (u : Int) : WeierstrassModel :=
+  let u2 := u * u
+  let u3 := u2 * u
+  let u4 := u2 * u2
+  let u6 := u3 * u3
+  { label := w.label
+    a1    := u * w.a1
+    a2    := u2 * w.a2
+    a3    := u3 * w.a3
+    a4    := u4 * w.a4
+    a6    := u6 * w.a6
+    disc  := u6 * u6 * w.disc }
+
+/-- **Universal Scaling Law of Tate's Discriminant (Silverman AEC III.1 Table 1.2, pure Core):**
+    For EVERY general Weierstrass model `w` and EVERY `u : Int`,
+    `tateDisc (weierstrassScale w u) = u^12 * tateDisc w`. -/
+theorem tateDisc_weierstrassScale_eq (w : WeierstrassModel) (u : Int) :
+    let u3 := (u * u) * u
+    let u6 := u3 * u3
+    tateDisc (weierstrassScale w u) = (u6 * u6) * tateDisc w := by
+  dsimp only
+  let u2 : Int := u * u
+  let u3 : Int := u2 * u
+  let u4 : Int := u2 * u2
+  let u6 : Int := u3 * u3
+  let u8 : Int := u4 * u4
+  let u12 : Int := u6 * u6
+  let a1 : Int := w.a1; let a2 : Int := w.a2; let a3 : Int := w.a3
+  let a4 : Int := w.a4; let a6 : Int := w.a6
+  let b2 : Int := a1 * a1 + 4 * a2
+  let b4 : Int := 2 * a4 + a1 * a3
+  let b6 : Int := a3 * a3 + 4 * a6
+  let b8 : Int := a1 * a1 * a6 + 4 * a2 * a6 - a1 * a3 * a4 + a2 * a3 * a3 - a4 * a4
+  let b2' : Int := (u * a1) * (u * a1) + 4 * (u2 * a2)
+  let b4' : Int := 2 * (u4 * a4) + (u * a1) * (u3 * a3)
+  let b6' : Int := (u3 * a3) * (u3 * a3) + 4 * (u6 * a6)
+  let b8' : Int := (u * a1) * (u * a1) * (u6 * a6) + 4 * (u2 * a2) * (u6 * a6) -
+                   (u * a1) * (u3 * a3) * (u4 * a4) + (u2 * a2) * (u3 * a3) * (u3 * a3) -
+                   (u4 * a4) * (u4 * a4)
+  have m2 : ∀ (k1 k2 p1 p2 : Int), (k1 * p1) * (k2 * p2) = (k1 * k2) * (p1 * p2) := fun k1 k2 p1 p2 => by
+    calc (k1 * p1) * (k2 * p2)
+        = k1 * (p1 * (k2 * p2)) := Int.mul_assoc k1 p1 (k2 * p2)
+      _ = k1 * ((k2 * p2) * p1) := by rw [Int.mul_comm p1 (k2 * p2)]
+      _ = k1 * (k2 * (p2 * p1)) := by rw [Int.mul_assoc k2 p2 p1]
+      _ = (k1 * k2) * (p2 * p1) := (Int.mul_assoc k1 k2 (p2 * p1)).symm
+      _ = (k1 * k2) * (p1 * p2) := by rw [Int.mul_comm p2 p1]
+  have hu13 : u * u3 = u4 := by
+    rw [Int.mul_comm u u3]; dsimp only [u3, u4]; exact Int.mul_assoc u2 u u
+  have hu6_eq : u6 = u4 * u2 := by
+    dsimp only [u6, u3, u4]; exact m2 u2 u2 u u
+  have hu26 : u2 * u6 = u8 := by
+    rw [hu6_eq, Int.mul_comm u2 (u4 * u2), Int.mul_assoc u4 u2 u2]
+  have hu48 : u4 * u8 = u12 := by
+    dsimp only [u12]; rw [hu6_eq, m2 u4 u4 u2 u2, Int.mul_comm u4 u8]; rfl
+  have hu246 : u2 * u4 * u6 = u12 := by
+    dsimp only [u12]; rw [Int.mul_comm u2 u4, ← hu6_eq]
+  have hu444 : u4 * u4 * u4 = u12 := by
+    rw [Int.mul_comm (u4 * u4) u4]; exact hu48
+  have hb2' : b2' = u2 * b2 := by
+    have e1 : (u * a1) * (u * a1) = u2 * (a1 * a1) := m2 u u a1 a1
+    have e2 : 4 * (u2 * a2) = u2 * (4 * a2) := by
+      rw [← Int.mul_assoc 4 u2 a2, Int.mul_comm 4 u2, Int.mul_assoc u2 4 a2]
+    dsimp only [b2', b2]; rw [e1, e2, ← Int.mul_add]
+  have hb4' : b4' = u4 * b4 := by
+    have e1 : 2 * (u4 * a4) = u4 * (2 * a4) := by
+      rw [← Int.mul_assoc 2 u4 a4, Int.mul_comm 2 u4, Int.mul_assoc u4 2 a4]
+    have e2 : (u * a1) * (u3 * a3) = u4 * (a1 * a3) := by rw [m2 u u3 a1 a3, hu13]
+    dsimp only [b4', b4]; rw [e1, e2, ← Int.mul_add]
+  have hb6' : b6' = u6 * b6 := by
+    have e1 : (u3 * a3) * (u3 * a3) = u6 * (a3 * a3) := m2 u3 u3 a3 a3
+    have e2 : 4 * (u6 * a6) = u6 * (4 * a6) := by
+      rw [← Int.mul_assoc 4 u6 a6, Int.mul_comm 4 u6, Int.mul_assoc u6 4 a6]
+    dsimp only [b6', b6]; rw [e1, e2, ← Int.mul_add]
+  have hb8' : b8' = u8 * b8 := by
+    have e1 : (u * a1) * (u * a1) * (u6 * a6) = u8 * (a1 * a1 * a6) := by
+      rw [m2 u u a1 a1, m2 (u * u) u6 (a1 * a1) a6, hu26]
+    have e2 : 4 * (u2 * a2) * (u6 * a6) = u8 * (4 * a2 * a6) := by
+      calc 4 * (u2 * a2) * (u6 * a6)
+          = (u2 * (4 * a2)) * (u6 * a6) := by
+            rw [← Int.mul_assoc 4 u2 a2, Int.mul_comm 4 u2, Int.mul_assoc u2 4 a2]
+        _ = (u2 * u6) * ((4 * a2) * a6) := m2 u2 u6 (4 * a2) a6
+        _ = u8 * (4 * a2 * a6) := by rw [hu26]
+    have e3 : (u * a1) * (u3 * a3) * (u4 * a4) = u8 * (a1 * a3 * a4) := by
+      rw [m2 u u3 a1 a3, hu13, m2 u4 u4 (a1 * a3) a4]
+    have e4 : (u2 * a2) * (u3 * a3) * (u3 * a3) = u8 * (a2 * a3 * a3) := by
+      calc (u2 * a2) * (u3 * a3) * (u3 * a3)
+          = (u2 * a2) * ((u3 * a3) * (u3 * a3)) := Int.mul_assoc (u2 * a2) (u3 * a3) (u3 * a3)
+        _ = (u2 * a2) * (u6 * (a3 * a3)) := by rw [m2 u3 u3 a3 a3]
+        _ = (u2 * u6) * (a2 * (a3 * a3)) := m2 u2 u6 a2 (a3 * a3)
+        _ = u8 * (a2 * a3 * a3) := by rw [hu26, Int.mul_assoc a2 a3 a3]
+    have e5 : (u4 * a4) * (u4 * a4) = u8 * (a4 * a4) := m2 u4 u4 a4 a4
+    dsimp only [b8']; rw [e1, e2, e3, e4, e5]
+    simp only [b8, Int.mul_add, Int.mul_sub]
+  have ht1 : 9 * (u2 * b2) * (u4 * b4) * (u6 * b6) = u12 * (9 * b2 * b4 * b6) := by
+    calc 9 * (u2 * b2) * (u4 * b4) * (u6 * b6)
+        = (u2 * (9 * b2)) * (u4 * b4) * (u6 * b6) := by
+          rw [← Int.mul_assoc 9 u2 b2, Int.mul_comm 9 u2, Int.mul_assoc u2 9 b2]
+      _ = ((u2 * u4) * ((9 * b2) * b4)) * (u6 * b6) := by rw [m2 u2 u4 (9 * b2) b4]
+      _ = ((u2 * u4) * u6) * (((9 * b2) * b4) * b6) := m2 (u2 * u4) u6 (9 * b2 * b4) b6
+      _ = u12 * (9 * b2 * b4 * b6) := by rw [hu246]
+  have ht2 : (u2 * b2) * (u2 * b2) * (u8 * b8) = u12 * (b2 * b2 * b8) := by
+    rw [m2 u2 u2 b2 b2, m2 (u2 * u2) u8 (b2 * b2) b8, hu48]
+  have ht3 : 8 * (u4 * b4) * (u4 * b4) * (u4 * b4) = u12 * (8 * b4 * b4 * b4) := by
+    calc 8 * (u4 * b4) * (u4 * b4) * (u4 * b4)
+        = (u4 * (8 * b4)) * (u4 * b4) * (u4 * b4) := by
+          rw [← Int.mul_assoc 8 u4 b4, Int.mul_comm 8 u4, Int.mul_assoc u4 8 b4]
+      _ = ((u4 * u4) * ((8 * b4) * b4)) * (u4 * b4) := by rw [m2 u4 u4 (8 * b4) b4]
+      _ = ((u4 * u4) * u4) * (((8 * b4) * b4) * b4) := m2 (u4 * u4) u4 (8 * b4 * b4) b4
+      _ = u12 * (8 * b4 * b4 * b4) := by rw [hu444]
+  have ht4 : 27 * (u6 * b6) * (u6 * b6) = u12 * (27 * b6 * b6) := by
+    calc 27 * (u6 * b6) * (u6 * b6)
+        = (u6 * (27 * b6)) * (u6 * b6) := by
+          rw [← Int.mul_assoc 27 u6 b6, Int.mul_comm 27 u6, Int.mul_assoc u6 27 b6]
+      _ = (u6 * u6) * ((27 * b6) * b6) := m2 u6 u6 (27 * b6) b6
+  have htd_sc : tateDisc (weierstrassScale w u) =
+      9 * b2' * b4' * b6' - b2' * b2' * b8' - 8 * b4' * b4' * b4' - 27 * b6' * b6' := by
+    unfold tateDisc weierstrassScale; rfl
+  have htd_w : tateDisc w =
+      9 * b2 * b4 * b6 - b2 * b2 * b8 - 8 * b4 * b4 * b4 - 27 * b6 * b6 := by
+    unfold tateDisc; rfl
+  change tateDisc (weierstrassScale w u) = u12 * tateDisc w
+  rw [htd_sc, htd_w, hb2', hb4', hb6', hb8', ht1, ht2, ht3, ht4]
+  simp only [Int.mul_sub]
+
+/-- **Universal Scaling Invariance of `cInfFromDisc` (`c∞`):** For EVERY `u ≠ 0`, `u^12 > 0`,
+    so `cInfFromDisc (weierstrassScale w u) = cInfFromDisc w`. -/
+theorem cInfFromDisc_weierstrassScale_invariant (w : WeierstrassModel) (u : Int) (hu : u ≠ 0) :
+    cInfFromDisc (weierstrassScale w u) = cInfFromDisc w := by
+  have sq_pos : ∀ z : Int, z ≠ 0 → 0 < z * z := fun z hz =>
+    if hpos : 0 < z then Int.mul_pos hpos hpos
+    else Int.mul_pos_of_neg_of_neg (by omega) (by omega)
+  have hu2 : 0 < u * u := sq_pos u hu
+  have hu3_ne : (u * u) * u ≠ 0 := fun h0 => by
+    rcases Int.mul_eq_zero.mp h0 with h1 | h2
+    · omega
+    · exact hu h2
+  have hu6 : 0 < ((u * u) * u) * ((u * u) * u) := sq_pos ((u * u) * u) hu3_ne
+  have hu12 : 0 < (((u * u) * u) * ((u * u) * u)) * (((u * u) * u) * ((u * u) * u)) :=
+    Int.mul_pos hu6 hu6
+  have hsc := tateDisc_weierstrassScale_eq w u
+  dsimp only at hsc
+  unfold cInfFromDisc
+  rw [hsc]
+  split
+  · rename_i hpos
+    have hd : 0 < tateDisc w := by
+      if h : 0 < tateDisc w then exact h
+      else if h0 : tateDisc w = 0 then
+        rw [h0, Int.mul_zero] at hpos; omega
+      else
+        have hneg : 0 < (((u * u) * u) * ((u * u) * u)) * (((u * u) * u) * ((u * u) * u)) * (- tateDisc w) :=
+          Int.mul_pos hu12 (by omega)
+        rw [Int.mul_neg] at hneg
+        omega
+    rw [if_pos hd]
+  · rename_i hnpos
+    have hnd : ¬ (0 < tateDisc w) := fun hd => hnpos (Int.mul_pos hu12 hd)
+    rw [if_neg hnd]
+
+/-- **Full Weierstrass Isomorphism Invariance of `cInfFromDisc` (`c∞`):**
+    Combines `weierstrassShift` and `weierstrassScale` to prove `c∞` is invariant under
+    ALL affine Weierstrass isomorphisms `(u, r, s, t) ∈ (ℤ \ {0}) × ℤ³` (Silverman AEC III.1). -/
+theorem cInfFromDisc_weierstrassIso_invariant (w : WeierstrassModel) (u r s t : Int) (hu : u ≠ 0) :
+    cInfFromDisc (weierstrassScale (weierstrassShift w r s t) u) = cInfFromDisc w := by
+  rw [cInfFromDisc_weierstrassScale_invariant (weierstrassShift w r s t) u hu]
+  exact cInfFromDisc_weierstrassShift_invariant w r s t
+
 
 #print axioms cInfFromDisc_sound
 #print axioms certV2_provenance_implies_prime_good_red
@@ -813,4 +982,7 @@ theorem cInfFromDisc_weierstrassShift_invariant (w : WeierstrassModel) (r s t : 
 #print axioms tateDisc_c4_c6_eq
 #print axioms tateDisc_weierstrassShift_invariant
 #print axioms cInfFromDisc_weierstrassShift_invariant
+#print axioms tateDisc_weierstrassScale_eq
+#print axioms cInfFromDisc_weierstrassScale_invariant
+#print axioms cInfFromDisc_weierstrassIso_invariant
 end BSDCertStatements
