@@ -548,7 +548,259 @@ theorem certV2_provenance_implies_smooth_mod_p (w : WeierstrassModel) (c : FiveG
     apply hdp.2
     rw [← htd, hk, Int.mul_emod_right, Int.zero_add, Int.emod_self]
   exact general_weierstrass_prime_ge5_nonsingular w c.p x y hprime hp5 hgood hcurve hdy hdx
-  
+  /-- Unimodular integer Weierstrass coordinate change `(x, y) ↦ (x + r, y + s·x + t)`
+    (Silverman AEC III.1 Table 1.2, `u = 1`), preserving minimal-model discriminant. -/
+def weierstrassShift (w : WeierstrassModel) (r s t : Int) : WeierstrassModel :=
+  { label := w.label
+    a1    := w.a1 + 2 * s
+    a2    := w.a2 - s * w.a1 + 3 * r - s * s
+    a3    := w.a3 + r * w.a1 + 2 * t
+    a4    := w.a4 - s * w.a3 + 2 * r * w.a2 - (t + r * s) * w.a1 + 3 * r * r - 2 * s * t
+    a6    := w.a6 + r * w.a4 + r * r * w.a2 + r * r * r - t * w.a3 - t * t - r * t * w.a1
+    disc  := w.disc }
+
+/-- Classical Silverman AEC III.1 identity `c4³ - c6² = 1728 · Δ(E)` over `ℤ` (pure Core). -/
+theorem tateDisc_c4_c6_eq (w : WeierstrassModel) :
+    let b2 := w.a1 * w.a1 + 4 * w.a2
+    let b4 := 2 * w.a4 + w.a1 * w.a3
+    let b6 := w.a3 * w.a3 + 4 * w.a6
+    let u  := b2 * b2
+    let c4 := u - 24 * b4
+    let c6 := 36 * (b2 * b4) - u * b2 - 216 * b6
+    c4 * c4 * c4 - c6 * c6 = 1728 * tateDisc w := by
+  dsimp only
+  let a1 : Int := w.a1
+  let a2 : Int := w.a2
+  let a3 : Int := w.a3
+  let a4 : Int := w.a4
+  let a6 : Int := w.a6
+  let b2 : Int := a1 * a1 + 4 * a2
+  let b4 : Int := 2 * a4 + a1 * a3
+  let b6 : Int := a3 * a3 + 4 * a6
+  let b8 : Int := a1 * a1 * a6 + 4 * a2 * a6 - a1 * a3 * a4 + a2 * a3 * a3 - a4 * a4
+  let u  : Int := b2 * b2
+  let c4 : Int := u - 24 * b4
+  let c6 : Int := 36 * (b2 * b4) - u * b2 - 216 * b6
+  have m2 : ∀ (k1 k2 p1 p2 : Int), (k1 * p1) * (k2 * p2) = (k1 * k2) * (p1 * p2) := fun k1 k2 p1 p2 => by
+    calc (k1 * p1) * (k2 * p2)
+        = k1 * (p1 * (k2 * p2)) := Int.mul_assoc k1 p1 (k2 * p2)
+      _ = k1 * ((k2 * p2) * p1) := by rw [Int.mul_comm p1 (k2 * p2)]
+      _ = k1 * (k2 * (p2 * p1)) := by rw [Int.mul_assoc k2 p2 p1]
+      _ = (k1 * k2) * (p2 * p1) := (Int.mul_assoc k1 k2 (p2 * p1)).symm
+      _ = (k1 * k2) * (p1 * p2) := by rw [Int.mul_comm p2 p1]
+  have h_4b8 : 4 * b8 = b2 * b6 - b4 * b4 := by
+    have e1 : (a1 * a1) * (4 * a6) = 4 * (a1 * a1 * a6) := by
+      rw [Int.mul_comm (a1 * a1) (4 * a6), Int.mul_assoc 4 a6 (a1 * a1), Int.mul_comm a6 (a1 * a1)]
+    have e2 : (4 * a2) * (a3 * a3) = 4 * (a2 * a3 * a3) := by
+      rw [Int.mul_assoc 4 a2 (a3 * a3), Int.mul_assoc a2 a3 a3]
+    have e3 : (4 * a2) * (4 * a6) = 16 * (a2 * a6) := by rw [m2 4 4 a2 a6]; rfl
+    have e4 : (2 * a4) * (2 * a4) = 4 * (a4 * a4) := by rw [m2 2 2 a4 a4]; rfl
+    have e5 : (2 * a4) * (a1 * a3) = 2 * (a1 * a3 * a4) := by
+      rw [Int.mul_assoc 2 a4 (a1 * a3), Int.mul_comm a4 (a1 * a3)]
+    have e6 : (a1 * a3) * (2 * a4) = 2 * (a1 * a3 * a4) := by
+      rw [Int.mul_comm (a1 * a3) (2 * a4), e5]
+    have e7 : (a1 * a3) * (a1 * a3) = (a1 * a1) * (a3 * a3) := m2 a1 a1 a3 a3
+    have e8 : 4 * a2 * a6 = 4 * (a2 * a6) := Int.mul_assoc 4 a2 a6
+    simp only [b2, b4, b6, b8, Int.mul_add, Int.add_mul, Int.mul_sub, e1, e2, e3, e4, e5, e6, e7, e8]
+    omega
+  have hc4_2 : c4 * c4 = u * u - 48 * (u * b4) + 576 * (b4 * b4) := by
+    have p1 : u * (24 * b4) = 24 * (u * b4) := by
+      rw [Int.mul_comm u (24 * b4), Int.mul_assoc 24 b4 u, Int.mul_comm b4 u]
+    have p2 : (24 * b4) * u = 24 * (u * b4) := by rw [Int.mul_comm (24 * b4) u, p1]
+    have p3 : (24 * b4) * (24 * b4) = 576 * (b4 * b4) := by rw [m2 24 24 b4 b4]; rfl
+    simp only [c4, Int.sub_mul, Int.mul_sub, p1, p2, p3]
+    omega
+  have hc4_3 : c4 * c4 * c4 =
+      u * u * u - 72 * (u * u * b4) + 1728 * (u * (b4 * b4)) - 13824 * (b4 * b4 * b4) := by
+    have q1 : (48 * (u * b4)) * u = 48 * (u * u * b4) := by
+      rw [Int.mul_assoc 48 (u * b4) u, Int.mul_comm (u * b4) u, ← Int.mul_assoc u u b4]
+    have q2 : (576 * (b4 * b4)) * u = 576 * (u * (b4 * b4)) := by
+      rw [Int.mul_assoc 576 (b4 * b4) u, Int.mul_comm (b4 * b4) u]
+    have q3 : (u * u) * (24 * b4) = 24 * (u * u * b4) := by
+      rw [Int.mul_comm (u * u) (24 * b4), Int.mul_assoc 24 b4 (u * u), Int.mul_comm b4 (u * u)]
+    have q4 : (48 * (u * b4)) * (24 * b4) = 1152 * (u * (b4 * b4)) := by
+      rw [m2 48 24 (u * b4) b4, Int.mul_assoc u b4 b4]; rfl
+    have q5 : (576 * (b4 * b4)) * (24 * b4) = 13824 * (b4 * b4 * b4) := by
+      rw [m2 576 24 (b4 * b4) b4]; rfl
+    rw [hc4_2]
+    simp only [c4, Int.mul_sub, Int.sub_mul, Int.add_mul, q1, q2, q3, q4, q5]
+    omega
+  have hc6_2 : c6 * c6 =
+      1296 * (u * (b4 * b4)) - 72 * (u * u * b4) + u * u * u -
+      15552 * (b2 * b4 * b6) + 432 * (u * (b2 * b6)) + 46656 * (b6 * b6) := by
+    let t1 : Int := 36 * (b2 * b4) - u * b2
+    have ht1 : t1 * t1 = 1296 * (u * (b4 * b4)) - 72 * (u * u * b4) + u * u * u := by
+      have r1 : (36 * (b2 * b4)) * (36 * (b2 * b4)) = 1296 * (u * (b4 * b4)) := by
+        rw [m2 36 36 (b2 * b4) (b2 * b4), m2 b2 b2 b4 b4]; rfl
+      have r2 : (36 * (b2 * b4)) * (u * b2) = 36 * (u * u * b4) := by
+        calc (36 * (b2 * b4)) * (u * b2)
+            = 36 * ((b2 * b4) * (u * b2)) := Int.mul_assoc 36 (b2 * b4) (u * b2)
+          _ = 36 * ((b2 * u) * (b4 * b2)) := by rw [m2 b2 u b4 b2]
+          _ = 36 * ((b2 * u) * (b2 * b4)) := by rw [Int.mul_comm b4 b2]
+          _ = 36 * ((b2 * b2) * (u * b4)) := by rw [m2 b2 b2 u b4]
+          _ = 36 * (u * u * b4) := by rw [← Int.mul_assoc u u b4]
+      have r3 : (u * b2) * (36 * (b2 * b4)) = 36 * (u * u * b4) := by
+        rw [Int.mul_comm (u * b2) (36 * (b2 * b4)), r2]
+      have r4 : (u * b2) * (u * b2) = u * u * u := by rw [m2 u u b2 b2]
+      simp only [t1, Int.sub_mul, Int.mul_sub, r1, r2, r3, r4]
+      omega
+    have s1 : (36 * (b2 * b4)) * (216 * b6) = 7776 * (b2 * b4 * b6) := by
+      rw [m2 36 216 (b2 * b4) b6]; rfl
+    have s2 : (u * b2) * (216 * b6) = 216 * (u * (b2 * b6)) := by
+      rw [Int.mul_comm (u * b2) (216 * b6), Int.mul_assoc 216 b6 (u * b2),
+          Int.mul_comm b6 (u * b2), Int.mul_assoc u b2 b6]
+    have s3 : (216 * b6) * t1 = t1 * (216 * b6) := Int.mul_comm (216 * b6) t1
+    have s4 : (216 * b6) * (216 * b6) = 46656 * (b6 * b6) := by rw [m2 216 216 b6 b6]; rfl
+    have hc6_def : c6 = t1 - 216 * b6 := rfl
+    rw [hc6_def, Int.sub_mul, Int.mul_sub t1 t1 (216 * b6), Int.mul_sub (216 * b6) t1 (216 * b6), s3, s4, ht1]
+    simp only [t1, Int.sub_mul, s1, s2]
+    omega
+  have hub8 : 4 * (u * b8) = u * (b2 * b6) - u * (b4 * b4) := by
+    calc 4 * (u * b8)
+        = u * (4 * b8) := by rw [← Int.mul_assoc 4 u b8, Int.mul_comm 4 u, Int.mul_assoc u 4 b8]
+      _ = u * (b2 * b6 - b4 * b4) := by rw [h_4b8]
+      _ = u * (b2 * b6) - u * (b4 * b4) := Int.mul_sub u (b2 * b6) (b4 * b4)
+  have h9 : 9 * b2 * b4 * b6 = 9 * (b2 * b4 * b6) := by
+    rw [Int.mul_assoc 9 b2 b4, Int.mul_assoc 9 (b2 * b4) b6]
+  have h8b4 : 8 * b4 * b4 * b4 = 8 * (b4 * b4 * b4) := by
+    rw [Int.mul_assoc 8 b4 b4, Int.mul_assoc 8 (b4 * b4) b4]
+  have h27 : 27 * b6 * b6 = 27 * (b6 * b6) := Int.mul_assoc 27 b6 b6
+  have htate : tateDisc w = 9 * b2 * b4 * b6 - u * b8 - 8 * b4 * b4 * b4 - 27 * b6 * b6 := by
+    unfold tateDisc; rfl
+  change c4 * c4 * c4 - c6 * c6 = 1728 * tateDisc w
+  rw [hc4_3, hc6_2, htate, h9, h8b4, h27]
+  omega
+
+/-- **Universal Invariance of Tate's Discriminant (Silverman AEC III.1 Table 1.2, pure Core):**
+    For EVERY general Weierstrass model `w` and EVERY unimodular integer coordinate shift
+    `(r, s, t) ∈ ℤ³`, `tateDisc (weierstrassShift w r s t) = tateDisc w`. -/
+theorem tateDisc_weierstrassShift_invariant (w : WeierstrassModel) (r s t : Int) :
+    tateDisc (weierstrassShift w r s t) = tateDisc w := by
+  let w' := weierstrassShift w r s t
+  let a1 : Int := w.a1; let a2 : Int := w.a2; let a3 : Int := w.a3
+  let a4 : Int := w.a4; let a6 : Int := w.a6
+  let b2 : Int := a1 * a1 + 4 * a2
+  let b4 : Int := 2 * a4 + a1 * a3
+  let b6 : Int := a3 * a3 + 4 * a6
+  let b2' : Int := w'.a1 * w'.a1 + 4 * w'.a2
+  let b4' : Int := 2 * w'.a4 + w'.a1 * w'.a3
+  let b6' : Int := w'.a3 * w'.a3 + 4 * w'.a6
+  let c4 : Int := b2 * b2 - 24 * b4
+  let c6 : Int := 36 * (b2 * b4) - b2 * b2 * b2 - 216 * b6
+  let c4' : Int := b2' * b2' - 24 * b4'
+  let c6' : Int := 36 * (b2' * b4') - b2' * b2' * b2' - 216 * b6'
+  have m2 : ∀ (k1 k2 p1 p2 : Int), (k1 * p1) * (k2 * p2) = (k1 * k2) * (p1 * p2) := fun k1 k2 p1 p2 => by
+    calc (k1 * p1) * (k2 * p2)
+        = k1 * (p1 * (k2 * p2)) := Int.mul_assoc k1 p1 (k2 * p2)
+      _ = k1 * ((k2 * p2) * p1) := by rw [Int.mul_comm p1 (k2 * p2)]
+      _ = k1 * (k2 * (p2 * p1)) := by rw [Int.mul_assoc k2 p2 p1]
+      _ = (k1 * k2) * (p2 * p1) := (Int.mul_assoc k1 k2 (p2 * p1)).symm
+      _ = (k1 * k2) * (p1 * p2) := by rw [Int.mul_comm p2 p1]
+  have hb2' : b2' = b2 + 12 * r := by
+    have p1 : a1 * (2 * s) = 2 * (s * a1) := by
+      rw [Int.mul_comm a1 (2 * s), Int.mul_assoc 2 s a1]
+    have p2 : (2 * s) * a1 = 2 * (s * a1) := Int.mul_assoc 2 s a1
+    have p3 : (2 * s) * (2 * s) = 4 * (s * s) := by rw [m2 2 2 s s]; rfl
+    simp only [b2', b2, w', weierstrassShift, a1, a2, Int.add_mul, Int.mul_add, Int.mul_sub, p1, p2, p3]
+    omega
+  have hb4' : b4' = b4 + r * b2 + 6 * (r * r) := by
+    have p1 : a1 * (r * a1) = r * (a1 * a1) := by
+      rw [← Int.mul_assoc a1 r a1, Int.mul_comm a1 r, Int.mul_assoc r a1 a1]
+    have p2 : a1 * (2 * t) = 2 * (t * a1) := by
+      rw [Int.mul_comm a1 (2 * t), Int.mul_assoc 2 t a1]
+    have p3 : (2 * s) * a3 = 2 * (s * a3) := Int.mul_assoc 2 s a3
+    have p4 : (2 * s) * (r * a1) = 2 * ((r * s) * a1) := by
+      rw [Int.mul_assoc 2 s (r * a1), ← Int.mul_assoc s r a1, Int.mul_comm s r]
+    have p5 : (2 * s) * (2 * t) = 4 * (s * t) := by rw [m2 2 2 s t]; rfl
+    have p6 : 2 * r * a2 = 2 * (r * a2) := Int.mul_assoc 2 r a2
+    have p7 : 3 * r * r = 3 * (r * r) := Int.mul_assoc 3 r r
+    have p8 : 2 * s * t = 2 * (s * t) := Int.mul_assoc 2 s t
+    have p9 : r * (4 * a2) = 4 * (r * a2) := by
+      rw [Int.mul_comm r (4 * a2), Int.mul_assoc 4 a2 r, Int.mul_comm a2 r]
+    simp only [b4', b4, b2, w', weierstrassShift, a1, a2, a3, a4,
+               Int.add_mul, Int.mul_add, Int.mul_sub, p1, p2, p3, p4, p5, p6, p7, p8, p9]
+    omega
+  have hb6' : b6' = b6 + 2 * (r * b4) + (r * r) * b2 + 4 * (r * r * r) := by
+    have p1 : a3 * (r * a1) = r * (a1 * a3) := by
+      rw [Int.mul_comm a3 (r * a1), Int.mul_assoc r a1 a3]
+    have p2 : (r * a1) * a3 = r * (a1 * a3) := Int.mul_assoc r a1 a3
+    have p3 : a3 * (2 * t) = 2 * (t * a3) := by
+      rw [Int.mul_comm a3 (2 * t), Int.mul_assoc 2 t a3]
+    have p4 : (2 * t) * a3 = 2 * (t * a3) := Int.mul_assoc 2 t a3
+    have p5 : (r * a1) * (r * a1) = (r * r) * (a1 * a1) := m2 r r a1 a1
+    have p6 : (r * a1) * (2 * t) = 2 * (r * t * a1) := by
+      rw [Int.mul_comm (r * a1) (2 * t), Int.mul_assoc 2 t (r * a1),
+          ← Int.mul_assoc t r a1, Int.mul_comm t r]
+    have p7 : (2 * t) * (r * a1) = 2 * (r * t * a1) := by
+      rw [Int.mul_comm (2 * t) (r * a1), p6]
+    have p8 : (2 * t) * (2 * t) = 4 * (t * t) := by rw [m2 2 2 t t]; rfl
+    have p9 : r * (2 * a4) = 2 * (r * a4) := by
+      rw [Int.mul_comm r (2 * a4), Int.mul_assoc 2 a4 r, Int.mul_comm a4 r]
+    have p10 : (r * r) * (4 * a2) = 4 * (r * r * a2) := by
+      rw [Int.mul_comm (r * r) (4 * a2), Int.mul_assoc 4 a2 (r * r), Int.mul_comm a2 (r * r)]
+    simp only [b6', b6, b4, b2, w', weierstrassShift, a1, a2, a3, a4, a6,
+               Int.add_mul, Int.mul_add, Int.mul_sub, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10]
+    omega
+  have hb2'2 : b2' * b2' = b2 * b2 + 24 * (r * b2) + 144 * (r * r) := by
+    have q1 : b2 * (12 * r) = 12 * (r * b2) := by
+      rw [Int.mul_comm b2 (12 * r), Int.mul_assoc 12 r b2]
+    have q2 : (12 * r) * b2 = 12 * (r * b2) := Int.mul_assoc 12 r b2
+    have q3 : (12 * r) * (12 * r) = 144 * (r * r) := by rw [m2 12 12 r r]; rfl
+    rw [hb2']
+    simp only [Int.add_mul, Int.mul_add, q1, q2, q3]
+    omega
+  have hc4' : c4' = c4 := by
+    dsimp only [c4', c4]
+    rw [hb2'2, hb4']
+    omega
+  have hc6' : c6' = c6 := by
+    have h_b2'b4' : b2' * b4' =
+        b2 * b4 + r * (b2 * b2) + 18 * ((r * r) * b2) + 12 * (r * b4) + 72 * (r * r * r) := by
+      have q1 : b2 * (r * b2) = r * (b2 * b2) := by
+        rw [← Int.mul_assoc b2 r b2, Int.mul_comm b2 r, Int.mul_assoc r b2 b2]
+      have q2 : b2 * (6 * (r * r)) = 6 * ((r * r) * b2) := by
+        rw [Int.mul_comm b2 (6 * (r * r)), Int.mul_assoc 6 (r * r) b2]
+      have q3 : (12 * r) * b4 = 12 * (r * b4) := Int.mul_assoc 12 r b4
+      have q4 : (12 * r) * (r * b2) = 12 * ((r * r) * b2) := by
+        rw [Int.mul_assoc 12 r (r * b2), ← Int.mul_assoc r r b2]
+      have q5 : (12 * r) * (6 * (r * r)) = 72 * (r * r * r) := by
+        rw [m2 12 6 r (r * r), ← Int.mul_assoc r r r]; rfl
+      rw [hb2', hb4']
+      simp only [Int.add_mul, Int.mul_add, q1, q2, q3, q4, q5]
+      omega
+    have h_b2'3 : b2' * b2' * b2' =
+        b2 * b2 * b2 + 36 * (r * (b2 * b2)) + 432 * ((r * r) * b2) + 1728 * (r * r * r) := by
+      have q1 : (24 * (r * b2)) * b2 = 24 * (r * (b2 * b2)) := by
+        rw [Int.mul_assoc 24 (r * b2) b2, Int.mul_assoc r b2 b2]
+      have q2 : (144 * (r * r)) * b2 = 144 * ((r * r) * b2) := Int.mul_assoc 144 (r * r) b2
+      have q3 : (b2 * b2) * (12 * r) = 12 * (r * (b2 * b2)) := by
+        rw [Int.mul_comm (b2 * b2) (12 * r), Int.mul_assoc 12 r (b2 * b2)]
+      have q4 : (24 * (r * b2)) * (12 * r) = 288 * ((r * r) * b2) := by
+        calc (24 * (r * b2)) * (12 * r)
+            = (24 * 12) * ((r * b2) * r) := m2 24 12 (r * b2) r
+          _ = 288 * (r * (r * b2)) := by rw [Int.mul_comm (r * b2) r]; rfl
+          _ = 288 * ((r * r) * b2) := by rw [← Int.mul_assoc r r b2]
+      have q5 : (144 * (r * r)) * (12 * r) = 1728 * (r * r * r) := by
+        rw [m2 144 12 (r * r) r]; rfl
+      rw [hb2'2, hb2']
+      simp only [Int.add_mul, Int.mul_add, q1, q2, q3, q4, q5]
+      omega
+    dsimp only [c6', c6]
+    rw [h_b2'b4', h_b2'3, hb6']
+    omega
+  have h1 : c4' * c4' * c4' - c6' * c6' = 1728 * tateDisc w' := tateDisc_c4_c6_eq w'
+  have h2 : c4 * c4 * c4 - c6 * c6 = 1728 * tateDisc w := tateDisc_c4_c6_eq w
+  rw [hc4', hc6'] at h1
+  change tateDisc w' = tateDisc w
+  omega
+
+/-- **Universal Invariance of `cInfFromDisc` (`c∞`):** Real component count is invariant under
+    all unimodular integer Weierstrass coordinate shifts `(r, s, t) ∈ ℤ³`. -/
+theorem cInfFromDisc_weierstrassShift_invariant (w : WeierstrassModel) (r s t : Int) :
+    cInfFromDisc (weierstrassShift w r s t) = cInfFromDisc w := by
+  unfold cInfFromDisc
+  rw [tateDisc_weierstrassShift_invariant w r s t]
+
 #print axioms cInfFromDisc_sound
 #print axioms certV2_provenance_implies_prime_good_red
 #print axioms strong_bsd_provenance_rejects_singular
@@ -558,4 +810,7 @@ theorem certV2_provenance_implies_smooth_mod_p (w : WeierstrassModel) (c : FiveG
 #print axioms general_weierstrass_good_red_nonsingular
 #print axioms general_weierstrass_prime_ge5_nonsingular
 #print axioms certV2_provenance_implies_smooth_mod_p
+#print axioms tateDisc_c4_c6_eq
+#print axioms tateDisc_weierstrassShift_invariant
+#print axioms cInfFromDisc_weierstrassShift_invariant
 end BSDCertStatements
