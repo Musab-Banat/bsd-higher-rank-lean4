@@ -4,11 +4,11 @@
 
 ## 1. Latest Verified CI Baseline
 - **Repository:** `Musab-Banat/bsd-higher-rank-lean4` (`main`)
-- **Verified Commit:** `76723a4` (`Wave 20b`)
-- **GitHub Actions Run:** `CI #127` (`#51694047108`) — **SUCCESS (GREEN, `2m 43s`)**
+- **Verified Commit:** `ce76b77` (`Wave 23`)
+- **GitHub Actions Run:** `CI #137` (`#51720822682`) — **SUCCESS (GREEN, `2m 50s`)**
 - **Toolchain:** `leanprover/lean4:v4.36.0`
 - **Verified Counts:** **`366` unique `CI-VERIFIED` 5-gate certificates** + **`166/166` semantically sound 2-isogeny spaces** + **`6/6` vertical soundness bridges (`BSDCertVertical`)** + **`100` unique Weierstrass `ap` provenance tuples** (`89 + 16 - 5` overlapping; `0` orphan `.lean` files).
-- **Axiom Enforcement:** Strict allowlist `{propext, Classical.choice, Quot.sound}` on `BSDRank2.lean` (`217` `#print axioms` verified at `CI #127`, `0` violations) and `BSDCert/Audit.lean` (`46` `#print axioms`), plus explicit 23-axiom `BSD2_TIER3_AXIOMS` allowlist + forbidden-construct grep guard on `Audit.lean` via `scripts/audit_axioms.py` (`0 sorryAx`, `0 native_decide`, `0 _native.*`, `0 ofReduceBool`, `0 trustCompiler`).
+- **Axiom Enforcement:** Strict allowlist `{propext, Classical.choice, Quot.sound}` on `BSDRank2.lean` (`218` `#print axioms` verified at `CI #137`, `219` staged with `arch_all9_cInf_matches_tateDisc`, `0` violations) and `BSDCert/Audit.lean` (`46` `#print axioms`), plus explicit 23-axiom `BSD2_TIER3_AXIOMS` allowlist + forbidden-construct grep guard on `Audit.lean` via `scripts/audit_axioms.py` (`0 sorryAx`, `0 native_decide`, `0 _native.*`, `0 ofReduceBool`, `0 trustCompiler`).
 
 ## 2. Verified Lemma Registry (Reusable Bricks)
 
@@ -39,7 +39,7 @@
 | `BSD2.section6_axioms_consistent` & `section6_axioms_independent_of_shaFinite` | Tier 3 | Explicit interface (`23` `BSD2.*` axioms) | `CI-VERIFIED` (`CI #103`, `2bede68`) | Non-circularity & independence of Tier-3 external inputs |
 | `OpenConjecture.lean` (`BSD2.sha389_finite`) | Tier 4 | Isolated `sorry` | Isolated | Intentionally excluded from `Audit.lean`; marks open conjecture boundary |
 | `BSDCertVertical` (`isPrimeNat_sound`, `obstructedLocal_mod_int_sound`, `weierstrass_disc_nonzero_mod`, `ap_provenance_sound`, `singular_counterexample_rejected`, `wave8_wave11_ap_provenance_verified`) | Tier 1 | `{propext, Classical.choice, Quot.sound}` | `CI-VERIFIED` (`CI #110`, `da07705`) | Closes 3 vertical soundness bridges: `isPrimeNat` soundness, `Int` lift of `obstructedLocal_mod_sound`, and minimal Weierstrass `ap` provenance guarded by `disc ≢ 0 (mod q)` |
-| `BSDCertStatements` (`tateDisc`, `cInfFromDisc`, `cInfFromDisc_sound`, `StrongBSDLeadingCoeffHolds`, `CertV2ProvenanceValid`, `certV2_provenance_implies_prime_good_red`, `strong_bsd_provenance_rejects_singular`, `strong_bsd_provenance_non_vacuous`) | Tier 1 (Layer-3 spec) | `{propext, Classical.choice, Quot.sound}` | `CI-VERIFIED` (`CI #127`, `76723a4`) | Separates Strong BSD target from proof batches; adds Tate discriminant, `c∞ = 2 ↔ Δ(E) > 0`, and `l3/al3` Gate-2 provenance |
+| `BSDCertStatements` (`tateDisc`, `cInfFromDisc`, `cInfFromDisc_sound`, `StrongBSDLeadingCoeffHolds`, `CertV2ProvenanceValid`, `certV2_provenance_implies_prime_good_red`, `strong_bsd_provenance_rejects_singular`, `strong_bsd_provenance_non_vacuous`) | Tier 1 (Layer-3 spec) | `{propext, Classical.choice, Quot.sound}` | `CI-VERIFIED` through `arch_flagship_cInf_matches_tateDisc` (`CI #137`, `ce76b77`); `arch_all9_cInf_matches_tateDisc` `UNCOMPILED` (Wave 24) | Separates Strong BSD target from proof batches; adds Tate discriminant, `c∞ = 2 ↔ Δ(E) > 0`, and `l3/al3` Gate-2 provenance |
 | `BSDCertProvWave12_17` (`provBatch1..4_verified`, `wave12_17_provenance_count`, `wave12_17_all_89_ap_provenance_verified`) | Tier 2 | `{propext, Classical.choice, Quot.sound}` | `CI-VERIFIED` (`CI #118`, `a8a36b0`; docstring corrected in Wave 20) | 89 tuples across 24 non-CM rank-2 curves; **100 unique tuples** total when combined with Wave 8/11 (16 tuples, 5 overlapping) |
 
 ## 3. Rejected Dead-Ends & Red-Team Obstructions (Do Not Repeat)
