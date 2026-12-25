@@ -282,6 +282,7 @@ import BSDRank2.BirchFrickeMTTCAP
 #print axioms BSDCertStatements.strong_bsd_provenance_rejects_singular
 #print axioms BSDCertStatements.strong_bsd_provenance_non_vacuous
 #print axioms BSDCertStatements.arch_flagship_cInf_matches_tateDisc
+#print axioms BSDCertStatements.arch_all9_cInf_matches_tateDisc
 #print axioms BSDCertProvWave12_17.provBatch1_verified
 #print axioms BSDCertProvWave12_17.provBatch2_verified
 #print axioms BSDCertProvWave12_17.provBatch3_verified
