@@ -524,6 +524,30 @@ theorem general_weierstrass_prime_ge5_nonsingular (w : WeierstrassModel) (q : Na
     exact cancel6 _ (cancel6 _ (cancel6 _ (cancel6 _ (cancel6 _ (cancel6 _
       (cancel6 _ (cancel6 _ (cancel6 _ (cancel6 _ (cancel6 _ (cancel6 _ hbig)))))))))))
   exact general_weierstrass_good_red_nonsingular w (q : Int) x y hgood6 hcurve hdy hdx
+/-- **End-to-End Smoothness Bridge for `CoreV2` Certificates (Silverman AEC III.1.4(a)):**
+    Every certificate `c : FiveGateCertV2` and model `w : WeierstrassModel` satisfying
+    `CertV2ProvenanceValid w c` has affinely smooth (non-singular) reduction modulo `c.p`:
+    no affine point `(x, y) : Int × Int` can vanish the curve equation and both Jacobian partials
+    modulo `c.p`. -/
+theorem certV2_provenance_implies_smooth_mod_p (w : WeierstrassModel) (c : FiveGateCertV2)
+    (h : CertV2ProvenanceValid w c) (x y : Int)
+    (hcurve : (c.p : Int) ∣ (y * y + w.a1 * x * y + w.a3 * y -
+                             (x * x * x + w.a2 * x * x + w.a4 * x + w.a6)))
+    (hdy : (c.p : Int) ∣ (2 * y + w.a1 * x + w.a3))
+    (hdx : (c.p : Int) ∣ (w.a1 * y - (3 * x * x + 2 * w.a2 * x + w.a4))) : False := by
+  rcases h with ⟨htd, hchk, hp, _, _, _⟩
+  unfold checkCertV2 at hchk
+  dsimp only at hchk
+  simp only [Bool.and_eq_true, decide_eq_true_eq] at hchk
+  have h01 := hchk.1.1.1.1.1.1.1.1.1
+  have hp5 : 5 ≤ c.p := h01.1.1.1.1.1
+  have hprime : isPrimeNat c.p = true := h01.1.1.1.1.2
+  have hdp := weierstrass_disc_nonzero_mod w c.p c.ap hp
+  have hgood : ¬ ((c.p : Int) ∣ tateDisc w) := by
+    intro ⟨k, hk⟩
+    apply hdp
+    rw [← htd, hk, Int.mul_emod_left, Int.zero_add, Int.emod_self]
+  exact general_weierstrass_prime_ge5_nonsingular w c.p x y hprime hp5 hgood hcurve hdy hdx
   
 #print axioms cInfFromDisc_sound
 #print axioms certV2_provenance_implies_prime_good_red
@@ -533,5 +557,5 @@ theorem general_weierstrass_prime_ge5_nonsingular (w : WeierstrassModel) (q : Na
 #print axioms arch_all9_cInf_matches_tateDisc
 #print axioms general_weierstrass_good_red_nonsingular
 #print axioms general_weierstrass_prime_ge5_nonsingular
-
+#print axioms certV2_provenance_implies_smooth_mod_p
 end BSDCertStatements
