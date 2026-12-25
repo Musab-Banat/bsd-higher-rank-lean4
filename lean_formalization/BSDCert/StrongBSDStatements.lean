@@ -32,7 +32,7 @@ def tateDisc (w : WeierstrassModel) : Int :=
   let b6 := w.a3 * w.a3 + 4 * w.a6
   let b8 := w.a1 * w.a1 * w.a6 + 4 * w.a2 * w.a6 - w.a1 * w.a3 * w.a4 +
             w.a2 * w.a3 * w.a3 - w.a4 * w.a4
-  -b2 * b2 * b8 - 8 * b4 * b4 * b4 - 27 * b6 * b6 + 9 * b2 * b4 * b6
+  9 * b2 * b4 * b6 - b2 * b2 * b8 - 8 * b4 * b4 * b4 - 27 * b6 * b6
 
 /-- Number of real connected components `c∞ ∈ {1, 2}` derived strictly from the sign
     of Tate's discriminant: `c∞ = 2 ↔ Δ(E) > 0`. -/
@@ -47,7 +47,7 @@ theorem cInfFromDisc_sound (w : WeierstrassModel) :
   · rename_i hpos
     exact ⟨Or.inr rfl, ⟨fun _ => hpos, fun _ => rfl⟩⟩
   · rename_i hnpos
-    exact ⟨Or.inl rfl, ⟨fun h => by cases h, fun h => False.elim (hnpos h)⟩⟩
+    exact ⟨Or.inl rfl, ⟨fun h => absurd h (by decide), fun h => False.elim (hnpos h)⟩⟩
 
 /-- Explicit mathematical signature separating **Strong BSD** (leading coefficient formula)
     from Weak BSD (which asserts only `ord_{s=1} L(E,s) = r`).
