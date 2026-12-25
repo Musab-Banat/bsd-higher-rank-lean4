@@ -441,6 +441,90 @@ theorem arch_all9_cInf_matches_tateDisc :
   exact BSDCertVertical.short_weierstrass_good_red_nonsingular q A B X Y
     hgood_sw hcurve_sw hdy_sw hdx_sw
 
+/-- **Universal Prime `q ≥ 5` General-Weierstrass Non-Singularity (Silverman AEC III.1.4(a), pure Core):**
+    Eliminates the `6^12` transformation factor completely: for EVERY general Weierstrass model `w`,
+    every prime `q ≥ 5` (`isPrimeNat q = true`) not dividing `tateDisc w`, and every affine point
+    `(x, y) : Int × Int`, `(x, y)` cannot be a singular point of `w` modulo `q`. -/
+theorem general_weierstrass_prime_ge5_nonsingular (w : WeierstrassModel) (q : Nat) (x y : Int)
+    (hq_prime : isPrimeNat q = true) (hq5 : 5 ≤ q)
+    (hgood : ¬ ((q : Int) ∣ tateDisc w))
+    (hcurve : (q : Int) ∣ (y * y + w.a1 * x * y + w.a3 * y -
+                           (x * x * x + w.a2 * x * x + w.a4 * x + w.a6)))
+    (hdy : (q : Int) ∣ (2 * y + w.a1 * x + w.a3))
+    (hdx : (q : Int) ∣ (w.a1 * y - (3 * x * x + 2 * w.a2 * x + w.a4))) : False := by
+  have ⟨_, hdiv⟩ := isPrimeNat_sound q hq_prime
+  have hnot2 : ¬ (2 ∣ q) := hdiv 2 (by omega) (by omega)
+  have hnot3 : ¬ (3 ∣ q) := hdiv 3 (by omega) (by omega)
+  have hq_mod2 : q % 2 = 1 := by
+    have hlt : q % 2 < 2 := Nat.mod_lt q (by omega)
+    have hne : q % 2 ≠ 0 := fun h0 => hnot2 ⟨q / 2, by omega⟩
+    omega
+  have hq_mod3 : q % 3 = 1 ∨ q % 3 = 2 := by
+    have hlt : q % 3 < 3 := Nat.mod_lt q (by omega)
+    have hne : q % 3 ≠ 0 := fun h0 => hnot3 ⟨q / 3, by omega⟩
+    omega
+  have cancel2 : ∀ a : Int, (q : Int) ∣ 2 * a → (q : Int) ∣ a := by
+    intro a ⟨k, hk⟩
+    refine ⟨a - ((q / 2 : Nat) : Int) * k, ?_⟩
+    have hq_eq : (q : Int) = 2 * ((q / 2 : Nat) : Int) + 1 := by omega
+    have hmk : ((q / 2 : Nat) : Int) * (2 * a) = ((q / 2 : Nat) : Int) * ((q : Int) * k) := by
+      rw [hk]
+    have h1 : (q : Int) * (a - ((q / 2 : Nat) : Int) * k) =
+        (q : Int) * a - ((q / 2 : Nat) : Int) * ((q : Int) * k) := by
+      rw [Int.mul_sub, ← Int.mul_assoc, Int.mul_comm (q : Int) ((q / 2 : Nat) : Int), Int.mul_assoc]
+    have h2 : (q : Int) * a = 2 * (((q / 2 : Nat) : Int) * a) + a := by
+      rw [hq_eq, Int.add_mul, Int.one_mul, Int.mul_assoc]
+    have h3 : ((q / 2 : Nat) : Int) * (2 * a) = 2 * (((q / 2 : Nat) : Int) * a) := by
+      rw [← Int.mul_assoc, Int.mul_comm ((q / 2 : Nat) : Int) 2, Int.mul_assoc]
+    rw [h1, ← hmk, h2, h3]
+    omega
+  have cancel3 : ∀ a : Int, (q : Int) ∣ 3 * a → (q : Int) ∣ a := by
+    intro a ⟨k, hk⟩
+    rcases hq_mod3 with h31 | h32
+    · refine ⟨a - ((q / 3 : Nat) : Int) * k, ?_⟩
+      have hq_eq : (q : Int) = 3 * ((q / 3 : Nat) : Int) + 1 := by omega
+      have hmk : ((q / 3 : Nat) : Int) * (3 * a) = ((q / 3 : Nat) : Int) * ((q : Int) * k) := by
+        rw [hk]
+      have h1 : (q : Int) * (a - ((q / 3 : Nat) : Int) * k) =
+          (q : Int) * a - ((q / 3 : Nat) : Int) * ((q : Int) * k) := by
+        rw [Int.mul_sub, ← Int.mul_assoc, Int.mul_comm (q : Int) ((q / 3 : Nat) : Int), Int.mul_assoc]
+      have h2 : (q : Int) * a = 3 * (((q / 3 : Nat) : Int) * a) + a := by
+        rw [hq_eq, Int.add_mul, Int.one_mul, Int.mul_assoc]
+      have h3 : ((q / 3 : Nat) : Int) * (3 * a) = 3 * (((q / 3 : Nat) : Int) * a) := by
+        rw [← Int.mul_assoc, Int.mul_comm ((q / 3 : Nat) : Int) 3, Int.mul_assoc]
+      rw [h1, ← hmk, h2, h3]
+      omega
+    · apply cancel2 a
+      refine ⟨a - ((q / 3 : Nat) : Int) * k, ?_⟩
+      have hq_eq : (q : Int) = 3 * ((q / 3 : Nat) : Int) + 2 := by omega
+      have hmk : ((q / 3 : Nat) : Int) * (3 * a) = ((q / 3 : Nat) : Int) * ((q : Int) * k) := by
+        rw [hk]
+      have h1 : (q : Int) * (a - ((q / 3 : Nat) : Int) * k) =
+          (q : Int) * a - ((q / 3 : Nat) : Int) * ((q : Int) * k) := by
+        rw [Int.mul_sub, ← Int.mul_assoc, Int.mul_comm (q : Int) ((q / 3 : Nat) : Int), Int.mul_assoc]
+      have h2 : (q : Int) * a = 3 * (((q / 3 : Nat) : Int) * a) + 2 * a := by
+        rw [hq_eq, Int.add_mul, Int.mul_assoc]
+      have h3 : ((q / 3 : Nat) : Int) * (3 * a) = 3 * (((q / 3 : Nat) : Int) * a) := by
+        rw [← Int.mul_assoc, Int.mul_comm ((q / 3 : Nat) : Int) 3, Int.mul_assoc]
+      rw [h1, ← hmk, h2, h3]
+      omega
+  have cancel6 : ∀ a : Int, (q : Int) ∣ 6 * a → (q : Int) ∣ a := by
+    intro a h6
+    have h23 : (q : Int) ∣ 2 * (3 * a) := by
+      have heq : 6 * a = 2 * (3 * a) := by omega
+      rw [← heq]; exact h6
+    exact cancel3 a (cancel2 (3 * a) h23)
+  have hgood6 : ¬ ((q : Int) ∣ (2176782336 * tateDisc w)) := by
+    intro hbig
+    apply hgood
+    have hsplit : 2176782336 * tateDisc w =
+        6 * (6 * (6 * (6 * (6 * (6 * (6 * (6 * (6 * (6 * (6 * (6 * tateDisc w))))))))))) := by
+      omega
+    rw [hsplit] at hbig
+    exact cancel6 _ (cancel6 _ (cancel6 _ (cancel6 _ (cancel6 _ (cancel6 _
+      (cancel6 _ (cancel6 _ (cancel6 _ (cancel6 _ (cancel6 _ (cancel6 _ hbig)))))))))))
+  exact general_weierstrass_good_red_nonsingular w (q : Int) x y hgood6 hcurve hdy hdx
+  
 #print axioms cInfFromDisc_sound
 #print axioms certV2_provenance_implies_prime_good_red
 #print axioms strong_bsd_provenance_rejects_singular
@@ -448,5 +532,6 @@ theorem arch_all9_cInf_matches_tateDisc :
 #print axioms arch_flagship_cInf_matches_tateDisc
 #print axioms arch_all9_cInf_matches_tateDisc
 #print axioms general_weierstrass_good_red_nonsingular
+#print axioms general_weierstrass_prime_ge5_nonsingular
 
 end BSDCertStatements
