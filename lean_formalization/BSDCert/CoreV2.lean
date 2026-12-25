@@ -175,10 +175,31 @@ def wave8TamPoleCerts : List FiveGateCertV2 := [
 theorem wave8_tampole_count : wave8TamPoleCerts.length = 4 := rfl
 
 theorem wave8_tampole_verified : wave8TamPoleCerts.all checkCertV2 = true := by decide
+/-- **Universal Soundness Bridge (`checkCertV2` → Anomalous Euler-Factor Bound):**
+    For EVERY `FiveGateCertV2` certificate passing `checkCertV2`, the kernel
+    unconditionally certifies `p ≥ 5`, Hasse's bound `a_p² ≤ 4p`,
+    `0 < p + 1 - a_p < p²`, and `p² ∤ (p + 1 - a_p)` (`v_p(#E(𝔽_p)) ≤ 1`). -/
+theorem checkCertV2_implies_anomalous_euler_bound (c : FiveGateCertV2)
+    (h : checkCertV2 c = true) :
+    c.p ≥ 5 ∧
+    c.ap * c.ap ≤ 4 * (c.p : Int) ∧
+    0 < (c.p : Int) + 1 - c.ap ∧
+    (c.p : Int) + 1 - c.ap < (c.p : Int) * (c.p : Int) ∧
+    ¬ (((c.p : Int) * (c.p : Int)) ∣ ((c.p : Int) + 1 - c.ap)) := by
+  unfold checkCertV2 at h
+  dsimp only at h
+  simp only [Bool.and_eq_true, decide_eq_true_eq] at h
+  have h01 := h.1.1.1.1.1.1.1.1.1
+  have hp5 : c.p ≥ 5 := h01.1.1.1.1.1
+  have hh  : c.ap * c.ap ≤ 4 * (c.p : Int) := h01.2.1.1.1
+  have hlt := anomalous_hasse_lt_sq c.p c.ap hp5 hh
+  have hnd := anomalous_euler_vp_le_one c.p c.ap hp5 hh
+  exact ⟨hp5, hh, hlt.1, hlt.2, hnd⟩
 
 #print axioms anomalous_hasse_lt_sq
 #print axioms anomalous_euler_vp_le_one
 #print axioms wave8_tampole_count
 #print axioms wave8_tampole_verified
+#print axioms checkCertV2_implies_anomalous_euler_bound
 
 end BSDCertCoreV2
