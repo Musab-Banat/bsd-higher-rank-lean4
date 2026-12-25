@@ -2,8 +2,24 @@ cff-version: 1.2.0
 message: "If you use this software, formalization, or computational dataset, please cite it as below."
 title: "BSD Higher-Rank Pinch, Exterior-Power & Kernel-Certified Analytic CAP Laboratory (Lean 4.36.0 + C++20/AVX2 + PARI/GP 2.15.4)"
 version: 8.0.0
-date-released: 2026-12-21
+date-released: 2026-12-25
 license: CC-BY-4.0
+abstract: >-
+  Zero-Mathlib Lean 4.36.0 and C++/PARI/GP research laboratory investigating the
+  strong and p-adic Birch and Swinnerton-Dyer (BSD) conjectures for non-CM
+  elliptic curves of analytic ranks r = 2..5 over Q. Claims are strictly
+  separated into Classes A-E in RESEARCH_CLAIMS.csv (Class A: unconditional
+  pure-Core theorems in CoreV2, VerticalSoundness, StrongBSDStatements incl. 9/9
+  Archimedean cInf-to-tateDisc bridge, and HeightPositivity; Class B: 366 unique
+  5-gate p-adic Sha[p^inf] = 0 certificates conditional on BCS/Schneider and
+  PARI/GP; Class C: 166/166 local 2-isogeny obstructions and 100 unique minimal
+  Weierstrass Frobenius-trace provenance tuples; Class D: 9 Archimedean
+  numerical brackets; Class E: isolated open Strong BSD conjecture in
+  OpenConjecture.lean, excluded from Audit.lean). Strong BSD over Q for general
+  non-CM r >= 2 remains open. Developed and audited with assistance from Google
+  Gemini and Google Antigravity; all formal proofs are checked strictly by the
+  Lean 4.36.0 kernel in GitHub Actions CI under {propext, Classical.choice,
+  Quot.sound}.
 authors:
   - given-names: "Mus'ab"
     family-names: "Banat"
