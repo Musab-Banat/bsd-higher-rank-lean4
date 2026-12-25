@@ -321,7 +321,7 @@ theorem arch_all9_cInf_matches_tateDisc :
       have s4 : (216 * b6) * (216 * b6) = 46656 * (b6 * b6) := by
         rw [m2 216 216 b6 b6]; rfl
       have hc6_def : c6 = t1 - 216 * b6 := rfl
-      rw [hc6_def, Int.sub_mul, Int.mul_sub, Int.mul_sub, s3, s4, ht1]
+      rw [hc6_def, Int.sub_mul, Int.mul_sub t1 t1 (216 * b6), Int.mul_sub (216 * b6) t1 (216 * b6), s3, s4, ht1]
       simp only [t1, Int.sub_mul, s1, s2]
       omega
     have hub8 : 4 * (u * b8) = u * (b2 * b6) - u * (b4 * b4) := by
