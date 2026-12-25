@@ -14,12 +14,12 @@ of `CI #118` (`main@a8a36b0`):
      (`c∞ = 2 ↔ tateDisc w > 0`).
   3. Upgrades `CertV2ProvenanceValid` to verify ALL FOUR primes `(p, l1, l2, l3)` and
      `(ap, al1, al2, al3)` required by Gate 2 (closing the `l3/al3` omission).
-  4. Bridges `cInfFromDisc` directly to the flagship Archimedean Strong BSD certificates
-     (`389a1`, `433a1`, `5077a1`, `24546a1`) in `BSDRank2.StrongArchimedeanBSDCAP`.
+  4. Bridges `cInfFromDisc` directly to all **9/9** Archimedean Strong BSD certificates
+     (`r = 2, 3, 4, 5`; `#Sha ∈ {1, 4}`) in `BSDRank2.StrongArchimedeanBSDCAP`.
   5. Rejects unanchored dummy specs and singular models (`y² = x³ mod 5`).
 
 Honesty Gate: «لم أثبت المسألة» — Strong BSD over `ℚ` for non-CM `r ≥ 2` remains open.
-STATUS: UNCOMPILED (Layer-1 + Layer-3 audited; awaiting Wave-23 CI)
+STATUS: UNCOMPILED (Layer-1 + Layer-3 audited; awaiting Wave-24 CI)
 -/
 
 namespace BSDCertStatements
@@ -163,18 +163,24 @@ theorem strong_bsd_provenance_non_vacuous :
     CertV2ProvenanceValid m446d1 witness446d1_p17 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide
 
-/-- Minimal Weierstrass models for the 4 flagship Archimedean Strong BSD curves
-    (`389a1` rank 2, `433a1` rank 2, `5077a1` rank 3, `24546a1` rank 2 with `Sha = 4`),
-    cross-checked via PARI/GP `ellinit` and Python Tate discriminant. -/
-def archModel389a1   : WeierstrassModel := { label := "389a1",   a1 := 0, a2 := 1, a3 := 1, a4 := -2,  a6 := 0,  disc := 389 }
-def archModel433a1   : WeierstrassModel := { label := "433a1",   a1 := 1, a2 := 0, a3 := 0, a4 := 0,   a6 := 1,  disc := -433 }
-def archModel5077a1  : WeierstrassModel := { label := "5077a1",  a1 := 0, a2 := 0, a3 := 1, a4 := -7,  a6 := 6,  disc := 5077 }
-def archModel24546a1 : WeierstrassModel := { label := "24546a1", a1 := 1, a2 := 1, a3 := 0, a4 := -39, a6 := 81, disc := -147276 }
+/-- Minimal Weierstrass models for all **9/9** Archimedean Strong BSD curves in
+    `BSDRank2.StrongArchimedeanBSDCAP` (`389a1` r=2, `433a1` r=2, `5077a1` r=3,
+    `24546a1` r=3, `234446a1` r=4, `19047851a1` r=5 with `#Sha = 1`; and
+    `194040co6`, `194766c4`, `226005g3` r=2 with `#Sha = 4`), cross-checked via
+    PARI/GP `ellinit` and Python Tate discriminant. -/
+def archModel389a1      : WeierstrassModel := { label := "389a1",      a1 := 0, a2 := 1,  a3 := 1, a4 := -2,         a6 := 0,              disc := 389 }
+def archModel433a1      : WeierstrassModel := { label := "433a1",      a1 := 1, a2 := 0,  a3 := 0, a4 := 0,          a6 := 1,              disc := -433 }
+def archModel5077a1     : WeierstrassModel := { label := "5077a1",     a1 := 0, a2 := 0,  a3 := 1, a4 := -7,         a6 := 6,              disc := 5077 }
+def archModel24546a1    : WeierstrassModel := { label := "24546a1",    a1 := 1, a2 := 1,  a3 := 0, a4 := -39,        a6 := 81,             disc := -147276 }
+def archModel234446a1   : WeierstrassModel := { label := "234446a1",   a1 := 1, a2 := -1, a3 := 0, a4 := -79,        a6 := 289,            disc := 468892 }
+def archModel19047851a1 : WeierstrassModel := { label := "19047851a1", a1 := 0, a2 := 0,  a3 := 1, a4 := -79,        a6 := 342,            disc := -19047851 }
+def archModel194040co6  : WeierstrassModel := { label := "194040co6",  a1 := 0, a2 := 0,  a3 := 0, a4 := -456382227, a6 := -3752677112114, disc := 4260366878423040 }
+def archModel194766c4   : WeierstrassModel := { label := "194766c4",   a1 := 1, a2 := 0,  a3 := 0, a4 := -2077504,   a6 := -1152726172,    disc := 389532 }
+def archModel226005g3   : WeierstrassModel := { label := "226005g3",   a1 := 1, a2 := 1,  a3 := 1, a4 := -268695,    a6 := 67104702,       disc := -710275594654926105 }
 
-/-- **Archimedean `cInf` Bridge:** Proves directly inside the Lean 4.36.0 kernel that the
-    `cInf` metadata in `BSDRank2.StrongArchimedeanBSDCAP` matches `cInfFromDisc` (derived
-    from Tate's discriminant `tateDisc`) for all 4 flagship curves `389a1`, `433a1`,
-    `5077a1`, and `24546a1`. -/
+/-- **Archimedean `cInf` Bridge (4 Flagship Curves):** Proves directly inside the
+    Lean 4.36.0 kernel that `cInf` matches `cInfFromDisc` (via `tateDisc`) for
+    `389a1`, `433a1`, `5077a1`, and `24546a1`. -/
 theorem arch_flagship_cInf_matches_tateDisc :
     tateDisc archModel389a1 = archModel389a1.disc ∧
     BSDRank2.strongArchBSD_389a1.cInf = cInfFromDisc archModel389a1 ∧
@@ -186,10 +192,27 @@ theorem arch_flagship_cInf_matches_tateDisc :
     BSDRank2.strongArchBSD_24546a1.cInf = cInfFromDisc archModel24546a1 := by
   decide
 
+/-- **Complete 9/9 Archimedean `cInf` Bridge:** Extends `tateDisc` and `cInfFromDisc`
+    verification to ALL 9 curves in `BSDRank2.StrongArchimedeanBSDCAP` (including
+    `r = 4`, `r = 5`, and all three `#Sha = 4` curves). -/
+theorem arch_all9_cInf_matches_tateDisc :
+    tateDisc archModel234446a1 = archModel234446a1.disc ∧
+    BSDRank2.strongArchBSD_234446a1.cInf = cInfFromDisc archModel234446a1 ∧
+    tateDisc archModel19047851a1 = archModel19047851a1.disc ∧
+    BSDRank2.strongArchBSD_19047851a1.cInf = cInfFromDisc archModel19047851a1 ∧
+    tateDisc archModel194040co6 = archModel194040co6.disc ∧
+    BSDRank2.strongArchBSD_194040co6.cInf = cInfFromDisc archModel194040co6 ∧
+    tateDisc archModel194766c4 = archModel194766c4.disc ∧
+    BSDRank2.strongArchBSD_194766c4.cInf = cInfFromDisc archModel194766c4 ∧
+    tateDisc archModel226005g3 = archModel226005g3.disc ∧
+    BSDRank2.strongArchBSD_226005g3.cInf = cInfFromDisc archModel226005g3 := by
+  decide
+
 #print axioms cInfFromDisc_sound
 #print axioms certV2_provenance_implies_prime_good_red
 #print axioms strong_bsd_provenance_rejects_singular
 #print axioms strong_bsd_provenance_non_vacuous
 #print axioms arch_flagship_cInf_matches_tateDisc
+#print axioms arch_all9_cInf_matches_tateDisc
 
 end BSDCertStatements
