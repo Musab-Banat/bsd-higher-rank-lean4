@@ -1,14 +1,14 @@
 # LEMMAS_VERIFIED.md — Strong BSD Higher-Rank Non-CM Lab
 
-> **Honesty Gate:** «لم أثبت المسألة» — Strong Birch and Swinnerton-Dyer (leading coefficient formula over $\mathbb{Q}$ for non-CM curves of rank $r \ge 2$) remains open in general. All `Sha[p^∞] = 0` conclusions derived from 5-gate certificates are **conditional on BCS / Schneider** ($p$-adic BSD / Iwasawa main conjecture), and `v_p(L_p^(r))`, `v_p(Reg_p)` rely on **PARI/GP** as an external oracle.
+> **Honesty Gate:** «لم أثبت المسألة» — Strong Birch and Swinnerton-Dyer (leading coefficient formula over $\mathbb{Q}$ for non-CM curves of rank $r \ge 2$) remains open in general. All `Sha[p^∞] = 0` conclusions derived from 5-gate certificates ($p \ge 5$ ordinary; excluding $p = 2$ which is supersingular on `389a1`) are **conditional on non-CM Iwasawa / $p$-adic BSD frameworks (Kato, Skinner–Urban, Perrin-Riou) + a priori finiteness of $\mathrm{Sha}[p^\infty]$ and non-degeneracy of $\mathrm{Reg}_p$** (note: `"BCS"` was removed because Coates–Liang–Sujatha 2010 applies to CM curves, and Schneider 1985 alone is circular for $\mathrm{Sha}$ finiteness), plus external **PARI/GP** values for `v_p(L_p^(r))` and `v_p(Reg_p)`.
 
 ## 1. Latest Verified CI Baseline
 - **Repository:** `Musab-Banat/bsd-higher-rank-lean4` (`main`)
-- **Verified Commit:** `34f3fc2` (`Wave 24`)
-- **GitHub Actions Run:** `CI #142` (`#51725767190`) — **SUCCESS (GREEN, `2m 25s`)**
+- **Verified Commit:** `dae3cbf` (`Wave 28`)
+- **GitHub Actions Run:** `CI #153` (`#51764855292`) — **SUCCESS (GREEN, `2m 43s`)**
 - **Toolchain:** `leanprover/lean4:v4.36.0`
 - **Verified Counts:** **`366` unique `CI-VERIFIED` 5-gate certificates** + **`166/166` semantically sound 2-isogeny spaces** + **`6/6` vertical soundness bridges (`BSDCertVertical`)** + **`100` unique Weierstrass `ap` provenance tuples** (`89 + 16 - 5` overlapping; `0` orphan `.lean` files).
-- **Axiom Enforcement:** Strict allowlist `{propext, Classical.choice, Quot.sound}` on `BSDRank2.lean` (`219` `#print axioms` verified at `CI #142`, `0` violations) and `BSDCert/Audit.lean` (`46` `#print axioms`), plus explicit 23-axiom `BSD2_TIER3_AXIOMS` allowlist + forbidden-construct grep guard on `Audit.lean` via `scripts/audit_axioms.py` (`0 sorryAx`, `0 native_decide`, `0 _native.*`, `0 ofReduceBool`, `0 trustCompiler`).
+- **Axiom Enforcement:** Strict allowlist `{propext, Classical.choice, Quot.sound}` on `BSDRank2.lean` (`220` `#print axioms` verified at `CI #153`, incl. `checkCertV2_implies_anomalous_euler_bound`, `0` violations) and `BSDCert/Audit.lean` (`46` `#print axioms`), plus explicit 23-axiom `BSD2_TIER3_AXIOMS` allowlist + forbidden-construct grep guard on `Audit.lean` via `scripts/audit_axioms.py` (`0 sorryAx`, `0 native_decide`, `0 _native.*`, `0 ofReduceBool`, `0 trustCompiler`).
 
 ## 2. Verified Lemma Registry (Reusable Bricks)
 
