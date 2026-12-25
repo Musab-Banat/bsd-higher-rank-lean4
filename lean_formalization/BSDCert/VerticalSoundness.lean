@@ -337,11 +337,115 @@ def wave8Wave11Provenance : List (WeierstrassModel × Nat × Int) := [
 theorem wave8_wave11_ap_provenance_verified :
     wave8Wave11Provenance.all (fun t => checkApProvenance t.1 t.2.1 t.2.2) = true := by decide
 
+/-- **Universal Short-Weierstrass Non-Singularity Theorem (Silverman AEC III.1.4(a), pure Core):**
+    For EVERY modulus `q : Int`, coefficients `A B : Int`, and affine point `(x, y) : Int × Int`,
+    if `q` does not divide the short-Weierstrass discriminant `-16 * (4 * A^3 + 27 * B^2)`,
+    then `(x, y)` cannot simultaneously lie on `y² ≡ x³ + A*x + B (mod q)` and vanish
+    both Jacobian partial derivatives `2*y ≡ 0 (mod q)` and `3*x² + A ≡ 0 (mod q)`. -/
+theorem short_weierstrass_good_red_nonsingular (q A B x y : Int)
+    (hgood : ¬ (q ∣ (-16 * (4 * A * A * A + 27 * B * B))))
+    (hcurve : q ∣ (y * y - (x * x * x + A * x + B)))
+    (hdy : q ∣ (2 * y))
+    (hdx : q ∣ (3 * x * x + A)) : False := by
+  apply hgood
+  set f  : Int := x * x * x + A * x + B
+  set df : Int := 3 * x * x + A
+  set g  : Int := 2 * A * x + 3 * B
+  have h1 : q ∣ (2 * y) * (2 * y) := Int.dvd_mul_of_dvd_left hdy (2 * y)
+  have h2 : q ∣ 4 * (y * y - f) := Int.dvd_mul_of_dvd_right hcurve 4
+  have h4y : (2 * y) * (2 * y) - 4 * (y * y - f) = 4 * f := by
+    have hmul : (2 * y) * (2 * y) = 4 * (y * y) := by
+      calc (2 * y) * (2 * y)
+          = 2 * (y * (2 * y)) := Int.mul_assoc 2 y (2 * y)
+        _ = 2 * ((2 * y) * y) := by rw [Int.mul_comm y (2 * y)]
+        _ = 2 * (2 * (y * y)) := by rw [Int.mul_assoc 2 y y]
+        _ = (2 * 2) * (y * y) := (Int.mul_assoc 2 2 (y * y)).symm
+        _ = 4 * (y * y) := rfl
+    rw [hmul, Int.mul_sub]; omega
+  have h4f : q ∣ 4 * f := by
+    rw [← h4y]; exact Int.dvd_sub h1 h2
+  have h12f : q ∣ 3 * (4 * f) := Int.dvd_mul_of_dvd_right h4f 3
+  have h4xdf : q ∣ (4 * x) * df := Int.dvd_mul_of_dvd_right hdx (4 * x)
+  have h4g_eq : 3 * (4 * f) - (4 * x) * df = 4 * g := by
+    have hx3 : (4 * x) * (3 * x * x) = 12 * (x * x * x) := by
+      calc (4 * x) * (3 * x * x)
+          = (4 * x) * (3 * (x * x)) := by rw [Int.mul_assoc 3 x x]
+        _ = 4 * (x * (3 * (x * x))) := Int.mul_assoc 4 x (3 * (x * x))
+        _ = 4 * ((3 * (x * x)) * x) := by rw [Int.mul_comm x (3 * (x * x))]
+        _ = 4 * (3 * (x * x * x)) := by rw [Int.mul_assoc 3 (x * x) x]
+        _ = (4 * 3) * (x * x * x) := (Int.mul_assoc 4 3 (x * x * x)).symm
+        _ = 12 * (x * x * x) := rfl
+    have hax : (4 * x) * A = 4 * (A * x) := by
+      calc (4 * x) * A = 4 * (x * A) := Int.mul_assoc 4 x A
+        _ = 4 * (A * x) := by rw [Int.mul_comm x A]
+    have h2ax : 2 * A * x = 2 * (A * x) := Int.mul_assoc 2 A x
+    simp only [f, df, g, Int.mul_add, hx3, hax, h2ax]
+    omega
+  have h4g : q ∣ 4 * g := by
+    rw [← h4g_eq]; exact Int.dvd_sub h12f h4xdf
+  have hT1 : q ∣ (64 * A * A) * df := Int.dvd_mul_of_dvd_right hdx (64 * A * A)
+  have hT2 : q ∣ (12 * (2 * A * x - 3 * B)) * (4 * g) :=
+    Int.dvd_mul_of_dvd_right h4g (12 * (2 * A * x - 3 * B))
+  have hdiff : (64 * A * A) * df - (12 * (2 * A * x - 3 * B)) * (4 * g) =
+      16 * (4 * A * A * A + 27 * B * B) := by
+    have hsq : (2 * A * x - 3 * B) * (2 * A * x + 3 * B) =
+        4 * (A * A * (x * x)) - 9 * (B * B) := by
+      have hcomm : (2 * A * x) * (3 * B) = (3 * B) * (2 * A * x) := Int.mul_comm _ _
+      have hp2 : (2 * A * x) * (2 * A * x) = 4 * (A * A * (x * x)) := by
+        calc (2 * A * x) * (2 * A * x)
+            = (2 * (A * x)) * (2 * (A * x)) := by rw [Int.mul_assoc 2 A x]
+          _ = 2 * ((A * x) * (2 * (A * x))) := Int.mul_assoc 2 (A * x) (2 * (A * x))
+          _ = 2 * ((2 * (A * x)) * (A * x)) := by rw [Int.mul_comm (A * x) (2 * (A * x))]
+          _ = 2 * (2 * ((A * x) * (A * x))) := by rw [Int.mul_assoc 2 (A * x) (A * x)]
+          _ = 4 * ((A * x) * (A * x)) := by rw [← Int.mul_assoc 2 2]; rfl
+          _ = 4 * (A * (x * (A * x))) := by rw [Int.mul_assoc A x (A * x)]
+          _ = 4 * (A * ((A * x) * x)) := by rw [Int.mul_comm x (A * x)]
+          _ = 4 * (A * (A * (x * x))) := by rw [Int.mul_assoc A x x]
+          _ = 4 * (A * A * (x * x)) := by rw [Int.mul_assoc A A (x * x)]
+      have hr2 : (3 * B) * (3 * B) = 9 * (B * B) := by
+        calc (3 * B) * (3 * B)
+            = 3 * (B * (3 * B)) := Int.mul_assoc 3 B (3 * B)
+          _ = 3 * ((3 * B) * B) := by rw [Int.mul_comm B (3 * B)]
+          _ = 3 * (3 * (B * B)) := by rw [Int.mul_assoc 3 B B]
+          _ = 9 * (B * B) := by rw [← Int.mul_assoc 3 3]; rfl
+      rw [Int.sub_mul, Int.mul_add, Int.mul_add, hcomm, hp2, hr2]
+      omega
+    have hL1 : (64 * A * A) * (3 * x * x) = 192 * (A * A * (x * x)) := by
+      calc (64 * A * A) * (3 * x * x)
+          = (64 * (A * A)) * (3 * (x * x)) := by rw [Int.mul_assoc 64 A A, Int.mul_assoc 3 x x]
+        _ = 64 * ((A * A) * (3 * (x * x))) := Int.mul_assoc 64 (A * A) (3 * (x * x))
+        _ = 64 * ((3 * (x * x)) * (A * A)) := by rw [Int.mul_comm (A * A) (3 * (x * x))]
+        _ = 64 * (3 * ((x * x) * (A * A))) := by rw [Int.mul_assoc 3 (x * x) (A * A)]
+        _ = 192 * ((x * x) * (A * A)) := by rw [← Int.mul_assoc 64 3]; rfl
+        _ = 192 * (A * A * (x * x)) := by rw [Int.mul_comm (x * x) (A * A)]
+    have hL2 : (64 * A * A) * A = 64 * (A * A * A) := by
+      calc (64 * A * A) * A = 64 * (A * A) * A := by rw [Int.mul_assoc 64 A A]
+        _ = 64 * (A * A * A) := Int.mul_assoc 64 (A * A) A
+    have hR : (12 * (2 * A * x - 3 * B)) * (4 * g) =
+        48 * ((2 * A * x - 3 * B) * (2 * A * x + 3 * B)) := by
+      calc (12 * (2 * A * x - 3 * B)) * (4 * g)
+          = 12 * ((2 * A * x - 3 * B) * (4 * g)) := Int.mul_assoc 12 _ _
+        _ = 12 * ((4 * g) * (2 * A * x - 3 * B)) := by rw [Int.mul_comm (2 * A * x - 3 * B) (4 * g)]
+        _ = 12 * (4 * (g * (2 * A * x - 3 * B))) := by rw [Int.mul_assoc 4 g _]
+        _ = 48 * (g * (2 * A * x - 3 * B)) := by rw [← Int.mul_assoc 12 4]; rfl
+        _ = 48 * ((2 * A * x - 3 * B) * g) := by rw [Int.mul_comm g _]
+    have h4a3 : 4 * A * A * A = 4 * (A * A * A) := by
+      rw [Int.mul_assoc 4 A A, Int.mul_assoc 4 (A * A) A]
+    have h27b2 : 27 * B * B = 27 * (B * B) := Int.mul_assoc 27 B B
+    rw [hR, hsq]
+    simp only [df, Int.mul_add, hL1, hL2, h4a3, h27b2, Int.mul_sub]
+    omega
+  have h16 : q ∣ 16 * (4 * A * A * A + 27 * B * B) := by
+    rw [← hdiff]; exact Int.dvd_sub hT1 hT2
+  rw [Int.neg_mul 16 _]
+  exact Int.dvd_neg.mpr h16
+
 #print axioms isPrimeNat_sound
 #print axioms obstructedLocal_mod_int_sound
 #print axioms weierstrass_disc_nonzero_mod
 #print axioms ap_provenance_sound
 #print axioms singular_counterexample_rejected
 #print axioms wave8_wave11_ap_provenance_verified
+#print axioms short_weierstrass_good_red_nonsingular
 
 end BSDCertVertical
