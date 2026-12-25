@@ -855,7 +855,7 @@ theorem tateDisc_weierstrassScale_eq (w : WeierstrassModel) (u : Int) :
   have hu26 : u2 * u6 = u8 := by
     rw [hu6_eq, Int.mul_comm u2 (u4 * u2), Int.mul_assoc u4 u2 u2]
   have hu48 : u4 * u8 = u12 := by
-    dsimp only [u12]; rw [hu6_eq, m2 u4 u4 u2 u2, Int.mul_comm u4 u8]; rfl
+    dsimp only [u12]; rw [hu6_eq, m2 u4 u4 u2 u2, Int.mul_comm u4 u8]
   have hu246 : u2 * u4 * u6 = u12 := by
     dsimp only [u12]; rw [Int.mul_comm u2 u4, ← hu6_eq]
   have hu444 : u4 * u4 * u4 = u12 := by
