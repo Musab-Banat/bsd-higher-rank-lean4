@@ -98,6 +98,7 @@ import BSDCert.StrongArchimedean263Wave65
 import BSDCert.MazurCompositeVelu689Wave66
 import BSDCert.Rank2CompositeCasselsWave67
 import BSDCert.MazurTenTwelveCompleteWave68
+import BSDCert.StrongArchimedean291Wave69
 
 -- Kernel Axiom Audit for all 125+ Headline Theorems across Phases I–VI:
 #print axioms BSDRank2.rank2_pinch_forces_semisimple_and_exact_corank
@@ -681,3 +682,16 @@ import BSDCert.MazurTenTwelveCompleteWave68
 #print axioms BSDCertMazur1012Wave68.velu12_kernel_on_curve
 #print axioms BSDCertMazur1012Wave68.complete_mazur_cyclic_tower_2_to_12
 #print axioms BSDCertMazur1012Wave68.mazur1012_flagship_witnesses
+-- Wave 69 (291-Curve Unified Atlas, 649/649 Bad Primes = 436 Tame + 213 Wild & Katz-1981 1862a2 psi3 Torsion Obstruction):
+#print axioms BSDCertArchWave69.wave69_curve_counts
+#print axioms BSDCertArchWave69.wave69_pos_oval_isolated
+#print axioms BSDCertArchWave69.wave69_neg_root_isolated
+#print axioms BSDCertArchWave69.wave69_pos_sturm_all_eq_three
+#print axioms BSDCertArchWave69.wave69_neg_sturm_all_eq_one
+#print axioms BSDCertArchWave69.wave69_tame_count
+#print axioms BSDCertArchWave69.wave69_all_tame_verified
+#print axioms BSDCertArchWave69.wave69_wild_count
+#print axioms BSDCertArchWave69.wave69_grand_total_649_bad_primes
+#print axioms BSDCertArchWave69.wave69_all_wild_verified
+#print axioms BSDCertArchWave69.wave69_1856d_tors_free_verified
+#print axioms BSDCertArchWave69.wave69_1862a2_katz_torsion_free_verified
