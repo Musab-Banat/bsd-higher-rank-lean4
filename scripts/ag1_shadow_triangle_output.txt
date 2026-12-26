@@ -1,0 +1,48 @@
+[0;31m  ***   Warning: new maximum stack size = 1024000000 (976.563 Mbytes).[0m
+=== PART 1: 389a1 MULTI-PRIME SHADOW & PROJECTIVE TRIANGLE SWEEP (p=5,7,11) ===
+  [389a1 p=5 D=-11] a=(6,22) [mod p:(1,2)] det_s=-436 v_p(det_s)=0 qprec=99 bprec=99 vmin_sh=0
+  [389a1 p=5 D=-19] a=(78,40) [mod p:(3,0)] det_s=-8374 v_p(det_s)=0 qprec=99 bprec=99 vmin_sh=0
+TRIANGLE 389a1   p=5  N=389  ap=-3   M=125  D=(-11,-19) s=(11,113) a1=(6,22) a2=(78,40) v_p=(0,0,0)
+LEAN_TRI 389a1 5 125 -11 -19 11 113 6 22 78 40 84 -293 1 -67 99 -1169
+  [389a1 p=7 D=-19] a=(54,18) [mod p:(5,4)] det_s=468 v_p(det_s)=0 qprec=99 bprec=99 vmin_sh=0
+INCOMPLETE 389a1   p=7  found=1
+  [389a1 p=11 D=-7] a=(1143,582) [mod p:(10,10)] det_s=-1070646 v_p(det_s)=0 qprec=99 bprec=99 vmin_sh=0
+  [389a1 p=11 D=-19] a=(95,56) [mod p:(7,1)] det_s=-83754 v_p(det_s)=1 qprec=99 bprec=99 vmin_sh=0
+TRIANGLE 389a1   p=11 N=389  ap=-4   M=1331 D=(-7,-19) s=(686,1286) a1=(1143,582) a2=(95,56) v_p=(0,1,0)
+TANGENCY_DETECTED 389a1 p=11 D=(-7,-19) v_p=(0,1,0)!!
+
+=== PART 2: 12-CURVE RANK-2 BENCHMARK PROJECTIVE TRIANGLE CENSUS (p=5) ===
+NOTE 433a1 p=5 (ANOMALOUS ap=-4)
+  [433a1 p=5 D=-11] a=(11,2) [mod p:(1,2)] det_s=0 v_p(det_s)=99 qprec=99 bprec=99 vmin_sh=-2
+INCOMPLETE 433a1   p=5  found=1
+NOTE 446d1 p=5 (ANOMALOUS ap=-4)
+  [446d1 p=5 D=-19] a=(9,13) [mod p:(4,3)] det_s=75 v_p(det_s)=2 qprec=99 bprec=99 vmin_sh=-2
+INCOMPLETE 446d1   p=5  found=1
+NOTE 563a1 p=5 (ANOMALOUS ap=-4)
+INCOMPLETE 563a1   p=5  found=0
+  [571b1 p=5 D=-19] a=(21,4) [mod p:(1,4)] det_s=-166 v_p(det_s)=0 qprec=99 bprec=99 vmin_sh=0
+INCOMPLETE 571b1   p=5  found=1
+  [643a1 p=5 D=-11] a=(5,12) [mod p:(0,2)] det_s=11 v_p(det_s)=0 qprec=99 bprec=99 vmin_sh=0
+  [643a1 p=5 D=-19] a=(13,21) [mod p:(3,1)] det_s=-2 v_p(det_s)=0 qprec=99 bprec=99 vmin_sh=0
+TRIANGLE 643a1   p=5  N=643  ap=-2   M=25   D=(-11,-19) s=(3,5) a1=(5,12) a2=(13,21) v_p=(0,0,0)
+LEAN_TRI 643a1 5 25 -11 -19 3 5 5 12 13 21 16 7 12 -1 24 -49
+SKIP 655a1 p=5 (bad reduction)
+NOTE 664a1 p=5 (ANOMALOUS ap=-4)
+  [664a1 p=5 D=-11] a=(6,21) [mod p:(1,1)] det_s=105 v_p(det_s)=1 qprec=-1 bprec=99 vmin_sh=-1
+INCOMPLETE 664a1   p=5  found=1
+NOTE 681c1 p=5 (ANOMALOUS ap=-4)
+  [681c1 p=5 D=-19] a=(14,24) [mod p:(4,4)] det_s=200 v_p(det_s)=2 qprec=99 bprec=99 vmin_sh=-2
+INCOMPLETE 681c1   p=5  found=1
+  [707a1 p=5 D=-11] a=(17,20) [mod p:(2,0)] det_s=-172 v_p(det_s)=0 qprec=99 bprec=99 vmin_sh=0
+  [707a1 p=5 D=-19] a=(10,21) [mod p:(0,1)] det_s=-55 v_p(det_s)=1 qprec=99 bprec=99 vmin_sh=0
+TRIANGLE 707a1   p=5  N=707  ap=-3   M=25   D=(-11,-19) s=(5,16) a1=(17,20) a2=(10,21) v_p=(0,1,0)
+TANGENCY_DETECTED 707a1 p=5 D=(-11,-19) v_p=(0,1,0)!!
+  [709a1 p=5 D=-11] a=(0,17) [mod p:(0,2)] det_s=221 v_p(det_s)=0 qprec=99 bprec=99 vmin_sh=0
+  [709a1 p=5 D=-19] a=(24,5) [mod p:(4,0)] det_s=-487 v_p(det_s)=0 qprec=99 bprec=99 vmin_sh=0
+TRIANGLE 709a1   p=5  N=709  ap=-3   M=25   D=(-11,-19) s=(13,23) a1=(0,17) a2=(24,5) v_p=(0,0,0)
+LEAN_TRI 709a1 5 25 -11 -19 13 23 0 17 24 5 6 53 2 -39 3 -49
+SKIP 1483a1 p=5 (supersingular ap=0)
+
+=== PART 3: 5077a1 RANK-3 STRICT HYPERPLANE & SHADOW PLANES (p=5) ===
+5077a1 gens=[[1, 0], [2, 0], [0, 2]] | H_str mod 25 = (6, 10, 16) [mod 5: (1,0,1)]
+=== DONE ===
