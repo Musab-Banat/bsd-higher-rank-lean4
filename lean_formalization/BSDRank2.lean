@@ -84,6 +84,7 @@ import BSDCert.VeluFiveIsogenyWave53
 import BSDCert.CasselsIsogenyInvarianceWave54
 import BSDCert.VeluSevenIsogenyWave55
 import BSDCert.StrongArchimedean252Wave56
+import BSDCert.WeierstrassProvenanceClosureWave57
 
 -- Kernel Axiom Audit for all 125+ Headline Theorems across Phases I–VI:
 #print axioms BSDRank2.rank2_pinch_forces_semisimple_and_exact_corank
@@ -524,3 +525,28 @@ import BSDCert.StrongArchimedean252Wave56
 #print axioms BSDCertArchWave56.wave56_total_363_bad_primes
 #print axioms BSDCertArchWave56.wave56_all_bad_primes_p_ge5_verified
 #print axioms BSDCertArchWave56.wave56_all62_tors_free_verified
+-- Wave 57 (100% Zero-Oracle ap Provenance Closure across ALL 501/501 Certs, 224/224 Curves, 1,015 Unique Tuples!):
+#print axioms BSDCertProvWave57.w57ProvB1_verified
+#print axioms BSDCertProvWave57.w57ProvB2_verified
+#print axioms BSDCertProvWave57.w57ProvB3_verified
+#print axioms BSDCertProvWave57.w57ProvB4_verified
+#print axioms BSDCertProvWave57.w57ProvB5_verified
+#print axioms BSDCertProvWave57.w57ProvB6_verified
+#print axioms BSDCertProvWave57.w57ProvB7_verified
+#print axioms BSDCertProvWave57.w57ProvB8_verified
+#print axioms BSDCertProvWave57.w57ProvB9_verified
+#print axioms BSDCertProvWave57.w57ProvB10_verified
+#print axioms BSDCertProvWave57.w57ProvB11_verified
+#print axioms BSDCertProvWave57.w57ProvB12_verified
+#print axioms BSDCertProvWave57.w57ProvB13_verified
+#print axioms BSDCertProvWave57.w57ProvB14_verified
+#print axioms BSDCertProvWave57.w57ProvB15_verified
+#print axioms BSDCertProvWave57.w57ProvB16_verified
+#print axioms BSDCertProvWave57.w57ProvB17_verified
+#print axioms BSDCertProvWave57.w57ProvB18_verified
+#print axioms BSDCertProvWave57.w57ProvB19_verified
+#print axioms BSDCertProvWave57.w57ProvB20_verified
+#print axioms BSDCertProvWave57.w57ProvB21_verified
+#print axioms BSDCertProvWave57.wave57_provenance_count
+#print axioms BSDCertProvWave57.wave57_total_1015_provenance_tuples
+#print axioms BSDCertProvWave57.wave57_all_512_ap_provenance_verified
