@@ -1,0 +1,51 @@
+# Wave 3 Verified Outputs Summary (Tracks 1 & 2)
+
+## Track 1: Exact W_j-Valuation Law (22/22 rows: vh=0 [10/10], vh=1 [7/7], vh=2 [5/5])
+446d1 p=5 D=-19   h=1 (vh=0) | v(W1,W2)=(1,1) vW=1 | v(det(sv,W))=3 | v(det_pa)=1 | v(det_norm)=2
+446d1 p=5 D=-71   h=7 (vh=0) | v(W1,W2)=(1,1) vW=1 | v(det(sv,W))=3 | v(det_pa)=1 | v(det_norm)=2
+446d1 p=5 D=-79   h=5 (vh=1) | v(W1,W2)=(2,2) vW=2 | v(det(sv,W))=3 | v(det_pa)=0 | v(det_norm)=1
+446d1 p=5 D=-131  h=5 (vh=1) | v(W1,W2)=(2,2) vW=2 | v(det(sv,W))=3 | v(det_pa)=0 | v(det_norm)=1
+446d1 p=5 D=-139  h=3 (vh=0) | v(W1,W2)=(1,1) vW=1 | v(det(sv,W))=3 | v(det_pa)=1 | v(det_norm)=2
+446d1 p=5 D=-151  h=7 (vh=0) | v(W1,W2)=(1,1) vW=1 | v(det(sv,W))=4 | v(det_pa)=2 | v(det_norm)=3
+446d1 p=5 D=-179  h=5 (vh=1) | v(W1,W2)=(2,2) vW=2 | v(det(sv,W))=3 | v(det_pa)=0 | v(det_norm)=1
+681c1 p=5 D=-19   h=1 (vh=0) | v(W1,W2)=(1,1) vW=1 | v(det(sv,W))=3 | v(det_pa)=1 | v(det_norm)=2
+681c1 p=5 D=-79   h=5 (vh=1) | v(W1,W2)=(2,2) vW=2 | v(det(sv,W))=3 | v(det_pa)=0 | v(det_norm)=1
+681c1 p=5 D=-119  h=10(vh=1) | v(W1,W2)=(2,2) vW=2 | v(det(sv,W))=3 | v(det_pa)=0 | v(det_norm)=1
+681c1 p=5 D=-179  h=5 (vh=1) | v(W1,W2)=(2,2) vW=2 | v(det(sv,W))=3 | v(det_pa)=0 | v(det_norm)=1
+643a1 p=3 D=-35   h=2 (vh=0) | v(W1,W2)=(1,1) vW=1 | v(det(sv,W))=5 | v(det_pa)=3 | v(det_norm)=4
+643a1 p=3 D=-47   h=5 (vh=0) | v(W1,W2)=(1,1) vW=1 | v(det(sv,W))=3 | v(det_pa)=1 | v(det_norm)=2
+643a1 p=3 D=-59   h=3 (vh=1) | v(W1,W2)=(2,2) vW=2 | v(det(sv,W))=3 | v(det_pa)=0 | v(det_norm)=1
+643a1 p=3 D=-71   h=7 (vh=0) | v(W1,W2)=(1,1) vW=1 | v(det(sv,W))=5 | v(det_pa)=3 | v(det_norm)=4
+389a1 p=3 D=-11   h=1 (vh=0) | v(W1,W2)=(1,1) vW=1 | v(det(sv,W))=4 | v(det_pa)=2 | v(det_norm)=3
+389a1 p=3 D=-35   h=2 (vh=0) | v(W1,W2)=(1,1) vW=1 | v(det(sv,W))=3 | v(det_pa)=1 | v(det_norm)=2
+# New Wave 3 prediction confirmed (p^2 | h(K), vh=2):
+PREDICT 389a1 p=3 D=-335  h=18(vh=2) vzQ=1 | vW=3 v(detW)=3 | v(det_pa)=-1 | v(pa)=-1 | v(det_norm)=0
+PREDICT 389a1 p=3 D=-419  h=9 (vh=2) vzQ=1 | vW=3 v(detW)=4 | v(det_pa)= 0 | v(pa)=-1 | v(det_norm)=1
+PREDICT 389a1 p=3 D=-491  h=9 (vh=2) vzQ=1 | vW=2 v(detW)=2 | v(det_pa)=-2 | v(pa)=-2 | v(det_norm)=0
+PREDICT 643a1 p=3 D=-491  h=9 (vh=2) vzQ=1 | vW=3 v(detW)=3 | v(det_pa)=-1 | v(pa)=-1 | v(det_norm)=0
+PREDICT 643a1 p=3 D=-527  h=18(vh=2) vzQ=1 | vW=3 v(detW)=3 | v(det_pa)=-1 | v(pa)=-1 | v(det_norm)=0
+
+## First-Ever Transverse Anomalous p=3 Projective Triangles (M=9)
+ANOM_TRI 643a1 p=3 M=9 D=(-491[h9],-527[h18]) va=(-1,-1) q=(33,33) b=(18,18) v_p=[0, 0, 0]
+  LEAN_TRI 643a1 3 9 -491 -527 7 7 8 3 0 7 1 -4 7 38 5 31
+ANOM_TRI 389a1 p=3 M=9 D=(-335[h18],-491[h9]) sp=85 va=(-1,-1) q=(53,18) b=(53,18) v_p=[0, 0, 0]
+  LEAN_TRI 389a1 3 9 -335 -491 8 2 5 0 0 4 8 -9 2 7 5 11
+
+## Track 2: Additional MTTPadicLCert Bridge-I Exports (levelN=2)
+MTT_HEADER 655a1 p=7 ap=-3 levelN=2 q=343 scale=2 alpha=179 alInv=23 inv2=172 inv3=229 invPm1=286 mom=(0,0,0) v2=999 len=294
+MTT_HEADER 681c1 p=7 ap=-3 levelN=2 q=343 scale=2 alpha=179 alInv=23 inv2=172 inv3=229 invPm1=286 mom=(0,0,147) v2=2 len=294
+MTT_HEADER 709a1 p=7 ap=-4 levelN=2 q=343 scale=1 alpha=304 alInv=299 inv2=172 inv3=229 invPm1=286 mom=(0,0,0) v2=999 len=294
+MTT_HEADER 563a1 p=7 ap=-5 levelN=2 q=343 scale=2 alpha=16 alInv=193 inv2=172 inv3=229 invPm1=286 mom=(0,0,147) v2=2 len=294
+MTT_HEADER 5077a1 p=5 ap=-4 levelN=2 q=125 scale=1 alpha=66 alInv=36 inv2=63 inv3=42 invPm1=94 mom=(0,0,0) v2=999 len=100
+
+## Track 2: 234446a1 Local Reduction & mt=26 Tamagawa Clearing (c_2=2, c_117223=2)
+234446a1 globalred=[234446, [1, 0, 0, 0]] tamagawa=4
+234446a1 localred(2)=[1, 6, [1, 0, 0, 0], 2] localred(7)=[0, 1, [1, 0, 0, 0], 1]
+234446a1 p=7 (mt=26) vl=1 H_str=[45, 31, 5, 0]
+  D=-19   (h=1, va=1, q=28, b=28): H_K=[20, 43, 28, 39]
+  D=-55   (h=4, va=1, q=40, b=34): H_K=[21, 28, 46, 28]
+  D=-87   (h=6, va=1, q=38, b=38): H_K=[34, 16, 36, 24]
+
+## Track 3: Exact Degree-8 Formal Logarithms (PARI/GP ellformallog)
+389a1 formallog: t + 1/3*t^3 + 1/2*t^4 - 3/5*t^5 + t^6 - 5/7*t^7 - 3/2*t^8 + O(t^9)
+5077a1 formallog: t + 1/2*t^4 - 14/5*t^5 + 24/7*t^7 - 21/2*t^8 + O(t^9)
