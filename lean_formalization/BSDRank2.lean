@@ -78,6 +78,8 @@ import BSDCert.WeierstrassProvenanceWave19
 import BSDCert.SilvermanPsi4Wave50
 import BSDCert.Wave20Batch
 import BSDCert.WeierstrassProvenanceWave20
+import BSDCert.StrongArchimedean190Wave51
+import BSDCert.VeluThreeIsogenyWave52
 
 -- Kernel Axiom Audit for all 125+ Headline Theorems across Phases I–VI:
 #print axioms BSDRank2.rank2_pinch_forces_semisimple_and_exact_corank
@@ -461,3 +463,24 @@ import BSDCert.WeierstrassProvenanceWave20
 #print axioms BSDCertProvWave20.w20ProvB7_verified
 #print axioms BSDCertProvWave20.wave20_provenance_count
 #print axioms BSDCertProvWave20.wave20_all_ap_provenance_verified
+-- Waves 51 & 52 (190-Curve Unified Atlas, 275 Bad Primes & Universal Velu 3-Isogeny / phi_hat_3 o phi_3 = [3]):
+#print axioms BSDCertArchWave51.wave51_count
+#print axioms BSDCertArchWave51.wave51_total_190_curve_atlas
+#print axioms BSDCertArchWave51.wave51_all89_full_bridge_verified
+#print axioms BSDCertArchWave51.wave51_pos_oval_isolated
+#print axioms BSDCertArchWave51.wave51_neg_root_isolated
+#print axioms BSDCertArchWave51.wave51_pos_sturm_all_eq_three
+#print axioms BSDCertArchWave51.wave51_neg_sturm_all_eq_one
+#print axioms BSDCertArchWave51.wave51_bad_primes_count
+#print axioms BSDCertArchWave51.wave51_total_275_bad_primes
+#print axioms BSDCertArchWave51.wave51_all_bad_primes_p_ge5_verified
+#print axioms BSDCertArchWave51.wave51_all89_tors_free_verified
+#print axioms BSDCertArchWave51.wave51_unified_wave19_20_arch_and_padic
+#print axioms BSDCertVelu3Wave52.tate3_disc_eq
+#print axioms BSDCertVelu3Wave52.velu3_dual_disc_law
+#print axioms BSDCertVelu3Wave52.velu3_origin_order3
+#print axioms BSDCertVelu3Wave52.velu3_differential_pullback
+#print axioms BSDCertVelu3Wave52.velu3_isogeny_preserves_curve
+#print axioms BSDCertVelu3Wave52.velu3_dual_psi3_factor
+#print axioms BSDCertVelu3Wave52.velu3_dual_comp_eq_mult3
+#print axioms BSDCertVelu3Wave52.velu3_flagship_witnesses
