@@ -103,6 +103,9 @@ import BSDCert.MazurNonCyclicCompleteWave70
 import BSDCert.EllipticDivisibilitySomos4AndTriplingWave71
 import BSDCert.NontrivialShaSpectrumWave72
 import BSDCert.StrongArchimedean303Wave73
+import BSDCert.MazurNonCyclicChainWave74
+import BSDCert.Rank2Degree3And5CasselsWave75
+import BSDCert.StrongArchimedean332Wave76
 
 -- Kernel Axiom Audit for all 125+ Headline Theorems across Phases I–VI:
 #print axioms BSDRank2.rank2_pinch_forces_semisimple_and_exact_corank
@@ -728,3 +731,26 @@ import BSDCert.StrongArchimedean303Wave73
 #print axioms BSDCertArchWave73.wave73_wild_count
 #print axioms BSDCertArchWave73.wave73_grand_total_679_bad_primes
 #print axioms BSDCertArchWave73.wave73_all_wild_verified
+-- Wave 74 (Universal Non-Cyclic Mazur Chain X1(2,8)->X1(2,4)->X1(2,2) & Exact Orders {4,6,8}):
+#print axioms BSDCertMazurNonCyclicChainWave74.tate24_three_velu2_quotients
+#print axioms BSDCertMazurNonCyclicChainWave74.tate26_exact_order6_point
+#print axioms BSDCertMazurNonCyclicChainWave74.tate28_exact_order8_and_velu2_to_tate24
+#print axioms BSDCertMazurNonCyclicChainWave74.tate24Hom_velu2_to_tate22
+#print axioms BSDCertMazurNonCyclicChainWave74.noncyclic_chain_flagship_witnesses
+-- Wave 75 (Complete Cremona N<5000 Degree-3 & Degree-5 Rank-2 Isogeny Cassels Atlas -> 332 Unique Curves):
+#print axioms BSDCertRank2IsoWave75.wave75_count_30_and_332_total
+#print axioms BSDCertRank2IsoWave75.wave75_all30_full_bridge_verified
+#print axioms BSDCertRank2IsoWave75.wave75_exact_period_ratio_d_edges_verified
+#print axioms BSDCertRank2IsoWave75.wave75_period_index_1_edges_verified
+#print axioms BSDCertRank2IsoWave75.wave75_four_new_3iso_9x_reg_drops_verified
+-- Wave 76 (332-Curve Complete Unified Atlas & 751/751 Bad Primes = 502 Tame + 249 Wild, incl. j=0 CM Handler):
+#print axioms BSDCertArchWave76.wave76_counts_332
+#print axioms BSDCertArchWave76.wave76_pos_oval_isolated
+#print axioms BSDCertArchWave76.wave76_neg_root_isolated
+#print axioms BSDCertArchWave76.wave76_pos_sturm_all_eq_three
+#print axioms BSDCertArchWave76.wave76_neg_sturm_all_eq_one
+#print axioms BSDCertArchWave76.wave76_tame_count
+#print axioms BSDCertArchWave76.wave76_all_tame_verified
+#print axioms BSDCertArchWave76.wave76_wild_count
+#print axioms BSDCertArchWave76.wave76_grand_total_751_bad_primes
+#print axioms BSDCertArchWave76.wave76_all_wild_verified
