@@ -1,0 +1,24 @@
+=== AUDIT 389a1@3 D=-491 AT sp=85 ===
+W3LAW 389a1 p=3 D=-491  h=9 (vh=2) vzQ=1 | vW=3 v(detW)=3 | v(det_pa)=-1 | v(det_norm)=0 | sp=85
+W3LAW 389a1 p=3 D=-335  h=18(vh=2) vzQ=1 | vW=3 v(detW)=3 | v(det_pa)=-1 | v(det_norm)=0 | sp=85
+W3LAW 389a1 p=3 D=-419  h=9 (vh=2) vzQ=1 | vW=3 v(detW)=4 | v(det_pa)= 0 | v(det_norm)=1 | sp=85
+=== CHECK WHICH RANK-2 CURVES ARE ANOMALOUS AT p=3,5,7 ===
+ANOM 389a1 p=3 ap=-2 m=6
+ANOM 433a1 p=3 ap=-2 m=6
+ANOM 433a1 p=5 ap=-4 m=10
+ANOM 446d1 p=5 ap=-4 m=10
+ANOM 563a1 p=5 ap=-4 m=10
+ANOM 571b1 p=3 ap=-2 m=6
+ANOM 643a1 p=3 ap=-2 m=6
+ANOM 664a1 p=5 ap=-4 m=10
+ANOM 681c1 p=5 ap=-4 m=10
+ANOM 707a1 p=3 ap=-2 m=6
+=== NEW ANOMALOUS CURVE-TWIST W_j MEASUREMENTS (sp=85) ===
+W3LAW 433a1 p=5 D=-79   h=5 (vh=1) vzQ=3 | vW=3 v(detW)=3 | v(det_pa)= 0 | v(det_norm)=0 | sp=85
+W3LAW 563a1 p=5 D=-79   h=5 (vh=1) vzQ=1 | vW=2 v(detW)=3 | v(det_pa)= 0 | v(det_norm)=1 | sp=85
+W3LAW 664a1 p=5 D=-79   h=5 (vh=1) vzQ=1 | vW=2 v(detW)=3 | v(det_pa)= 0 | v(det_norm)=1 | sp=85
+W3LAW 571b1 p=3 D=-35   h=2 (vh=0) vzQ=1 | vW=1 v(detW)=3 | v(det_pa)= 1 | v(det_norm)=2 | sp=85
+SKIP 655a1 p=3 (ap=-3 not anom)
+SKIP 655a1 p=3 (ap=-3 not anom)
+SKIP 655a1 p=3 (ap=-3 not anom)
+=== DONE ===
