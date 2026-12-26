@@ -59,6 +59,16 @@ import BSDRank2.TwoIsogenyWave8Soundness
 import BSDCert.Audit
 import BSDRank2.HigherRankStrongBSDCAP
 import BSDRank2.BirchFrickeMTTCAP
+import BSDCert.RealComponentsBridgeWave38
+import BSDCert.TateKodairaSoundnessWave39
+import BSDCert.StrongBSDScaleFreeWave40
+import BSDCert.StrongArchimedeanExpandedWave41
+import BSDCert.StrongArchimedean75Wave43
+import BSDCert.HigherRankEndToEndWave42
+import BSDCert.Curve75TorsionWave44
+import BSDCert.WeierstrassGroupLawWave45
+import BSDCert.Wave18Batch
+import BSDCert.WeierstrassProvenanceWave18
 
 -- Kernel Axiom Audit for all 125+ Headline Theorems across Phases I–VI:
 #print axioms BSDRank2.rank2_pinch_forces_semisimple_and_exact_corank
@@ -300,3 +310,82 @@ import BSDRank2.BirchFrickeMTTCAP
 #print axioms BSDCertProvWave12_17.provBatch4_verified
 #print axioms BSDCertProvWave12_17.wave12_17_provenance_count
 #print axioms BSDCertProvWave12_17.wave12_17_all_89_ap_provenance_verified
+-- Waves 38-45 & Wave 18 (75-Curve Archimedean Atlas, Kodaira/Ogg-Saito, Group Law, 400 Certs, 198 Provenance Tuples):
+#print axioms BSDCertRealComponents.weierstrass_complete_square_eq
+#print axioms BSDCertRealComponents.depressed_cubic_eq
+#print axioms BSDCertRealComponents.depressedDisc_eq_tateDisc
+#print axioms BSDCertRealComponents.depressedDisc_pos_iff
+#print axioms BSDCertRealComponents.depressedDisc_neg_iff
+#print axioms BSDCertRealComponents.pos_disc_implies_depressedA_neg
+#print axioms BSDCertRealComponents.sturm_div_identity_1
+#print axioms BSDCertRealComponents.sturm_div_identity_2
+#print axioms BSDCertRealComponents.sturm_root_count_eq_three_of_pos_disc
+#print axioms BSDCertRealComponents.sturm_root_count_eq_one_of_neg_disc
+#print axioms BSDCertRealComponents.cInfFromDisc_iff_sturm_roots
+#print axioms BSDCertRealComponents.arch_pos_disc_all5_oval_isolated
+#print axioms BSDCertRealComponents.arch_neg_disc_all4_root_isolated
+#print axioms BSDCertTateKodaira.c4Of_weierstrassShift_invariant
+#print axioms BSDCertTateKodaira.c6Of_weierstrassShift_invariant
+#print axioms BSDCertTateKodaira.c4Of_weierstrassScale_eq
+#print axioms BSDCertTateKodaira.c6Of_weierstrassScale_eq
+#print axioms BSDCertTateKodaira.j_invariant_weierstrassIso_invariant
+#print axioms BSDCertTateKodaira.scale_divisibility_of_dvd
+#print axioms BSDCertTateKodaira.minimal_of_not_all_dvd
+#print axioms BSDCertTateKodaira.ogg_saito_universal_p_ge5
+#print axioms BSDCertTateKodaira.additive_tamagawa_le_four
+#print axioms BSDCertTateKodaira.arch_all9_16_bad_primes_p_ge5_verified
+#print axioms BSDCertScaleFree.strongBSD_isoInvariantSpec_iff
+#print axioms BSDCertScaleFree.hasExactPadicVal_unique
+#print axioms BSDCertScaleFree.prime_not_dvd_mul
+#print axioms BSDCertScaleFree.exactVal_mul
+#print axioms BSDCertScaleFree.strongBSD_cassels_tate_parity_pinch
+#print axioms BSDCertScaleFree.strongArchBSD_sha_unique_sharp
+#print axioms BSDCertScaleFree.arch_all9_full_bridge_and_unique_sha
+#print axioms BSDCertArchWave41.wave41_all14_full_bridge_and_unique_sha
+#print axioms BSDCertArchWave41.wave41_pos_disc_oval_isolated
+#print axioms BSDCertArchWave41.wave41_neg_disc_root_isolated
+#print axioms BSDCertArchWave41.wave41_all_bad_primes_p_ge5_verified
+#print axioms BSDCertArchWave41.wave41_all23_arch_strong_bsd_certified
+#print axioms BSDCertArchWave43.wave43_count
+#print axioms BSDCertArchWave43.wave43_all52_full_bridge_verified
+#print axioms BSDCertArchWave43.wave43_pos_sturm_all_eq_three
+#print axioms BSDCertArchWave43.wave43_neg_sturm_all_eq_one
+#print axioms BSDCertArchWave43.wave43_pos_iso_count
+#print axioms BSDCertArchWave43.wave43_all_pos_oval_isolated
+#print axioms BSDCertArchWave43.wave43_neg_iso_count
+#print axioms BSDCertArchWave43.wave43_all_neg_root_isolated
+#print axioms BSDCertArchWave43.wave43_bad_primes_count
+#print axioms BSDCertArchWave43.wave43_all_bad_primes_p_ge5_verified
+#print axioms BSDCertArchWave43.wave43_total_75_curve_atlas
+#print axioms BSDCertHigherRankWave42.exists_smallest_prime_dvd
+#print axioms BSDCertHigherRankWave42.torsion_trivial_of_good_red_pair
+#print axioms BSDCertHigherRankWave42.checkTorsFreePair_sound
+#print axioms BSDCertHigherRankWave42.rank3_wave41_all5_tors_free_witnesses
+#print axioms BSDCertHigherRankWave42.all8_heightV8_and_arch_full_bridge
+#print axioms BSDCertHigherRankWave42.all20_pRegV7_unified_with_arch_strong_bsd
+#print axioms BSDCertTorsionWave44.tfBatch1_verified
+#print axioms BSDCertTorsionWave44.tfBatch2_verified
+#print axioms BSDCertTorsionWave44.tfBatch3_verified
+#print axioms BSDCertTorsionWave44.wave44_all69_count
+#print axioms BSDCertTorsionWave44.wave44_all69_plus_6_eq_75
+#print axioms BSDCertTorsionWave44.wave44_all69_tors_free_verified
+#print axioms BSDCertGroupLawWave45.weierstrass_eq_iff_four_mul
+#print axioms BSDCertGroupLawWave45.negY_involutive
+#print axioms BSDCertGroupLawWave45.negY_preserves_weierstrass
+#print axioms BSDCertGroupLawWave45.two_torsion_iff_cubic_root
+#print axioms BSDCertGroupLawWave45.thirty_six_mul_cubicFwDeriv_eq_p1
+#print axioms BSDCertGroupLawWave45.dfdx_at_two_torsion_eq_neg_p1
+#print axioms BSDCertGroupLawWave45.depressed_cubic_bezout_resultant
+#print axioms BSDCertGroupLawWave45.nonsingular_two_torsion_of_disc_ne_zero
+#print axioms BSDCertGroupLawWave45.chord_secant_hom_factor
+#print axioms BSDCertGroupLawWave45.chord_sum_preserves_weierstrass
+#print axioms BSDCertGroupLawWave45.all6_nontrivial_torsion_rational_witnesses
+#print axioms BSDCertWave18.wave18_count
+#print axioms BSDCertWave18.wave18_verified
+#print axioms BSDCertProvWave18.wave18_all_tateDisc_match
+#print axioms BSDCertProvWave18.w18ProvB1_verified
+#print axioms BSDCertProvWave18.w18ProvB2_verified
+#print axioms BSDCertProvWave18.w18ProvB3_verified
+#print axioms BSDCertProvWave18.w18ProvB4_verified
+#print axioms BSDCertProvWave18.wave18_provenance_count
+#print axioms BSDCertProvWave18.wave18_all_ap_provenance_verified
