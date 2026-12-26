@@ -92,6 +92,9 @@ import BSDCert.WildRamificationTateTwoThreeWave61
 import BSDCert.SilvermanDivisionPolyTowerWave62
 import BSDCert.PadicLFunctionalEqAndExceptionalZeroWave63
 import BSDCert.HeightMatrixRank4AndFlagshipWave64
+import BSDCert.Wave21Batch
+import BSDCert.WeierstrassProvenanceWave21
+import BSDCert.StrongArchimedean263Wave65
 
 -- Kernel Axiom Audit for all 125+ Headline Theorems across Phases I–VI:
 #print axioms BSDRank2.rank2_pinch_forces_semisimple_and_exact_corank
@@ -621,3 +624,26 @@ import BSDCert.HeightMatrixRank4AndFlagshipWave64
 #print axioms BSDCertHeight4Wave64.reg4_isogeny_scale
 #print axioms BSDCertHeight4Wave64.flagship_9_curves_height_matrices_sylvester_verified
 #print axioms BSDCertHeight4Wave64.rank2_3iso_height_matrix_scaling_verified
+-- Wave 21 (11 New Unique p=5 Ordinary 5-Gate Certificates across N=4081..5221 -> 512 Total Certs / 235 Curves):
+#print axioms BSDCertWave21.wave21_count
+#print axioms BSDCertWave21.wave21_total_512_certs
+#print axioms BSDCertWave21.wave21_verified
+-- Provenance Wave 21 (33 New Weierstrass Frobenius Trace Tuples -> 1,048 Total Tuples, 100% of 512/512 Certs):
+#print axioms BSDCertProvWave21.wave21_all_tateDisc_match
+#print axioms BSDCertProvWave21.wave21_provenance_count
+#print axioms BSDCertProvWave21.wave21_total_provenance_tuples
+#print axioms BSDCertProvWave21.wave21_all_ap_provenance_verified
+-- Wave 65 (263-Curve Unified Atlas, 100% of 235/235 p-adic Curves, 384 Tame + 180 Wild = 564 Total Bad Primes):
+#print axioms BSDCertArchWave65.wave65_count
+#print axioms BSDCertArchWave65.wave65_total_263_curve_atlas
+#print axioms BSDCertArchWave65.wave65_all11_full_bridge_verified
+#print axioms BSDCertArchWave65.wave65_pos_oval_isolated
+#print axioms BSDCertArchWave65.wave65_neg_root_isolated
+#print axioms BSDCertArchWave65.wave65_pos_sturm_all_eq_three
+#print axioms BSDCertArchWave65.wave65_neg_sturm_all_eq_one
+#print axioms BSDCertArchWave65.wave65_bad_primes_count
+#print axioms BSDCertArchWave65.wave65_total_384_tame_564_all_bad_primes
+#print axioms BSDCertArchWave65.wave65_all_bad_primes_p_ge5_verified
+#print axioms BSDCertArchWave65.wave65_all11_tors_free_verified
+#print axioms BSDCertArchWave65.wave65_all11_good_at_2_and_3
+#print axioms BSDCertArchWave65.wave65_unified_wave21_arch_and_padic
