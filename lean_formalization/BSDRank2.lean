@@ -80,6 +80,8 @@ import BSDCert.Wave20Batch
 import BSDCert.WeierstrassProvenanceWave20
 import BSDCert.StrongArchimedean190Wave51
 import BSDCert.VeluThreeIsogenyWave52
+import BSDCert.VeluFiveIsogenyWave53
+import BSDCert.CasselsIsogenyInvarianceWave54
 
 -- Kernel Axiom Audit for all 125+ Headline Theorems across Phases I–VI:
 #print axioms BSDRank2.rank2_pinch_forces_semisimple_and_exact_corank
@@ -484,3 +486,19 @@ import BSDCert.VeluThreeIsogenyWave52
 #print axioms BSDCertVelu3Wave52.velu3_dual_psi3_factor
 #print axioms BSDCertVelu3Wave52.velu3_dual_comp_eq_mult3
 #print axioms BSDCertVelu3Wave52.velu3_flagship_witnesses
+-- Waves 53 & 54 (X0(5) Velu 5-Isogeny & Cassels Strong BSD Isogeny Invariance across 6 Pairs / 12 Curves):
+#print axioms BSDCertVelu5Wave53.tate5_disc_eq
+#print axioms BSDCertVelu5Wave53.velu5_dual_disc_law
+#print axioms BSDCertVelu5Wave53.velu5_kernel_on_curve
+#print axioms BSDCertVelu5Wave53.velu5_differential_pullback
+#print axioms BSDCertVelu5Wave53.velu5_isogeny_preserves_curve
+#print axioms BSDCertVelu5Wave53.velu5_flagship_witnesses
+#print axioms BSDCertCasselsWave54.prime_dvd_mul_iff
+#print axioms BSDCertCasselsWave54.prime_dvd_pow_iff
+#print axioms BSDCertCasselsWave54.velu_bad_prime_support_eq
+#print axioms BSDCertCasselsWave54.velu_valuation_sum_law
+#print axioms BSDCertCasselsWave54.velu_2_3_5_disc_swap_tower
+#print axioms BSDCertCasselsWave54.cassels_strong_bsd_invariance
+#print axioms BSDCertCasselsWave54.cassels_isogeny_preserves_even_vp
+#print axioms BSDCertCasselsWave54.all6_isogeny_pairs_cassels_bsd_verified
+#print axioms BSDCertCasselsWave54.flagship_pairs_match_universal_tate_families
