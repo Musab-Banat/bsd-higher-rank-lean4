@@ -89,6 +89,9 @@ import BSDCert.RegulatorHeightGramWave58
 import BSDCert.VeluFourIsogenyAndCompositeCasselsWave59
 import BSDCert.CasselsTateSquareWave60
 import BSDCert.WildRamificationTateTwoThreeWave61
+import BSDCert.SilvermanDivisionPolyTowerWave62
+import BSDCert.PadicLFunctionalEqAndExceptionalZeroWave63
+import BSDCert.HeightMatrixRank4AndFlagshipWave64
 
 -- Kernel Axiom Audit for all 125+ Headline Theorems across Phases I–VI:
 #print axioms BSDRank2.rank2_pinch_forces_semisimple_and_exact_corank
@@ -596,3 +599,25 @@ import BSDCert.WildRamificationTateTwoThreeWave61
 #print axioms BSDCertWildWave61.wild_all180_verified
 #print axioms BSDCertWildWave61.wild_sharp_p3_ceiling_witness
 #print axioms BSDCertWildWave61.silverman_pge5_criterion_fails_at_p2
+-- Wave 62 (Complete Silverman Division-Poly Tower psi3..psi7, phi3, Universal E[2]∩E[n]={O} & X1(n) Vanishing):
+#print axioms BSDCertDivPolyWave62.psi4_5_6_7_at_two_torsion
+#print axioms BSDCertDivPolyWave62.two_torsion_disjoint_from_psi3_to_psi7
+#print axioms BSDCertDivPolyWave62.psi_3_4_5_vanish_on_tate_families
+#print axioms BSDCertDivPolyWave62.psi7_vanishes_on_tate7
+#print axioms BSDCertDivPolyWave62.division_poly_flagship_witnesses
+-- Wave 63 (p-adic L-Function Functional-Equation Parity, Anomalous Euler Valuation Law & MTT Exceptional Zero Algebra):
+#print axioms BSDCertPadicLWave63.frobenius_euler_norm_identity
+#print axioms BSDCertPadicLWave63.anomalous_criterion_mod_p
+#print axioms BSDCertPadicLWave63.anomalous_euler_exact_vals
+#print axioms BSDCertPadicLWave63.padicL_parity_from_root_number
+#print axioms BSDCertPadicLWave63.even_root_number_vanishing_forces_rank_ge_two
+#print axioms BSDCertPadicLWave63.mtt_exceptional_zero_jump
+#print axioms BSDCertPadicLWave63.mtt_leading_coeff_valuation_law
+#print axioms BSDCertPadicLWave63.flagship_padic_euler_witnesses
+-- Wave 64 (Rank-4 Height Gram Sylvester Criterion det4, Isogeny Scaling & 9 Flagship Curves Ranks 2-4 incl. 5077a1 & 234446a1):
+#print axioms BSDCertHeight4Wave64.reg4_schur_complement_identity
+#print axioms BSDCertHeight4Wave64.quad4_schur_exact
+#print axioms BSDCertHeight4Wave64.reg4_pos_of_pos_def
+#print axioms BSDCertHeight4Wave64.reg4_isogeny_scale
+#print axioms BSDCertHeight4Wave64.flagship_9_curves_height_matrices_sylvester_verified
+#print axioms BSDCertHeight4Wave64.rank2_3iso_height_matrix_scaling_verified
