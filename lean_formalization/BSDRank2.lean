@@ -99,6 +99,7 @@ import BSDCert.MazurCompositeVelu689Wave66
 import BSDCert.Rank2CompositeCasselsWave67
 import BSDCert.MazurTenTwelveCompleteWave68
 import BSDCert.StrongArchimedean291Wave69
+import BSDCert.MazurNonCyclicCompleteWave70
 
 -- Kernel Axiom Audit for all 125+ Headline Theorems across Phases I–VI:
 #print axioms BSDRank2.rank2_pinch_forces_semisimple_and_exact_corank
@@ -695,3 +696,10 @@ import BSDCert.StrongArchimedean291Wave69
 #print axioms BSDCertArchWave69.wave69_all_wild_verified
 #print axioms BSDCertArchWave69.wave69_1856d_tors_free_verified
 #print axioms BSDCertArchWave69.wave69_1862a2_katz_torsion_free_verified
+-- Wave 70 (Universal Non-Cyclic Mazur Families X1(2,2..8) -> 100% Complete 15-Group Mazur (1977) Torsion Atlas + Universal cInf=2 Sturm Corollary):
+#print axioms BSDCertMazurNonCyclicWave70.tate22_disc_and_full_2torsion
+#print axioms BSDCertMazurNonCyclicWave70.tate24_disc_and_order4_point
+#print axioms BSDCertMazurNonCyclicWave70.tate26_disc_and_full_splitting
+#print axioms BSDCertMazurNonCyclicWave70.tate28_disc_and_full_splitting
+#print axioms BSDCertMazurNonCyclicWave70.noncyclic_mazur_always_two_real_components
+#print axioms BSDCertMazurNonCyclicWave70.mazur_noncyclic_flagship_witnesses
