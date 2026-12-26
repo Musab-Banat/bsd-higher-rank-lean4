@@ -1,0 +1,24 @@
+[0;31m  ***   Warning: new maximum stack size = 1024000000 (976.563 Mbytes).[0m
+=== WAVE B: MULTI-CURVE HEEGNER BASE COLLAPSE & KOLYVAGIN RING-CLASS REVIVAL ===
+HEEG 389a1  N=389 D=-19  h=1 B0=337  | nearest=(-1,0) | |z1-L|=5.11 e-57 | l=13(|x|=0.6625) l=29(|x|=4.5849) 
+HEEG 643a1  N=643 D=-11  h=1 B0=567  | nearest=(-1,1) | |z1-L|=7.73 e-57 | l=13(|x|=3.4749) l=17(|x|=3.6354) 
+HEEG 643a1  N=643 D=-19  h=1 B0=445  | nearest=(-1,2) | |z1-L|=8.92 e-57 | l=13(|x|=3.7144) l=29(|x|=11.5583) 
+HEEG 709a1  N=709 D=-11  h=1 B0=663  | nearest=(-1,-1) | |z1-L|=5.25 e-56 | l=13(|x|=3.4366) l=17(|x|=7.9125) 
+HEEG 709a1  N=709 D=-19  h=1 B0=119  | nearest=(1,0) | |z1-L|=1.05 e-56 | l=13(|x|=4.3751) l=29(|x|=1.7216) 
+
+=== WAVE C: BRIDGE I REGULATOR UNIT SWEEP (5 <= p <= 200) ACROSS ALL 14 CURVES ===
+REG 389a1    r=2 ord=43 unit=43/43 | nonunit=[]                   | ss=[107]          | anom=[]
+REG 433a1    r=2 ord=42 unit=40/42 | nonunit=[[5, -2], [13, 1]]   | ss=[89, 191]      | anom=[5]
+REG 446d1    r=2 ord=42 unit=39/42 | nonunit=[[5, -1], [7, 1], [17, -2]] | ss=[19, 61]       | anom=[5, 17]
+REG 563a1    r=2 ord=44 unit=42/44 | nonunit=[[5, -1], [71, -2]]  | ss=[]             | anom=[5, 71]
+REG 571b1    r=2 ord=43 unit=43/43 | nonunit=[]                   | ss=[79]           | anom=[]
+REG 643a1    r=2 ord=41 unit=41/41 | nonunit=[]                   | ss=[43, 67, 167]  | anom=[]
+REG 655a1    r=2 ord=41 unit=38/41 | nonunit=[[7, 1], [31, 1], [43, -2]] | ss=[127]          | anom=[43]
+REG 664a1    r=2 ord=39 unit=37/39 | nonunit=[[5, -2], [59, 1]]   | ss=[23, 103, 179, 181] | anom=[5]
+REG 681c1    r=2 ord=41 unit=38/41 | nonunit=[[5, -2], [113, -2], [131, -2]] | ss=[47, 157, 191] | anom=[5, 113, 131]
+REG 707a1    r=2 ord=40 unit=39/40 | nonunit=[[29, 1]]            | ss=[43, 67]       | anom=[]
+REG 709a1    r=2 ord=43 unit=40/43 | nonunit=[[5, 1], [7, 2], [29, -2]] | ss=[61]           | anom=[29]
+REG 1483a1   r=2 ord=40 unit=37/40 | nonunit=[[31, -2], [47, -2], [127, -2]] | ss=[5, 19, 101, 179] | anom=[31, 47, 127]
+REG 5077a1   r=3 ord=41 unit=40/41 | nonunit=[[5, -2]]            | ss=[37, 41, 103]  | anom=[5]
+REG 234446a1 r=4 ord=42 unit=39/42 | nonunit=[[5, -2], [7, 1], [157, 1]] | ss=[59, 101]      | anom=[5]
+=== DONE ===

@@ -1,0 +1,18 @@
+=== NON-UNIT REGULATOR PRIMES (v_exc > 0) CHECK (n = 4) ===
+NONUNIT 433a1   p=13 ord=2 vL=3 vR=3 L/R=1 + O(13^2)
+NONUNIT 655a1   p=31 ERR stack overflow (1GB)
+NONUNIT 707a1   p=29 ERR stack overflow (1GB)
+
+=== p = 11 ACROSS ALL 12 BENCHMARK RANK-2 CURVES (n = 3) ===
+P11 389a1   ap=-4   ord=2 vL=2 vR=2 L/R=1 + O(11^3)
+P11 433a1   ap=-4   ord=2 vL=2 vR=2 L/R=1 + O(11^3)
+P11 446d1   ap=-5   ord=2 vL=2 vR=2 L/R=1 + O(11^3)
+P11 563a1   ap=-4   ord=2 vL=2 vR=2 L/R=1 + O(11^3)
+P11 571b1   ap=-3   ord=2 vL=2 vR=2 L/R=1 + O(11^3)
+P11 643a1   ap=-6   ord=2 vL=2 vR=2 L/R=1 + O(11^3)
+P11 655a1   ap=-4   ord=2 vL=2 vR=2 L/R=1 + O(11^3)
+P11 664a1   ap=-3   ord=2 vL=2 vR=2 L/R=1 + O(11^3)
+P11 681c1   ap=-5   ord=2 vL=2 vR=2 L/R=1 + O(11^3)
+P11 707a1   ap=-4   ord=2 vL=2 vR=2 L/R=1 + O(11^3)
+P11 709a1   ap=-1   ord=2 vL=2 vR=2 L/R=1 + O(11^3)
+P11 1483a1  ERR stack overflow (1GB at n=3)
