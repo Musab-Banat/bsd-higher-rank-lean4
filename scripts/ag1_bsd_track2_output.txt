@@ -1,0 +1,29 @@
+=== AG1 BSD TRACK 2 HIGH-PRECISION ANALYTIC CAP AUDIT (115 digits) ===
+CURVE=389a1       N=389       r=2 tors=1 tam=1   Omega=4.98042512171 Reg=0.15246017794314 LDLT_min=0.327000773652 L^(r)/r!=0.75931650028843 sha_est=1.0000000000000
+CURVE=5077a1      N=5077      r=3 tors=1 tam=1   Omega=4.15168798309 Reg=0.41714355875838 LDLT_min=0.668205165652 L^(r)/r!=1.7318499001193 sha_est=1.0000000000000
+CURVE=234446a1    N=234446    r=4 tors=1 tam=2   Omega=2.97267184726 Reg=1.5043448882753 LDLT_min=0.983708340500 L^(r)/r!=8.9438473959009 sha_est=1.0000000000000
+CURVE=19047851a1  N=19047851  r=5 tors=1 tam=1   Omega=2.04764078971 Reg=14.790527570131 LDLT_min=1.10171675365 (L-deriv skipped: N>500k)
+CURVE=194040co6   N=194040    r=2 tors=2 tam=4   Omega=0.0326638501000 Reg=107.04894931199 LDLT_min=10.1429354195 L^(r)/r!=13.986523334741 sha_est=4.0000000000000
+CURVE=194766c4    N=194766    r=2 tors=2 tam=2   Omega=0.125751764154 Reg=73.029393944917 LDLT_min=8.40494045106 L^(r)/r!=18.367150247398 sha_est=4.0000000000000
+CURVE=226005g3    N=226005    r=2 tors=4 tam=8   Omega=0.269785289731 Reg=14.136135654473 LDLT_min=2.99403398231 L^(r)/r!=7.6274429064424 sha_est=4.0000000000000
+
+=== 389a1 BDP / Auxiliary Imaginary Quadratic Fields & p-adic L (MTT) ===
+p=5  ap=-3   Lp(0)=O(5^4) Lp''(0)/2=4 + 3*5^2 + 2*5^3 + O(5^4)
+p=7  ap=-5   Lp(0)=O(7^4) Lp''(0)/2=1 + 6*7 + 2*7^2 + 3*7^3 + O(7^4)
+p=11 ap=-4   Lp(0)=O(11^3) Lp''(0)/2=9 + 7*11 + 6*11^2 + O(11^3)
+K=Q(sqrt(-7)) [SPLIT chi_K(389)=+1]: N=19061 rootno=-1 L'(E^K,1)=4.42329194408 | chi_K(5,7,11)=(-1,0,1)
+K=Q(sqrt(-11)) [SPLIT chi_K(389)=+1]: N=47069 rootno=-1 L'(E^K,1)=7.93688976950 | chi_K(5,7,11)=(1,-1,0)
+K=Q(sqrt(-19)) [SPLIT chi_K(389)=+1]: N=140429 rootno=-1 L'(E^K,1)=9.07562770980 | chi_K(5,7,11)=(1,1,1)
+WALD_TWIST D=-3: N=3501 rootno=1 L(E^D,1)=4.55353317105
+WALD_TWIST D=-8: N=24896 rootno=1 L(E^D,1)=2.78845819898
+WALD_TWIST D=-43: N=719261 rootno=1 L(E^D,1)=10.8247385001
+
+=== EXACT SILVERMAN VIII.4 TWO-SIDED HEIGHT CHECK ON ALL 7 CURVES ===
+HEIGHT 389a1       g=1      g|D=1 M=1       M2=3                    ok=1
+HEIGHT 5077a1      g=1      g|D=1 M=1       M2=14                   ok=1
+HEIGHT 234446a1    g=4      g|D=1 M=6       M2=55                   ok=1
+HEIGHT 19047851a1  g=1      g|D=1 M=10      M2=59421                ok=1
+HEIGHT 194040co6   g=2401   g|D=1 M=255990  M2=1816744678019056209  ok=1
+HEIGHT 194766c4    g=4      g|D=1 M=5488    M2=271792548180391      ok=1
+HEIGHT 226005g3    g=3721   g|D=1 M=620     M2=25089379             ok=1
+=== DONE ===
