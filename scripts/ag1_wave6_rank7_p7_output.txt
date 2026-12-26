@@ -1,0 +1,12 @@
+E7 p=7 ap=-4 m=12 mt=12 M=49 vl=1 H_str=[0, 43, 1, 10, 11, 20, 18]
+  PLANE #1 D=-31   hK=3 va=1 qv=32 bv=28 row=[24, 1, 14, 12, 43, 27, 29]
+  PLANE #2 D=-47   hK=5 va=1 qv=36 bv=38 row=[40, 5, 43, 37, 45, 22, 48]
+  PLANE #3 D=-87   hK=6 va=1 qv=46 bv=40 row=[20, 27, 39, 31, 21, 22, 17]
+  PLANE #4 D=-103  hK=5 va=1 qv=36 bv=38 row=[5, 9, 29, 29, 48, 38, 29]
+  PLANE #5 D=-111  hK=8 va=1 qv=36 bv=38 row=[15, 48, 17, 31, 37, 33, 14]
+  PLANE #6 D=-227  hK=5 va=1 qv=36 bv=22 row=[16, 19, 9, 35, 22, 43, 31]
+  PLANE #7 D=-251  hK=7 va=0 qv=36 bv=38 row=[8, 40, 25, 21, 39, 39, 28]
+  PLANE #8 D=-339  hK=6 va=1 qv=36 bv=38 row=[5, 3, 1, 13, 31, 34, 40]
+  PLANE #9 D=-411  hK=6 va=1 qv=36 bv=38 row=[35, 24, 45, 10, 41, 41, 19]
+Total verified planes=9
+NO_FULL_7_SIMPLEX_IN_9_PLANES

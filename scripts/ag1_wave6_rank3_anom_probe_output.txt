@@ -1,0 +1,31 @@
+oncurve=[1, 1, 1] detReg=0.417144
+5077a1 p=5 ap=-4 m=10 vl=1 sv_mod25=[16, 6, 10] sv_mod125=[116, 6, 85]
+  5077a1 D=-11   h=1 vzQ=3 va=0 vW=[0, 0, 0] W_mod25=[13, 12, 23]
+  5077a1 D=-31   h=3 vzQ=2 va=0 vW=[0, 1, 0] W_mod25=[11, 15, 18]
+  5077a1 D=-39   h=4 vzQ=2 va=0 vW=[0, 0, 0] W_mod25=[23, 1, 1]
+  5077a1 D=-51   h=2 vzQ=3 va=0 vW=[0, 0, 0] W_mod25=[24, 1, 9]
+  5077a1 D=-91   h=2 vzQ=2 va=0 vW=[0, 0, 0] W_mod25=[14, 3, 3]
+  5077a1 D=-111  h=8 vzQ=2 va=0 vW=[2, 0, 0] W_mod25=[0, 8, 1]
+  5077a1 D=-139  h=3 vzQ=2 va=0 vW=[0, 2, 0] W_mod25=[16, 0, 18]
+Checking all pairs (7 twists):
+  pair (-11  [h1,z3], -31  [h3,z2]): v5(det3_raw)=2 v5(det3_norm)=1
+  pair (-11  [h1,z3], -39  [h4,z2]): v5(det3_raw)=2 v5(det3_norm)=1
+  pair (-11  [h1,z3], -51  [h2,z3]): v5(det3_raw)=2 v5(det3_norm)=1
+  pair (-11  [h1,z3], -91  [h2,z2]): v5(det3_raw)=2 v5(det3_norm)=1
+  pair (-11  [h1,z3], -111 [h8,z2]): v5(det3_raw)=2 v5(det3_norm)=1
+  pair (-11  [h1,z3], -139 [h3,z2]): v5(det3_raw)=2 v5(det3_norm)=1
+  pair (-31  [h3,z2], -39  [h4,z2]): v5(det3_raw)=2 v5(det3_norm)=1
+  pair (-31  [h3,z2], -51  [h2,z3]): v5(det3_raw)=2 v5(det3_norm)=1
+  pair (-31  [h3,z2], -91  [h2,z2]): v5(det3_raw)=3 v5(det3_norm)=2
+  pair (-31  [h3,z2], -111 [h8,z2]): v5(det3_raw)=3 v5(det3_norm)=2
+  pair (-31  [h3,z2], -139 [h3,z2]): v5(det3_raw)=2 v5(det3_norm)=1
+  pair (-39  [h4,z2], -51  [h2,z3]): v5(det3_raw)=2 v5(det3_norm)=1
+  pair (-39  [h4,z2], -91  [h2,z2]): v5(det3_raw)=2 v5(det3_norm)=1
+  pair (-39  [h4,z2], -111 [h8,z2]): v5(det3_raw)=2 v5(det3_norm)=1
+  pair (-39  [h4,z2], -139 [h3,z2]): v5(det3_raw)=2 v5(det3_norm)=1
+  pair (-51  [h2,z3], -91  [h2,z2]): v5(det3_raw)=2 v5(det3_norm)=1
+  pair (-51  [h2,z3], -111 [h8,z2]): v5(det3_raw)=2 v5(det3_norm)=1
+  pair (-51  [h2,z3], -139 [h3,z2]): v5(det3_raw)=3 v5(det3_norm)=2
+  pair (-91  [h2,z2], -111 [h8,z2]): v5(det3_raw)=4 v5(det3_norm)=3
+  pair (-91  [h2,z2], -139 [h3,z2]): v5(det3_raw)=2 v5(det3_norm)=1
+  pair (-111 [h8,z2], -139 [h3,z2]): v5(det3_raw)=2 v5(det3_norm)=1

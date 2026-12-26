@@ -1,0 +1,28 @@
+=== 1. EXACT FORMAL-GROUP z-MECHANISM (vzQ=1 vs vzQ=2 vs vzQ=3) ===
+ZPROBE 446d1  p=5 D=-19   h=1  | vzP=[1, 1] vl=0 | vzQ=(1,1) | vz_pm@p1=[3, 1] vz_pm@p2=[1, 3] | v(iwlog(-zp1/zm1))=1
+   W1_v=1, 2h*iw(-zp/zm)_v=1, diff_v=1, v(W2 - (W1/s1)*s2)=3
+ZPROBE 446d1  p=5 D=-79   h=5  | vzP=[1, 1] vl=0 | vzQ=(1,1) | vz_pm@p1=[2, 1] vz_pm@p2=[1, 2] | v(iwlog(-zp1/zm1))=2
+   W1_v=2, 2h*iw(-zp/zm)_v=3, diff_v=2, v(W2 - (W1/s1)*s2)=3
+ZPROBE 681c1  p=5 D=-79   h=5  | vzP=[1, 1] vl=0 | vzQ=(1,1) | vz_pm@p1=[1, 1] vz_pm@p2=[1, 1] | v(iwlog(-zp1/zm1))=1
+   W1_v=2, 2h*iw(-zp/zm)_v=2, diff_v=4, v(W2 - (W1/s1)*s2)=3
+ZPROBE 433a1  p=5 D=-79   h=5  | vzP=[1, 1] vl=0 | vzQ=(3,3) | vz_pm@p1=[1, 1] vz_pm@p2=[1, 1] | v(iwlog(-zp1/zm1))=2
+   W1_v=3, 2h*iw(-zp/zm)_v=3, diff_v=3, v(W2 - (W1/s1)*s2)=3
+ZPROBE 433a1  p=3 D=-11   h=1  | vzP=[3, 2] vl=1 | vzQ=(2,2) | vz_pm@p1=[2, 2] vz_pm@p2=[2, 2] | v(iwlog(-zp1/zm1))=1
+   W1_v=2, 2h*iw(-zp/zm)_v=1, diff_v=1, v(W2 - (W1/s1)*s2)=1
+ZPROBE 433a1  p=3 D=-59   h=3  | vzP=[3, 2] vl=1 | vzQ=(2,2) | vz_pm@p1=[2, 2] vz_pm@p2=[2, 2] | v(iwlog(-zp1/zm1))=1
+   W1_v=3, 2h*iw(-zp/zm)_v=2, diff_v=2, v(W2 - (W1/s1)*s2)=2
+ZPROBE 707a1  p=3 D=-11   h=1  | vzP=[2, 2] vl=1 | vzQ=(2,2) | vz_pm@p1=[2, 3] vz_pm@p2=[3, 2] | v(iwlog(-zp1/zm1))=1
+   W1_v=2, 2h*iw(-zp/zm)_v=1, diff_v=1, v(W2 - (W1/s1)*s2)=2
+ZPROBE 643a1  p=3 D=-59   h=3  | vzP=[1, 1] vl=0 | vzQ=(1,1) | vz_pm@p1=[3, 1] vz_pm@p2=[1, 3] | v(iwlog(-zp1/zm1))=1
+   W1_v=2, 2h*iw(-zp/zm)_v=2, diff_v=9, v(W2 - (W1/s1)*s2)=3
+ZPROBE 389a1  p=3 D=-491  h=9  | vzP=[1, 1] vl=0 | vzQ=(1,1) | vz_pm@p1=[1, 4] vz_pm@p2=[4, 1] | v(iwlog(-zp1/zm1))=1
+   W1_v=5, 2h*iw(-zp/zm)_v=3, diff_v=3, v(W2 - (W1/s1)*s2)=3
+
+=== 2. RANK-3 5077a1 AT ANOMALOUS p=5 (m=10): TEST v_5(det3(sv, W_K1, W_K2))! ===
+5077a1 p=5 vl=1 sn3 mod 25=[6, 10, 16]
+  5077a1 p=5 D=-11   h=1 vzQ=3 vW=[2, 2, 2]
+  5077a1 p=5 D=-31   h=3 vzQ=2 vW=[3, 2, 2]
+  5077a1 p=5 D=-39   h=4 vzQ=2 vW=[2, 2, 2]
+  DET3 (sv, -11[h1,z3], -31[h3,z2]): v_5(det3)=5
+  DET3 (sv, -11[h1,z3], -39[h4,z2]): v_5(det3)=5
+  DET3 (sv, -31[h3,z2], -39[h4,z2]): v_5(det3)=5
