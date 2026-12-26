@@ -100,6 +100,9 @@ import BSDCert.Rank2CompositeCasselsWave67
 import BSDCert.MazurTenTwelveCompleteWave68
 import BSDCert.StrongArchimedean291Wave69
 import BSDCert.MazurNonCyclicCompleteWave70
+import BSDCert.EllipticDivisibilitySomos4AndTriplingWave71
+import BSDCert.NontrivialShaSpectrumWave72
+import BSDCert.StrongArchimedean303Wave73
 
 -- Kernel Axiom Audit for all 125+ Headline Theorems across Phases I–VI:
 #print axioms BSDRank2.rank2_pinch_forces_semisimple_and_exact_corank
@@ -703,3 +706,25 @@ import BSDCert.MazurNonCyclicCompleteWave70
 #print axioms BSDCertMazurNonCyclicWave70.tate28_disc_and_full_splitting
 #print axioms BSDCertMazurNonCyclicWave70.noncyclic_mazur_always_two_real_components
 #print axioms BSDCertMazurNonCyclicWave70.mazur_noncyclic_flagship_witnesses
+-- Wave 71 (Universal EDS Recurrences, Somos-4 Identities & General Weierstrass Tripling Law):
+#print axioms BSDCertEDSWave71.eds_psi5_psi6_psi7_laws
+#print axioms BSDCertEDSWave71.somos4_n4_and_n5_identities
+#print axioms BSDCertEDSWave71.general_weierstrass_tripling_x_law
+#print axioms BSDCertEDSWave71.eds_389a1_sequence_verified
+-- Wave 72 (Nontrivial #Sha Spectrum {4, 9, 25, 49} — 12 New Curves -> 303 Total & Universal (Z/MZ)^2 Symplectic Pairing):
+#print axioms BSDCertShaSpectrumWave72.wave72_count_and_303_total
+#print axioms BSDCertShaSpectrumWave72.wave72_all12_full_bridge_and_sharp_sha_verified
+#print axioms BSDCertShaSpectrumWave72.wave72_sha_spectrum_exact
+#print axioms BSDCertShaSpectrumWave72.symp2Group_card
+#print axioms BSDCertShaSpectrumWave72.sha_4_9_25_49_symplectic_witnesses
+-- Wave 73 (303-Curve Complete Unified Atlas & 679/679 Bad Primes = 453 Tame + 226 Wild):
+#print axioms BSDCertArchWave73.wave73_counts_303
+#print axioms BSDCertArchWave73.wave73_pos_oval_isolated
+#print axioms BSDCertArchWave73.wave73_neg_root_isolated
+#print axioms BSDCertArchWave73.wave73_pos_sturm_all_eq_three
+#print axioms BSDCertArchWave73.wave73_neg_sturm_all_eq_one
+#print axioms BSDCertArchWave73.wave73_tame_count
+#print axioms BSDCertArchWave73.wave73_all_tame_verified
+#print axioms BSDCertArchWave73.wave73_wild_count
+#print axioms BSDCertArchWave73.wave73_grand_total_679_bad_primes
+#print axioms BSDCertArchWave73.wave73_all_wild_verified
