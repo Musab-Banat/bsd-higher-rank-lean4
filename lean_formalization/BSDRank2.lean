@@ -106,6 +106,8 @@ import BSDCert.StrongArchimedean303Wave73
 import BSDCert.MazurNonCyclicChainWave74
 import BSDCert.Rank2Degree3And5CasselsWave75
 import BSDCert.StrongArchimedean332Wave76
+import BSDCert.Rank2AllTwoIsoCompleteWave77
+import BSDCert.StrongArchimedean454Wave78
 
 -- Kernel Axiom Audit for all 125+ Headline Theorems across Phases I–VI:
 #print axioms BSDRank2.rank2_pinch_forces_semisimple_and_exact_corank
@@ -754,3 +756,20 @@ import BSDCert.StrongArchimedean332Wave76
 #print axioms BSDCertArchWave76.wave76_wild_count
 #print axioms BSDCertArchWave76.wave76_grand_total_751_bad_primes
 #print axioms BSDCertArchWave76.wave76_all_wild_verified
+-- Wave 77 (100% Complete Cremona N<5000 Rank-2 2-Isogeny Cassels Atlas: 61 Pairs, 122 New Curves -> 454 Unique Curves!):
+#print axioms BSDCertRank2IsoWave77.wave77_count_122_and_454_total
+#print axioms BSDCertRank2IsoWave77.wave77_edge_counts_61
+#print axioms BSDCertRank2IsoWave77.wave77_all122_full_bridge_verified
+#print axioms BSDCertRank2IsoWave77.wave77_all61_cassels_edges_verified
+#print axioms BSDCertRank2IsoWave77.wave77_reg_4x_scaling_verified
+-- Wave 78 (454-Curve Complete Unified Atlas & 1139/1139 Bad Primes = 742 Tame + 397 Wild):
+#print axioms BSDCertArchWave78.wave78_counts_454
+#print axioms BSDCertArchWave78.wave78_pos_oval_isolated
+#print axioms BSDCertArchWave78.wave78_neg_root_isolated
+#print axioms BSDCertArchWave78.wave78_pos_sturm_all_eq_three
+#print axioms BSDCertArchWave78.wave78_neg_sturm_all_eq_one
+#print axioms BSDCertArchWave78.wave78_tame_count
+#print axioms BSDCertArchWave78.wave78_all_tame_verified
+#print axioms BSDCertArchWave78.wave78_wild_count
+#print axioms BSDCertArchWave78.wave78_grand_total_1139_bad_primes
+#print axioms BSDCertArchWave78.wave78_all_wild_verified
