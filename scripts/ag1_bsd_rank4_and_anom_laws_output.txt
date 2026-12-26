@@ -1,0 +1,66 @@
+=== 1. ANOMALOUS 389a1 @ p=3 HIGH-LEVEL E_2(Q_3) TRANSVERSALITY ===
+  389a1 p=3 D=-11  (h=1, va=-1 , vz(mQ)=1, q=24, b=24) a=[2, 14] det_s=108 v_3=3
+  389a1 p=3 D=-35  (h=2, va=-1 , vz(mQ)=1, q=30, b=30) a=[1, 16] det_s=126 v_3=2
+  389a1 p=3 D=-59  (h=3, va=0 , vz(mQ)=2, q=33, b=34) a=[9, 26] det_s=190 v_3=0
+  389a1 p=3 D=-95  (h=8, va=1 , vz(mQ)=3, q=33, b=35) a=[21, 8] det_s=22 v_3=0
+
+=== 2. ANOMALOUS p|h(K) DEPTH-DROP CROSS-CHECK (446d1, 681c1 @ p=5) ===
+  446d1 D=-19   h_used=1 (va=-1, q=24, b=24) v_5(det_s)=2
+  446d1 D=-71   h_used=7 (va=-1, q=33, b=33) v_5(det_s)=2
+  446d1 D=-79   h_used=5 (va=-1, q=33, b=33) v_5(det_s)=1
+  446d1 D=-79   h_used=1 (va=-1, q=27, b=27) v_5(det_s)=1
+  446d1 D=-131  h_used=5 (va=-1, q=33, b=33) v_5(det_s)=1
+  446d1 D=-139  h_used=3 (va=-1, q=33, b=32) v_5(det_s)=2
+  446d1 D=-151  h_used=7 (va=-1, q=33, b=26) v_5(det_s)=3
+  446d1 D=-179  h_used=5 (va=-1, q=33, b=25) v_5(det_s)=1
+
+=== 3. RANK-4 234446a1 PROJECTIVE 4-SIMPLEX (p=13, 11, 5) ===
+  234446a1 p=13 M=169 vl=1 H_str=[132, 110, 71, 109]
+    D=-35   (h=2, va=1 , q=32, b=30) H_K=[31, 94, 117, 26]
+    D=-55   (h=4, va=1 , q=35, b=35) H_K=[31, 54, 91, 38]
+    D=-87   (h=6, va=1 , q=35, b=35) H_K=[152, 113, 130, 166]
+    D=-103  (h=5, va=1 , q=35, b=35) H_K=[16, 25, 120, 112]
+    v_13=[0, 0, 0, 0, 0] | dets=[18572884, 15418120, 26327336, 18824758, 4472302]
+  234446a1 p=11 M=121 vl=1 H_str=[71, 41, 66, 6]
+    D=-7    (h=1, va=1 , q=28, b=28) H_K=[64, 50, 45, 4]
+    D=-19   (h=1, va=1 , q=28, b=28) H_K=[62, 105, 33, 78]
+    D=-35   (h=2, va=1 , q=32, b=32) H_K=[56, 85, 40, 43]
+    D=-87   (h=6, va=1 , q=35, b=26) H_K=[81, 71, 32, 119]
+    v_11=[0, 0, 0, 0, 1] | dets=[1899699, -64413, 5604553, 6770773, -1324939]
+  234446a1 p=5 M=25 vl=0 H_str=[16, 10, 17, 21]
+    D=-11   (h=1, va=-1 , q=26, b=26) H_K=[16, 10, 17, 21]
+    D=-19   (h=1, va=-1 , q=25, b=25) H_K=[8, 5, 21, 23]
+    D=-179  (h=5, va=-1 , q=33, b=33) H_K=[19, 5, 3, 4]
+    D=-219  (h=4, va=-1 , q=33, b=33) H_K=[16, 10, 17, 21]
+    v_5=[999, 999, 999, 999, 999] | dets=[0, 0, 0, 0, 0]
+
+=== 4. MULTI-RANK p-ADIC BSD UNIT-RATIO CENSUS (p = 5, 7; Sha[p^inf]=0) ===
+  389a1    p=5 ORD  ord=2 vL=2 vR=2 L/R=1 + O(5^3)
+  389a1    p=7 ORD  ord=2 vL=2 vR=2 L/R=1 + O(7^3)
+  433a1    p=5 ANOM ord=2 vL=0 vR=0 L/R=1 + O(5^3)
+  433a1    p=7 ORD  ord=2 vL=2 vR=2 L/R=1 + O(7^3)
+  446d1    p=5 ANOM ord=2 vL=1 vR=1 L/R=1 + O(5^2)
+  446d1    p=7 ORD  ord=2 vL=3 vR=3 L/R=1 + O(7^2)
+  563a1    p=5 ANOM ord=2 vL=1 vR=1 L/R=1 + O(5^2)
+  563a1    p=7 ORD  ord=2 vL=2 vR=2 L/R=1 + O(7^3)
+  571b1    p=5 ORD  ord=2 vL=2 vR=2 L/R=1 + O(5^3)
+  571b1    p=7 ORD  ord=2 vL=2 vR=2 L/R=1 + O(7^3)
+  643a1    p=5 ORD  ord=2 vL=2 vR=2 L/R=1 + O(5^3)
+  643a1    p=7 ORD  ord=2 vL=2 vR=2 L/R=1 + O(7^3)
+  655a1    p=5 BAD
+  655a1    p=7 ORD  ord=2 vL=3 vR=3 L/R=1 + O(7^2)
+  664a1    p=5 ANOM ord=2 vL=0 vR=0 L/R=1 + O(5^3)
+  664a1    p=7 ORD  ord=2 vL=2 vR=2 L/R=1 + O(7^3)
+  681c1    p=5 ANOM ord=2 vL=0 vR=0 L/R=1 + O(5^3)
+  681c1    p=7 ORD  ord=2 vL=2 vR=2 L/R=1 + O(7^3)
+  707a1    p=5 ORD  ord=2 vL=2 vR=2 L/R=1 + O(5^3)
+  707a1    p=7 BAD
+  709a1    p=5 ORD  ord=2 vL=3 vR=3 L/R=1 + O(5^2)
+  709a1    p=7 ORD  ord=2 vL=4 vR=4 L/R=1 + O(7)
+  1483a1   p=5 SS(D_cris) ord=2 vL=(2,2) vR=(2,2) L/R=[1 + O(5^3), 1 + O(5^2)]
+  1483a1   p=7 ORD  ord=2 vL=2 vR=2 L/R=1 + O(7^3)
+  5077a1   p=5 ERR stack overflow (1GB)
+  5077a1   p=7 ERR stack overflow (1GB)
+  234446a1 p=5 SKIP (N=234446 ellpadicbsd)
+  234446a1 p=7 SKIP (N=234446 ellpadicbsd)
+=== DONE ===
