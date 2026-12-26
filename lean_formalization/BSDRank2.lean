@@ -83,6 +83,7 @@ import BSDCert.VeluThreeIsogenyWave52
 import BSDCert.VeluFiveIsogenyWave53
 import BSDCert.CasselsIsogenyInvarianceWave54
 import BSDCert.VeluSevenIsogenyWave55
+import BSDCert.StrongArchimedean252Wave56
 
 -- Kernel Axiom Audit for all 125+ Headline Theorems across Phases I–VI:
 #print axioms BSDRank2.rank2_pinch_forces_semisimple_and_exact_corank
@@ -510,3 +511,16 @@ import BSDCert.VeluSevenIsogenyWave55
 #print axioms BSDCertVelu7Wave55.mazur_2_3_5_7_disc_duality_tower
 #print axioms BSDCertVelu7Wave55.velu7_bad_prime_support_eq
 #print axioms BSDCertVelu7Wave55.all7_mazur_prime_isogeny_pairs_verified
+-- Wave 56 (252-Curve Unified Strong BSD Atlas, 363 Bad Primes p>=5, 100% of 224/224 p-adic Certified Curves):
+#print axioms BSDCertArchWave56.wave56_all_tateDisc_match
+#print axioms BSDCertArchWave56.wave56_count
+#print axioms BSDCertArchWave56.wave56_total_252_curve_atlas
+#print axioms BSDCertArchWave56.wave56_all62_full_bridge_verified
+#print axioms BSDCertArchWave56.wave56_pos_oval_isolated
+#print axioms BSDCertArchWave56.wave56_neg_root_isolated
+#print axioms BSDCertArchWave56.wave56_pos_sturm_all_eq_three
+#print axioms BSDCertArchWave56.wave56_neg_sturm_all_eq_one
+#print axioms BSDCertArchWave56.wave56_bad_primes_count
+#print axioms BSDCertArchWave56.wave56_total_363_bad_primes
+#print axioms BSDCertArchWave56.wave56_all_bad_primes_p_ge5_verified
+#print axioms BSDCertArchWave56.wave56_all62_tors_free_verified
