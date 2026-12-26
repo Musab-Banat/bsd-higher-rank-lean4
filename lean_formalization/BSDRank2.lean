@@ -108,6 +108,8 @@ import BSDCert.Rank2Degree3And5CasselsWave75
 import BSDCert.StrongArchimedean332Wave76
 import BSDCert.Rank2AllTwoIsoCompleteWave77
 import BSDCert.StrongArchimedean454Wave78
+import BSDCert.ShaSpectrumComplete64Wave79
+import BSDCert.StrongArchimedean464Wave80
 
 -- Kernel Axiom Audit for all 125+ Headline Theorems across Phases I–VI:
 #print axioms BSDRank2.rank2_pinch_forces_semisimple_and_exact_corank
@@ -773,3 +775,19 @@ import BSDCert.StrongArchimedean454Wave78
 #print axioms BSDCertArchWave78.wave78_wild_count
 #print axioms BSDCertArchWave78.wave78_grand_total_1139_bad_primes
 #print axioms BSDCertArchWave78.wave78_all_wild_verified
+-- Wave 79 (Unbroken Perfect-Square #Sha Spectrum {1,4,9,16,25,36,49,64} -> 464 Unique Curves & (Z/MZ)^2 M=1..8):
+#print axioms BSDCertShaSpectrum64Wave79.wave79_count_10_and_464_total
+#print axioms BSDCertShaSpectrum64Wave79.wave79_all10_full_bridge_and_sharp_sha_verified
+#print axioms BSDCertShaSpectrum64Wave79.wave79_unbroken_spectrum_1_to_64
+#print axioms BSDCertShaSpectrum64Wave79.wave79_symplectic_card_1_to_8
+-- Wave 80 (464-Curve Complete Unified Atlas & 1179/1179 Bad Primes = 762 Tame + 417 Wild):
+#print axioms BSDCertArchWave80.wave80_counts_464
+#print axioms BSDCertArchWave80.wave80_pos_oval_isolated
+#print axioms BSDCertArchWave80.wave80_neg_root_isolated
+#print axioms BSDCertArchWave80.wave80_pos_sturm_all_eq_three
+#print axioms BSDCertArchWave80.wave80_neg_sturm_all_eq_one
+#print axioms BSDCertArchWave80.wave80_tame_count
+#print axioms BSDCertArchWave80.wave80_all_tame_verified
+#print axioms BSDCertArchWave80.wave80_wild_count
+#print axioms BSDCertArchWave80.wave80_grand_total_1179_bad_primes
+#print axioms BSDCertArchWave80.wave80_all_wild_verified
