@@ -75,6 +75,9 @@ import BSDCert.VeluTwoIsogenyWave48
 import BSDCert.DivisionPolyPsi3Wave49
 import BSDCert.Wave19Batch
 import BSDCert.WeierstrassProvenanceWave19
+import BSDCert.SilvermanPsi4Wave50
+import BSDCert.Wave20Batch
+import BSDCert.WeierstrassProvenanceWave20
 
 -- Kernel Axiom Audit for all 125+ Headline Theorems across Phases I–VI:
 #print axioms BSDRank2.rank2_pinch_forces_semisimple_and_exact_corank
@@ -440,3 +443,21 @@ import BSDCert.WeierstrassProvenanceWave19
 #print axioms BSDCertProvWave19.w19ProvB6_verified
 #print axioms BSDCertProvWave19.wave19_provenance_count
 #print axioms BSDCertProvWave19.wave19_all_ap_provenance_verified
+-- Waves 50 & 20 (Silverman psi4 + E[2]/psi4 disjointness, 501 Total Certs, 503 Provenance Tuples):
+#print axioms BSDCertPsi4Wave50.psi4_sq_syzygy_abstract
+#print axioms BSDCertPsi4Wave50.cubic_at_phi2_eq_psi4_sq
+#print axioms BSDCertPsi4Wave50.four_torsion_iff_psi4_zero
+#print axioms BSDCertPsi4Wave50.two_torsion_and_psi4_disjoint
+#print axioms BSDCertPsi4Wave50.flagship_psi4_witnesses
+#print axioms BSDCertWave20.wave20_count
+#print axioms BSDCertWave20.wave20_verified
+#print axioms BSDCertProvWave20.wave20_all_tateDisc_match
+#print axioms BSDCertProvWave20.w20ProvB1_verified
+#print axioms BSDCertProvWave20.w20ProvB2_verified
+#print axioms BSDCertProvWave20.w20ProvB3_verified
+#print axioms BSDCertProvWave20.w20ProvB4_verified
+#print axioms BSDCertProvWave20.w20ProvB5_verified
+#print axioms BSDCertProvWave20.w20ProvB6_verified
+#print axioms BSDCertProvWave20.w20ProvB7_verified
+#print axioms BSDCertProvWave20.wave20_provenance_count
+#print axioms BSDCertProvWave20.wave20_all_ap_provenance_verified
