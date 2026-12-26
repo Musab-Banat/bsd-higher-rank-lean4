@@ -95,6 +95,9 @@ import BSDCert.HeightMatrixRank4AndFlagshipWave64
 import BSDCert.Wave21Batch
 import BSDCert.WeierstrassProvenanceWave21
 import BSDCert.StrongArchimedean263Wave65
+import BSDCert.MazurCompositeVelu689Wave66
+import BSDCert.Rank2CompositeCasselsWave67
+import BSDCert.MazurTenTwelveCompleteWave68
 
 -- Kernel Axiom Audit for all 125+ Headline Theorems across Phases I–VI:
 #print axioms BSDRank2.rank2_pinch_forces_semisimple_and_exact_corank
@@ -647,3 +650,34 @@ import BSDCert.StrongArchimedean263Wave65
 #print axioms BSDCertArchWave65.wave65_all11_tors_free_verified
 #print axioms BSDCertArchWave65.wave65_all11_good_at_2_and_3
 #print axioms BSDCertArchWave65.wave65_unified_wave21_arch_and_padic
+-- Wave 66 (Universal X1(6), X1(8), X1(9) Tate Normal Forms, Velu Factorizations & {2..9} Duality Tower):
+#print axioms BSDCertMazur689Wave66.tate6_disc_eq
+#print axioms BSDCertMazur689Wave66.velu6_dual_disc_law
+#print axioms BSDCertMazur689Wave66.velu6_factorization_disc_laws
+#print axioms BSDCertMazur689Wave66.velu6_kernel_on_curve
+#print axioms BSDCertMazur689Wave66.velu6_differential_pullback
+#print axioms BSDCertMazur689Wave66.tate8_disc_eq
+#print axioms BSDCertMazur689Wave66.velu8_dual_disc_law
+#print axioms BSDCertMazur689Wave66.velu8_mid2_disc_law
+#print axioms BSDCertMazur689Wave66.velu8_kernel_on_curve
+#print axioms BSDCertMazur689Wave66.tate9_disc_eq
+#print axioms BSDCertMazur689Wave66.velu9_dual_disc_law
+#print axioms BSDCertMazur689Wave66.velu9_mid3_disc_law
+#print axioms BSDCertMazur689Wave66.velu9_kernel_on_curve
+#print axioms BSDCertMazur689Wave66.mazur_2_to_9_disc_duality_tower
+#print axioms BSDCertMazur689Wave66.mazur689_flagship_witnesses
+-- Wave 67 (Rank-2 Composite Isogeny Cassels Atlas: 11 Classes, 30 Curves, 23 Exact Edges & 4-Isogeny Diamonds):
+#print axioms BSDCertRank2IsoWave67.wave67_count_30
+#print axioms BSDCertRank2IsoWave67.wave67_all30_full_bridge_verified
+#print axioms BSDCertRank2IsoWave67.wave67_all23_exact_isogeny_edges_verified
+#print axioms BSDCertRank2IsoWave67.wave67_period_index_absorption_verified
+#print axioms BSDCertRank2IsoWave67.wave67_reg_scaling_ratios_verified
+-- Wave 68 (Universal X1(10) & X1(12) Tate Normal Forms & 100% Complete Mazur Cyclic Tower {2..12}):
+#print axioms BSDCertMazur1012Wave68.tate10_disc_eq
+#print axioms BSDCertMazur1012Wave68.velu10_dual_disc_law
+#print axioms BSDCertMazur1012Wave68.velu10_kernel_on_curve
+#print axioms BSDCertMazur1012Wave68.tate12_disc_eq
+#print axioms BSDCertMazur1012Wave68.velu12_dual_disc_law
+#print axioms BSDCertMazur1012Wave68.velu12_kernel_on_curve
+#print axioms BSDCertMazur1012Wave68.complete_mazur_cyclic_tower_2_to_12
+#print axioms BSDCertMazur1012Wave68.mazur1012_flagship_witnesses
