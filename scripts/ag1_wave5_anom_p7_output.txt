@@ -1,0 +1,26 @@
+=== 1. MORE ANOMALOUS p=3,5 ON 433a1, 563a1, 664a1, 571b1, 707a1 ===
+W5 433a1    p=5 D=-11   h=1 (vh=0) vzQ=1 | vW=1 v(detW)=3 | v(det_pa)= 1 | v(det_norm)=2
+W5 433a1    p=5 D=-59   h=3 (vh=0) vzQ=1 | vW=1 v(detW)=3 | v(det_pa)= 1 | v(det_norm)=2
+W5 433a1    p=5 D=-79   h=5 (vh=1) vzQ=3 | vW=3 v(detW)=3 | v(det_pa)= 0 | v(det_norm)=0
+W5 433a1    p=5 D=-139  h=3 (vh=0) vzQ=1 | vW=1 v(detW)=3 | v(det_pa)= 1 | v(det_norm)=2
+W5 433a1    p=5 D=-179  h=5 (vh=1) vzQ=1 | vW=2 v(detW)=3 | v(det_pa)= 0 | v(det_norm)=1
+W5 433a1    p=3 D=-11   h=1 (vh=0) vzQ=2 | vW=2 v(detW)=2 | v(det_pa)= 0 | v(det_norm)=0
+W5 433a1    p=3 D=-35   h=2 (vh=0) vzQ=2 | vW=2 v(detW)=4 | v(det_pa)= 2 | v(det_norm)=2
+W5 433a1    p=3 D=-59   h=3 (vh=1) vzQ=2 | vW=3 v(detW)=3 | v(det_pa)= 0 | v(det_norm)=0
+W5 433a1    p=3 D=-179  h=5 (vh=0) vzQ=2 | vW=2 v(detW)=3 | v(det_pa)= 1 | v(det_norm)=1
+W5 563a1    p=5 D=-79   h=5 (vh=1) vzQ=1 | vW=2 v(detW)=3 | v(det_pa)= 0 | v(det_norm)=1
+W5 563a1    p=5 D=-131  h=5 (vh=1) vzQ=1 | vW=2 v(detW)=3 | v(det_pa)= 0 | v(det_norm)=1
+W5 563a1    p=5 D=-139  h=3 (vh=0) vzQ=1 | vW=1 v(detW)=4 | v(det_pa)= 2 | v(det_norm)=3
+W5 664a1    p=5 D=-11   h=1 (vh=0) vzQ=2 | vW=2 v(detW)=3 | v(det_pa)= 1 | v(det_norm)=1
+W5 664a1    p=5 D=-59   h=3 (vh=0) vzQ=1 | vW=1 v(detW)=3 | v(det_pa)= 1 | v(det_norm)=2
+W5 664a1    p=5 D=-71   h=7 (vh=0) vzQ=1 | vW=1 v(detW)=3 | v(det_pa)= 1 | v(det_norm)=2
+W5 664a1    p=5 D=-79   h=5 (vh=1) vzQ=1 | vW=2 v(detW)=3 | v(det_pa)= 0 | v(det_norm)=1
+W5 664a1    p=5 D=-131  h=5 (vh=1) vzQ=1 | vW=2 v(detW)=3 | v(det_pa)= 0 | v(det_norm)=1
+W5 571b1    p=3 D=-35   h=2 (vh=0) vzQ=1 | vW=1 v(detW)=3 | v(det_pa)= 1 | v(det_norm)=2
+W5 571b1    p=3 D=-47   h=5 (vh=0) vzQ=1 | vW=1 v(detW)=3 | v(det_pa)= 1 | v(det_norm)=2
+W5 571b1    p=3 D=-71   h=7 (vh=0) vzQ=1 | vW=1 v(detW)=3 | v(det_pa)= 1 | v(det_norm)=2
+W5 707a1    p=3 D=-11   h=1 (vh=0) vzQ=2 | vW=2 v(detW)=2 | v(det_pa)= 0 | v(det_norm)=0
+W5 707a1    p=3 D=-47   h=5 (vh=0) vzQ=2 | vW=2 v(detW)=3 | v(det_pa)= 1 | v(det_norm)=1
+W5 707a1    p=3 D=-131  h=5 (vh=0) vzQ=2 | vW=2 v(detW)=2 | v(det_pa)= 0 | v(det_norm)=0
+=== 2. FIND RANK-2 CURVES ANOMALOUS AT p=7 (N <= 1600) ===
+=== DONE ===
