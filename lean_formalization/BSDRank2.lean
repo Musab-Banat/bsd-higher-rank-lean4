@@ -69,6 +69,12 @@ import BSDCert.Curve75TorsionWave44
 import BSDCert.WeierstrassGroupLawWave45
 import BSDCert.Wave18Batch
 import BSDCert.WeierstrassProvenanceWave18
+import BSDCert.WeierstrassTangentDoublingWave46
+import BSDCert.StrongArchimedean101Wave47
+import BSDCert.VeluTwoIsogenyWave48
+import BSDCert.DivisionPolyPsi3Wave49
+import BSDCert.Wave19Batch
+import BSDCert.WeierstrassProvenanceWave19
 
 -- Kernel Axiom Audit for all 125+ Headline Theorems across Phases I–VI:
 #print axioms BSDRank2.rank2_pinch_forces_semisimple_and_exact_corank
@@ -389,3 +395,48 @@ import BSDCert.WeierstrassProvenanceWave18
 #print axioms BSDCertProvWave18.w18ProvB4_verified
 #print axioms BSDCertProvWave18.wave18_provenance_count
 #print axioms BSDCertProvWave18.wave18_all_ap_provenance_verified
+-- Waves 46-48 (Tangent Doubling + Order-4 Chain, 101-Curve Atlas, Velu 2-Isogeny):
+#print axioms BSDCertDoublingWave46.four_mul_b8_eq
+#print axioms BSDCertDoublingWave46.tangent_X2_eq_phi2_sub
+#print axioms BSDCertDoublingWave46.tangent_duplication_on_curve
+#print axioms BSDCertDoublingWave46.tangent_hom_factor
+#print axioms BSDCertDoublingWave46.tangent_double_preserves_weierstrass
+#print axioms BSDCertDoublingWave46.curve_226005g3_exact_order4_chain
+#print axioms BSDCertArchWave47.wave47_count
+#print axioms BSDCertArchWave47.wave47_total_101_curve_atlas
+#print axioms BSDCertArchWave47.wave47_all26_full_bridge_verified
+#print axioms BSDCertArchWave47.wave47_pos_oval_isolated
+#print axioms BSDCertArchWave47.wave47_neg_root_isolated
+#print axioms BSDCertArchWave47.wave47_pos_sturm_all_eq_three
+#print axioms BSDCertArchWave47.wave47_neg_sturm_all_eq_one
+#print axioms BSDCertArchWave47.wave47_bad_primes_count
+#print axioms BSDCertArchWave47.wave47_all_bad_primes_p_ge5_verified
+#print axioms BSDCertArchWave47.wave47_all26_tors_free_verified
+#print axioms BSDCertArchWave47.wave47_unified_wave18_arch_and_padic
+#print axioms BSDCertVeluWave48.tateDisc_model2Iso_eq
+#print axioms BSDCertVeluWave48.velu2_dual_disc_law
+#print axioms BSDCertVeluWave48.velu2_isogeny_preserves_curve
+#print axioms BSDCertVeluWave48.velu2_double_dual_model_eq
+#print axioms BSDCertVeluWave48.velu2_dual_comp_numerator_eq_double
+#print axioms BSDCertVeluWave48.velu2_image_x_is_square_on_curve
+#print axioms BSDCertVeluWave48.velu2_two_torsion_origin_smooth
+#print axioms BSDCertVeluWave48.curve_1088j1_shifted_2iso_verified
+-- Waves 49 & 19 (3-Division Poly psi3 + E[2]∩E[3]={O}, 450 Total Certs, 343 Provenance Tuples):
+#print axioms BSDCertDivPolyWave49.phi2_sub_x_mul_cubic_eq_neg_psi3
+#print axioms BSDCertDivPolyWave49.double_x_eq_x_iff_psi3_zero
+#print axioms BSDCertDivPolyWave49.two_mul_fw_d2fw_sub_dfw_sq_eq_16_psi3
+#print axioms BSDCertDivPolyWave49.sixteen_mul_psi3_at_two_torsion
+#print axioms BSDCertDivPolyWave49.two_torsion_and_three_torsion_disjoint
+#print axioms BSDCertDivPolyWave49.psi3_strictly_neg_at_two_torsion
+#print axioms BSDCertDivPolyWave49.flagship_psi3_witnesses
+#print axioms BSDCertWave19.wave19_count
+#print axioms BSDCertWave19.wave19_verified
+#print axioms BSDCertProvWave19.wave19_all_tateDisc_match
+#print axioms BSDCertProvWave19.w19ProvB1_verified
+#print axioms BSDCertProvWave19.w19ProvB2_verified
+#print axioms BSDCertProvWave19.w19ProvB3_verified
+#print axioms BSDCertProvWave19.w19ProvB4_verified
+#print axioms BSDCertProvWave19.w19ProvB5_verified
+#print axioms BSDCertProvWave19.w19ProvB6_verified
+#print axioms BSDCertProvWave19.wave19_provenance_count
+#print axioms BSDCertProvWave19.wave19_all_ap_provenance_verified

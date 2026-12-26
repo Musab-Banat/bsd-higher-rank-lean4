@@ -242,7 +242,7 @@ def checkRatTwoTorsion (w : WeierstrassModel) (nx dx ny dy : Int) : Bool :=
    X * X * X + w.a2 * X * X * D + w.a4 * X * D * D + w.a6 * D * D * D) &&
   (2 * Y + w.a1 * X + w.a3 * D == 0)
 
-def m1088j1_w45 : WeierstrassModel := { label := "1088j1", a1 := 0, a2 := 1, a3 := 0, a4 := -25, a6 := 39, disc := -217600 }
+def m1088j1_w45 : WeierstrassModel := { label := "1088j1", a1 := 0, a2 := 1, a3 := 0, a4 := -25, a6 := 39, disc := 69632 }
 def m1443c1_w45 : WeierstrassModel := { label := "1443c1", a1 := 1, a2 := 1, a3 := 1, a4 := -9, a6 := 6, disc := -1443 }
 def m1525c1_w45 : WeierstrassModel := { label := "1525c1", a1 := 1, a2 := 0, a3 := 0, a4 := -8, a6 := 7, disc := 1525 }
 
