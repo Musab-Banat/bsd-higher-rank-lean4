@@ -82,6 +82,7 @@ import BSDCert.StrongArchimedean190Wave51
 import BSDCert.VeluThreeIsogenyWave52
 import BSDCert.VeluFiveIsogenyWave53
 import BSDCert.CasselsIsogenyInvarianceWave54
+import BSDCert.VeluSevenIsogenyWave55
 
 -- Kernel Axiom Audit for all 125+ Headline Theorems across Phases I–VI:
 #print axioms BSDRank2.rank2_pinch_forces_semisimple_and_exact_corank
@@ -502,3 +503,10 @@ import BSDCert.CasselsIsogenyInvarianceWave54
 #print axioms BSDCertCasselsWave54.cassels_isogeny_preserves_even_vp
 #print axioms BSDCertCasselsWave54.all6_isogeny_pairs_cassels_bsd_verified
 #print axioms BSDCertCasselsWave54.flagship_pairs_match_universal_tate_families
+-- Wave 55 (X1(7) Velu 7-Isogeny & Complete Mazur-Prime {2,3,5,7} Tower, 7/7 Pairs / 14 Curves):
+#print axioms BSDCertVelu7Wave55.tate7_disc_eq
+#print axioms BSDCertVelu7Wave55.velu7_dual_disc_law
+#print axioms BSDCertVelu7Wave55.velu7_kernel_on_curve
+#print axioms BSDCertVelu7Wave55.mazur_2_3_5_7_disc_duality_tower
+#print axioms BSDCertVelu7Wave55.velu7_bad_prime_support_eq
+#print axioms BSDCertVelu7Wave55.all7_mazur_prime_isogeny_pairs_verified
