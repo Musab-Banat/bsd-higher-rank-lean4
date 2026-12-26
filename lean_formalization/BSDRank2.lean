@@ -85,6 +85,10 @@ import BSDCert.CasselsIsogenyInvarianceWave54
 import BSDCert.VeluSevenIsogenyWave55
 import BSDCert.StrongArchimedean252Wave56
 import BSDCert.WeierstrassProvenanceClosureWave57
+import BSDCert.RegulatorHeightGramWave58
+import BSDCert.VeluFourIsogenyAndCompositeCasselsWave59
+import BSDCert.CasselsTateSquareWave60
+import BSDCert.WildRamificationTateTwoThreeWave61
 
 -- Kernel Axiom Audit for all 125+ Headline Theorems across Phases I–VI:
 #print axioms BSDRank2.rank2_pinch_forces_semisimple_and_exact_corank
@@ -550,3 +554,45 @@ import BSDCert.WeierstrassProvenanceClosureWave57
 #print axioms BSDCertProvWave57.wave57_provenance_count
 #print axioms BSDCertProvWave57.wave57_total_1015_provenance_tuples
 #print axioms BSDCertProvWave57.wave57_all_512_ap_provenance_verified
+-- Wave 58 (Higher-Rank Canonical Height Gram Determinants, Sylvester Positivity, p-Saturation Valuation Invariance & Cassels Index Elimination):
+#print axioms BSDCertRegGramWave58.quad2_complete_square
+#print axioms BSDCertRegGramWave58.reg2_nonneg_of_pos_semidef
+#print axioms BSDCertRegGramWave58.reg2_pos_of_pos_def
+#print axioms BSDCertRegGramWave58.reg3_schur_complement_identity
+#print axioms BSDCertRegGramWave58.quad3_schur_exact
+#print axioms BSDCertRegGramWave58.reg3_pos_of_pos_def
+#print axioms BSDCertRegGramWave58.reg2_congruence_det
+#print axioms BSDCertRegGramWave58.reg3_congruence_det
+#print axioms BSDCertRegGramWave58.unimodular_reg2_invariant
+#print axioms BSDCertRegGramWave58.p_saturation_preserves_reg_val
+#print axioms BSDCertRegGramWave58.sublattice_reg_val_diff_even
+#print axioms BSDCertRegGramWave58.reg2_and_reg3_isogeny_scale
+#print axioms BSDCertRegGramWave58.cassels_reg_index_elimination
+#print axioms BSDCertRegGramWave58.cassels_flagship_index_laws
+-- Wave 59 (Universal X1(4) Velu 4-Isogeny, Complete {2,3,4,5,7} Tower & 20-Curve Composite Cassels Isogeny Chains incl. Rank-2 4- & 9-Isogenies):
+#print axioms BSDCertVelu4Wave59.tate4_disc_eq
+#print axioms BSDCertVelu4Wave59.velu4_dual_disc_law
+#print axioms BSDCertVelu4Wave59.velu4_kernel_on_curve
+#print axioms BSDCertVelu4Wave59.velu4_differential_pullback
+#print axioms BSDCertVelu4Wave59.velu4_isogeny_preserves_curve
+#print axioms BSDCertVelu4Wave59.mazur_2_3_4_5_7_tower
+#print axioms BSDCertVelu4Wave59.cassels_strong_bsd_comp
+#print axioms BSDCertVelu4Wave59.period_scaling_comp
+#print axioms BSDCertVelu4Wave59.composite_isogeny_chains_verified
+#print axioms BSDCertVelu4Wave59.velu4_flagship_witnesses
+-- Wave 60 (Unconditional Cassels-Tate Alternating Pairing Square-Order Theorem for ALL Finite Abelian Groups):
+#print axioms BSDCertCasselsTateWave60.hyperbolic_split_step
+#print axioms BSDCertCasselsTateWave60.alt_pairing_pexp_card_is_square
+#print axioms BSDCertCasselsTateWave60.alt_pairing_card_is_square
+#print axioms BSDCertCasselsTateWave60.strongBSD_parity_pinch_from_cassels_pairing
+#print axioms BSDCertCasselsTateWave60.sha4_klein_alt_pairing_verified
+-- Wave 61 (Wild Ramification p in {2,3}, ALL 180 Wild + 363 Tame = 543 Bad Primes, Sharp f3=5 Ceiling & 12 Minimal p=2 Counterexamples to Tame c4/c6 Criterion):
+#print axioms BSDCertWildWave61.wild_ogg_saito_implies_excess_bound
+#print axioms BSDCertWildWave61.wild_check_implies_exact_vD
+#print axioms BSDCertWildWave61.wild_count_180
+#print axioms BSDCertWildWave61.wild_split_p2_p3
+#print axioms BSDCertWildWave61.wild_strictly_wild_excess_counts
+#print axioms BSDCertWildWave61.wild_atlas_grand_total_543_bad_primes
+#print axioms BSDCertWildWave61.wild_all180_verified
+#print axioms BSDCertWildWave61.wild_sharp_p3_ceiling_witness
+#print axioms BSDCertWildWave61.silverman_pge5_criterion_fails_at_p2
