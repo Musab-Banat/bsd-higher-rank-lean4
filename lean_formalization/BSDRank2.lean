@@ -110,6 +110,7 @@ import BSDCert.Rank2AllTwoIsoCompleteWave77
 import BSDCert.StrongArchimedean454Wave78
 import BSDCert.ShaSpectrumComplete64Wave79
 import BSDCert.StrongArchimedean464Wave80
+import BSDCert.MazurNonCyclicThreeIsoWave81
 
 -- Kernel Axiom Audit for all 125+ Headline Theorems across Phases I–VI:
 #print axioms BSDRank2.rank2_pinch_forces_semisimple_and_exact_corank
@@ -791,3 +792,9 @@ import BSDCert.StrongArchimedean464Wave80
 #print axioms BSDCertArchWave80.wave80_wild_count
 #print axioms BSDCertArchWave80.wave80_grand_total_1179_bad_primes
 #print axioms BSDCertArchWave80.wave80_all_wild_verified
+-- Wave 81 (Universal X1(2,6)->X1(2,2) Velu 3-Isogeny, Differential Pullback & Universal Velu 2-Isogeny Pullback):
+#print axioms BSDCertMazurNonCyclicThreeIsoWave81.tate26_dual3_disc_and_splitting
+#print axioms BSDCertMazurNonCyclicThreeIsoWave81.tate26_dual3_always_two_real_components
+#print axioms BSDCertMazurNonCyclicThreeIsoWave81.velu26_3_preserves_curve_and_pullback
+#print axioms BSDCertMazurNonCyclicThreeIsoWave81.velu2_preserves_curve_and_pullback
+#print axioms BSDCertMazurNonCyclicThreeIsoWave81.wave81_30a2_to_30a6_witness
