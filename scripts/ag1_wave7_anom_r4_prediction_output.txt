@@ -1,0 +1,16 @@
+234446a1 (r=4) p=5 ap=-4 m=10 tam=2 mt=10 E(F5)=[10]
+gens=[[-10, 7], [-9, 19], [-8, 23], [-7, 25]] Reg=13.539104
+vl=0 sv_mod25=[23, 6, 8, 24] sv_mod5=[3, 1, 3, 4]
+  D=-11   h=1 va=-1 vW=[-1, -1, -1, -1] W_mod25=[23, 6, 8, 24] W_mod5=[3, 1, 3, 4]
+  D=-19   h=1 va=-1 vW=[-1, -1, -1, -1] W_mod25=[24, 3, 4, 12] W_mod5=[4, 3, 4, 2]
+  D=-71   h=7 va=-1 vW=[-1, -1, -1, -1] W_mod25=[1, 22, 21, 13] W_mod5=[1, 2, 1, 3]
+  D=-111  h=8 va=0 vW=[0, 0, 0, 0] W_mod25=[16, 7, 16, 8] W_mod5=[1, 2, 1, 3]
+  D=-151  h=7 va=-1 vW=[-1, -1, -1, -1] W_mod25=[22, 9, 12, 11] W_mod5=[2, 4, 2, 1]
+  D=-219  h=4 va=-1 vW=[-1, -1, -1, -1] W_mod25=[23, 6, 8, 24] W_mod5=[3, 1, 3, 4]
+RANK mod 5 of [H_str; all 6 twists] = 1 (out of 4!)
+KERNEL mod 5 (rows annihilated by ALL 7 rows) = [3, 4, 2; 1, 0, 0; 0, 1, 0; 0, 0, 1]
+RANK mod 5 of [twists alone] = 1, KERNEL = [3, 4, 2; 1, 0, 0; 0, 1, 0; 0, 0, 1]
+All 20 triples v_5(det4_norm) = [6, 5, 6, 999, 5, 6, 999, 5, 999, 999, 5, 6, 6, 5, 5, 6, 5, 5, 6, 5] (min=5)
+  KERNEL vec v=[-2, 1, 0, 0] -> R=sum v_j P_j: v_5(t(R))=0 R_mod_check(num denom x)=[0, 0]
+  KERNEL vec v=[-1, 0, 1, 0] -> R=sum v_j P_j: v_5(t(R))=0 R_mod_check(num denom x)=[0, 0]
+  KERNEL vec v=[2, 0, 0, 1] -> R=sum v_j P_j: v_5(t(R))=1 R_mod_check(num denom x)=[0, 2]

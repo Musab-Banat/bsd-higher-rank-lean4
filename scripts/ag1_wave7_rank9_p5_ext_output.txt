@@ -1,0 +1,4 @@
+  PLANE #9 D=-659   hK=11 va=1 qv=35 bv=35 row=[14, 3, 4, 3, 0, 22, 10, 16, 16]
+  PLANE #10 D=-899   hK=14 va=1 qv=35 bv=35 row=[6, 2, 13, 12, 17, 8, 14, 6, 10]
+  PLANE #11 D=-1259  hK=15 va=0 qv=35 bv=35 row=[7, 5, 15, 17, 0, 21, 22, 13, 14]
+Total verified planes=11
