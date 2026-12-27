@@ -1,0 +1,29 @@
+  ***   Warning: new maximum stack size = 1024000000 (976.563 Mbytes).
+E8@5 D=-159  hK=10 va=-1 bad=0 min_bv=43 match=0 rk(H,row)mod5=1
+  EXACT=[14, 16, 24, 9, 8, 12, 4, 9]
+  OLD  =[14, 16, 24, 9, 8, 12, 4, 0]
+  DIFF =[0, 0, 0, 0, 0, 0, 0, 9]
+E8@5 D=-319  hK=10 va=-1 bad=0 min_bv=43 match=0 rk(H,row)mod5=1
+  EXACT=[21, 9, 1, 11, 22, 13, 1, 16]
+  OLD  =[21, 9, 1, 0, 22, 13, 1, 16]
+  DIFF =[0, 0, 0, 11, 0, 0, 0, 0]
+E10b@5 D=-59   hK= 3 va= 0 bad=0 min_bv=34 match=1 rk(H,row)mod5=1
+E10b@5 D=-319  hK=10 va= 0 bad=0 min_bv=45 match=1 rk(H,row)mod5=2
+  *** ellrank: Warning: increasing stack size to 16000000.
+  *** ellrank: Warning: increasing stack size to 32000000.
+E11@5 D=-151  hK= 7 va= 1 bad=0 min_bv=47 match=0 rk(H,row)mod5=2
+  EXACT=[4, 23, 0, 13, 11, 19, 0, 9, 3, 17, 22]
+  OLD  =[21, 2, 0, 12, 14, 6, 0, 16, 22, 8, 3]
+  DIFF =[8, 21, 0, 1, 22, 13, 0, 18, 6, 9, 19]
+  *** ellrank: Warning: increasing stack size to 16000000.
+  *** ellrank: Warning: increasing stack size to 32000000.
+E11@5 D=-319  hK=10 va=-1 bad=0 min_bv=43 match=0 rk(H,row)mod5=1
+  EXACT=[0, 23, 12, 12, 22, 9, 3, 4, 1, 17, 1]
+  OLD  =[0, 23, 12, 12, 22, 9, 0, 4, 1, 17, 1]
+  DIFF =[0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0]
+  *** ellrank: Warning: increasing stack size to 16000000.
+  *** ellrank: Warning: increasing stack size to 32000000.
+E11@7 D=-55   hK= 4 va= 1 bad=0 min_bv=40 match=1 rk(H,row)mod7=2
+  *** ellrank: Warning: increasing stack size to 16000000.
+  *** ellrank: Warning: increasing stack size to 32000000.
+E11@7 D=-731  hK=12 va= 1 bad=0 min_bv=45 match=1 rk(H,row)mod7=2

@@ -1,0 +1,8 @@
+E8@13 D=-159  hK=10 mbv=45 status=EXACT_NEG
+E8@13 D=-467  hK= 7 mbv=45 status=EXACT
+E10b@7 D=-159  hK=10 mbv=46 status=EXACT
+E10b@7 D=-167  hK=11 mbv=46 status=EXACT
+E10b@7 D=-223  hK= 7 mbv=46 status=EXACT
+E9@7 D=-139  hK= 3 mbv=34 status=EXACT
+E9@7 D=-271  hK=11 mbv=45 status=EXACT_NEG
+E9@7 D=-327  hK=12 mbv=45 status=EXACT

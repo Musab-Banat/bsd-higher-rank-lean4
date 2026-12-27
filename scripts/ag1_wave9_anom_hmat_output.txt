@@ -1,0 +1,28 @@
+=== HMAT E8@5 r=8 p=5 mt=10 vmin=-1 rk_F5(p^-vmin H)=1/8 v_5(Reg_5)=6 ===
+  Hmod == 2 * (log mod 5)^T (log mod 5) !!  [>=0 means EXACT rank-1 pole!]
+  H|_{E1} (dim=7): vmin1=1 rk_F5(H|_{E1})=7/7  v5(det)=7
+  H|_{E2} (dim=6): vmin2=1 rk_F5(H|_{E2})=6/6  v5(det)=6
+  leading minors v5 = [-1, 1, 2, 2, 3, 4, 5, 6]
+  HE1 diag v5 = [1, 1, 1, 5, 4, 1, 1]
+=== HMAT E10b@5 r=10 p=5 mt=10 vmin=-1 rk_F5(p^-vmin H)=1/10 v_5(Reg_5)=8 ===
+  Hmod == 2 * (log mod 5)^T (log mod 5) !!  [>=0 means EXACT rank-1 pole!]
+  H|_{E1} (dim=9): vmin1=1 rk_F5(H|_{E1})=8/9  v5(det)=10
+  rk(HE1_m)=8  rk(HE1_m + row2|E1)=9  [EQUAL iff row2|E1 in span(HE1_m)!]
+  H|_{E2} (dim=8): vmin2=1 rk_F5(H|_{E2})=8/8  v5(det)=8
+  leading minors v5 = [-1, 0, 1, 2, 3, 4, 5, 6, 7, 8]
+  HE1 diag v5 = [1, 3, 1, 1, 1, 1, 1, 1, 1]
+=== HMAT E11@5 r=11 p=5 mt=10 vmin=-1 rk_F5(p^-vmin H)=1/11 v_5(Reg_5)=9 ===
+  Hmod == 1 * (log mod 5)^T (log mod 5) !!  [>=0 means EXACT rank-1 pole!]
+  H|_{E1} (dim=10): vmin1=1 rk_F5(H|_{E1})=10/10  v5(det)=10
+  rk(HE1_m)=10  rk(HE1_m + row2|E1)=10  [EQUAL iff row2|E1 in span(HE1_m)!]
+  H|_{E2} (dim=9): vmin2=1 rk_F5(H|_{E2})=9/9  v5(det)=9
+  leading minors v5 = [1, 2, 1, 2, 3, 4, 5, 6, 7, 11, 9]
+  HE1 diag v5 = [1, 1, 1, 1, 1, 1, 1, 1, 2, 1]
+=== HMAT E12c@5 r=12 p=5 mt=10 vmin=-1 rk_F5(p^-vmin H)=1/12 v_5(Reg_5)=10 ===
+  Hmod == 2 * (log mod 5)^T (log mod 5) !!  [>=0 means EXACT rank-1 pole!]
+  H|_{E1} (dim=11): vmin1=1 rk_F5(H|_{E1})=11/11  v5(det)=11
+  rk(HE1_m)=11  rk(HE1_m + row2|E1)=11  [EQUAL iff row2|E1 in span(HE1_m)!]
+  H|_{E2} (dim=10): vmin2=1 rk_F5(H|_{E2})=10/10  v5(det)=10
+  leading minors v5 = [-1, 0, 1, 2, 4, 4, 6, 6, 7, 8, 9, 10]
+  HE1 diag v5 = [1, 1, 1, 1, 1, 1, 3, 1, 1, 2, 1]
+=== HMAT E12c@7 r=12 p=7 mt=6 vmin=1 rk_F7(p^-vmin H)=12/12 v_7(Reg_7)=12 ===
