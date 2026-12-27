@@ -111,6 +111,9 @@ import BSDCert.StrongArchimedean454Wave78
 import BSDCert.ShaSpectrumComplete64Wave79
 import BSDCert.StrongArchimedean464Wave80
 import BSDCert.MazurNonCyclicThreeIsoWave81
+import BSDCert.MazurCompositePullbackWave82
+import BSDCert.MazurX10And12PullbackWave83
+import BSDCert.Rank5HeightGramAndFlagshipMWWave84
 
 -- Kernel Axiom Audit for all 125+ Headline Theorems across Phases I–VI:
 #print axioms BSDRank2.rank2_pinch_forces_semisimple_and_exact_corank
@@ -798,3 +801,21 @@ import BSDCert.MazurNonCyclicThreeIsoWave81
 #print axioms BSDCertMazurNonCyclicThreeIsoWave81.velu26_3_preserves_curve_and_pullback
 #print axioms BSDCertMazurNonCyclicThreeIsoWave81.velu2_preserves_curve_and_pullback
 #print axioms BSDCertMazurNonCyclicThreeIsoWave81.wave81_30a2_to_30a6_witness
+-- Wave 82 (Universal Composite Mazur X1(6), X1(8), X1(9) Velu Factorizations, Curve Preservation & phi*omega=omega):
+#print axioms BSDCertMazurCompositePullbackWave82.velu6_mid2_mid3_preserve_and_pullback
+#print axioms BSDCertMazurCompositePullbackWave82.velu6_full_preserves_curve
+#print axioms BSDCertMazurCompositePullbackWave82.velu8_mid2_preserves_curve_and_pullback
+#print axioms BSDCertMazurCompositePullbackWave82.velu9_mid3_preserves_curve_and_pullback
+#print axioms BSDCertMazurCompositePullbackWave82.wave82_composite_pullback_witnesses
+-- Wave 83 (Universal X1(10) & X1(12) Intermediate Velu Factorizations, Curve Preservation & phi*omega=omega):
+#print axioms BSDCertMazurX10And12PullbackWave83.velu10_mid2_preserves_curve_and_pullback
+#print axioms BSDCertMazurX10And12PullbackWave83.velu12_mid2_preserves_curve_and_pullback
+#print axioms BSDCertMazurX10And12PullbackWave83.velu12_mid3_preserves_curve_and_pullback
+#print axioms BSDCertMazurX10And12PullbackWave83.wave83_x10_x12_mid_witnesses
+-- Wave 84 (Universal Rank-5 Gram Sylvester Criterion, 19047851a1 LLL Height Matrix & Flagship Ranks 2-5 MW Bases):
+#print axioms BSDCertRegGramRank5Wave84.quad5_schur_exact
+#print axioms BSDCertRegGramRank5Wave84.reg5_schur_complement_identity
+#print axioms BSDCertRegGramRank5Wave84.reg5_pos_of_pos_def
+#print axioms BSDCertRegGramRank5Wave84.reg5_isogeny_scale
+#print axioms BSDCertRegGramRank5Wave84.flagship_19047851a1_rank5_gram_and_sylvester_verified
+#print axioms BSDCertRegGramRank5Wave84.flagship_ranks_2_to_5_integral_mw_bases_on_curve
