@@ -114,6 +114,7 @@ import BSDCert.MazurNonCyclicThreeIsoWave81
 import BSDCert.MazurCompositePullbackWave82
 import BSDCert.MazurX10And12PullbackWave83
 import BSDCert.Rank5HeightGramAndFlagshipMWWave84
+import BSDCert.TwoIsogenyDescentAndMasterWave85
 
 -- Kernel Axiom Audit for all 125+ Headline Theorems across Phases I–VI:
 #print axioms BSDRank2.rank2_pinch_forces_semisimple_and_exact_corank
@@ -819,3 +820,8 @@ import BSDCert.Rank5HeightGramAndFlagshipMWWave84
 #print axioms BSDCertRegGramRank5Wave84.reg5_isogeny_scale
 #print axioms BSDCertRegGramRank5Wave84.flagship_19047851a1_rank5_gram_and_sylvester_verified
 #print axioms BSDCertRegGramRank5Wave84.flagship_ranks_2_to_5_integral_mw_bases_on_curve
+-- Wave 85 (Exact p-Isogeny Descent Dimension Law & Grand Unified Master Synthesis):
+#print axioms BSDCertMasterDescentWave85.two_isogeny_descent_exact_law
+#print axioms BSDCertMasterDescentWave85.descent_rank_exact_of_sha_trivial
+#print axioms BSDCertMasterDescentWave85.descent_flagship_witnesses
+#print axioms BSDCertMasterDescentWave85.bsd_atlas_master_synthesis
