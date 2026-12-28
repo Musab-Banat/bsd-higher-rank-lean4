@@ -17,7 +17,9 @@ A unified, zero-Mathlib `Lean 4.36.0` (strict 4-Tier TCB) and `C++17`/`PARI/GP`/
 ## One-Command End-to-End Verification
 
 ```bash
-make verify-fast   # or ./verify_all.sh (CI-ready)
+make hygiene       # <1s static pre-build gate (0 banned, 0 orphans, 0 DAG/FQN issues, CSV & axiom-auditor selftest)
+make verify-lean   # fast Lean 4.36.0 + C++ + GP verification (SKIP_LATEX=1)
+make verify-fast   # full CI-ready suite incl. LaTeX PDFs (or ./verify_all.sh)
 ```
 
 This script verifies GP/Python/C++ self-tests & $\mathbb{P}^1(\mathbb{F}_N)$ provenances, builds & audits `BSD2` + `BSDRank2` + `Audit.lean` + `OpenConjecture.lean` + `lake exe bsdrank2`, compiles all three LaTeX PDFs, and checks `MANIFEST.sha256`. Extended sweeps live in `scripts/verify_full.sh`.
@@ -27,7 +29,7 @@ This script verifies GP/Python/C++ self-tests & $\mathbb{P}^1(\mathbb{F}_N)$ pro
 ## Repository Structure
 
 ### 1. `Lean 4` Formalization (`lean_formalization/`)
-Entrypoints: `BSDRank2.lean`, `BSD2.lean`, `Audit.lean` (`106` `#print axioms` checks), `OpenConjecture.lean` (isolated Tier-4 `sorry`), and `Main.lean` (`bsdrank2` Stages `[1]`–`[24]`).
+Entrypoints: `BSDRank2.lean` (thin aggregator over `BSDCert/CoreAudit.lean` [Class A universal algebraic theorems] and `BSDCert/CensusAudit.lean` [Class C finite curve atlases], enforced with `--min-count 660` `#print axioms`), `BSD2.lean`, `Audit.lean` (`106` `#print axioms` checks), `OpenConjecture.lean` (isolated Class F / Tier-4 `sorry` — global Strong BSD remains open), and `Main.lean` (`bsdrank2` Stages `[1]`–`[24]`).
 
 | Module (`BSDRank2/*.lean`) | Key Formalized Theorems & Certificates |
 | :--- | :--- |

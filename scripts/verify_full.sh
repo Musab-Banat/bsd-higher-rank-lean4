@@ -5,7 +5,7 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "${ROOT_DIR}"
 
 echo "================================================================="
-echo "  BSD Higher-Rank Non-CM Lab v6.0.0 — Full Extended Suite        "
+echo "  BSD Higher-Rank Non-CM Lab v8.0.0 — Full Extended Suite        "
 echo "================================================================="
 
 bash scripts/verify_fast.sh

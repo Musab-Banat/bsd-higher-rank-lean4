@@ -54,7 +54,7 @@ DEPENDS_RE = re.compile(
 NO_AXIOMS_RE = re.compile(
     r"^'([^']+)'\s+does not depend on any axioms\s*$"
 )
-NATIVE_DECIDE_RE = re.compile(r"(?:native_decide|\.ax_)")
+NATIVE_DECIDE_RE = re.compile(r"(?:native_decide|\.ax_|_native\.)")
 
 
 def parse_axiom_reports(text: str) -> List[Tuple[str, List[str]]]:
@@ -98,11 +98,14 @@ def audit_reports(
     reports: List[Tuple[str, List[str]]],
     expected_theorems: List[str] | None = None,
     allowed_axioms: Set[str] | None = None,
+    min_count: int = 1,
 ) -> Tuple[bool, List[str]]:
     allow = allowed_axioms if allowed_axioms is not None else ALLOWED_AXIOMS
     errors: List[str] = []
     if not reports:
         return False, ["No `#print axioms` declarations found in input (fail-closed)."]
+    if len(reports) < min_count:
+        errors.append(f"Expected at least {min_count} `#print axioms` reports, found only {len(reports)}.")
 
     seen: Dict[str, List[str]] = {}
     for thm, axioms in reports:
@@ -139,11 +142,37 @@ def main() -> int:
         help="Theorem name that must appear in the `#print axioms` output (repeatable).",
     )
     parser.add_argument(
+        "--min-count",
+        type=int,
+        default=1,
+        help="Minimum number of `#print axioms` declarations required (default: 1).",
+    )
+    parser.add_argument(
+        "--selftest",
+        action="store_true",
+        help="Run built-in positive/negative self-tests and exit.",
+    )
+    parser.add_argument(
         "--allow-bsd2-tier3",
         action="store_true",
         help="Also allow the 23 documented Tier-3 conditional BSD2.* domain axioms (for Audit.lean only).",
     )
     args = parser.parse_args()
+
+    if args.selftest:
+        good = "'A.t1' does not depend on any axioms\n'A.t2' depends on axioms: [propext,\n  Classical.choice, Quot.sound]\n"
+        ok1, e1 = audit_reports(parse_axiom_reports(good), expected_theorems=["A.t1", "A.t2"], min_count=2)
+        assert ok1 and not e1, f"positive selftest failed: {e1}"
+        bad_sorry = "'A.b1' depends on axioms: [propext, sorryAx]\n"
+        ok2, _ = audit_reports(parse_axiom_reports(bad_sorry))
+        assert not ok2, "sorryAx must fail"
+        bad_native = "'A.b2' depends on axioms: [BSDCert._native.decide_1]\n"
+        ok3, e3 = audit_reports(parse_axiom_reports(bad_native))
+        assert not ok3 and any("_native." in x for x in e3), f"_native. must fail: {e3}"
+        ok4, _ = audit_reports(parse_axiom_reports(good), min_count=3)
+        assert not ok4, "min_count guard must fail when count is below floor"
+        print("  [OK] audit_axioms.py --selftest: 4/4 positive & negative guards passed")
+        return 0
 
     if args.input_file:
         text = pathlib.Path(args.input_file).read_text(encoding="utf-8")
@@ -156,6 +185,7 @@ def main() -> int:
         reports,
         expected_theorems=args.expect or None,
         allowed_axioms=allow,
+        min_count=args.min_count,
     )
 
     if ok:

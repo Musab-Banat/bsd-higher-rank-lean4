@@ -23,7 +23,7 @@ else
 CPP_SCALAR :=
 endif
 
-.PHONY: all cpp lean papers verify-fast test verify-full manifest clean
+.PHONY: all cpp hygiene lean papers verify-lean verify-fast test verify-full manifest clean
 
 all: cpp
 
@@ -71,7 +71,11 @@ $(BIN_DIR)/birch_mtt_general: src/cpp/birch_mtt_general.cpp | $(BIN_DIR)
 $(BIN_DIR)/birch_mtt_fft: src/cpp/birch_mtt_fft.cpp | $(BIN_DIR)
 	$(CXX) $(CXXFLAGS_AVX2) -std=c++17 $< -o $@
 
-lean:
+hygiene:
+	@python3 scripts/audit_static_hygiene.py
+	@python3 scripts/audit_axioms.py --selftest
+
+lean: hygiene
 	export PATH="$$HOME/.elan/bin:$$PATH" && lake -d lean_formalization build BSDRank2 BSD2 BSDCert.Audit Audit OpenConjecture bsdrank2
 
 papers:
@@ -81,6 +85,9 @@ papers:
 		pdflatex -interaction=nonstopmode -halt-on-error $$doc.tex >/dev/null && \
 		pdflatex -interaction=nonstopmode -halt-on-error $$doc.tex >/dev/null; \
 	done
+
+verify-lean:
+	@SKIP_LATEX=1 bash scripts/verify_fast.sh
 
 verify-fast:
 	@bash scripts/verify_fast.sh

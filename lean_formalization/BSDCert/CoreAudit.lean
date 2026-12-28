@@ -1,0 +1,477 @@
+/-
+  BSDCert/CoreAudit.lean — Universal Class-A Theorems & Pure-Core Axiom Audit
+  Mechanically split from BSDRank2.lean to separate universal theorems from
+  finite-curve census/atlas certificates.
+-/
+
+import BSDRank2.IwasawaStructure
+import BSDRank2.PadicValuationPinch
+import BSDRank2.KolyvaginKimDescent
+import BSDRank2.WedgeIndependence
+import BSDRank2.ShadowLines
+import BSDRank2.MasterTheorem
+import BSDRank2.BridgeReduction
+import BSDRank2.StrictSelmerOneClassPinch
+import BSDRank2.AG1StrictSelmerHigherRank
+import BSDRank2.AG1FormalGroupTorsionFree
+import BSDRank2.AG1FormalLogIsometry
+import BSDRank2.AG1UniversalW3Law
+import BSDRank2.AG1UniversalMTTKCert
+import BSDRank2.AG1AnomalousE2KernelTheorem
+import BSDRank2.AG1AnomalousHKDepthTheorem
+import BSDRank2.AG1FormalAnomalousPoleProof
+import BSDRank2.OpenAIBSDCoreDistillation
+import BSDRank2.Rank3Generalization
+import BSDRank2.Rank4Generalization
+import BSDRank2.ExplicitReciprocityBridge
+import BSDRank2.CasselsTatePairing
+import BSDRank2.VisibilityTheory
+import BSDRank2.ArbitraryRankGeneralization
+import BSDRank2.HeightPositivity
+import BSDRank2.AnalyticLFunctionCAP
+import BSDRank2.ExplicitBDPWitness
+import BSDRank2.AnalyticCAPCertificates
+import BSDRank2.ExactQuadratureCAP
+import BSDRank2.PadicRegulatorCAP
+import BSDRank2.WeierstrassHeckeCAP
+import BSDRank2.Rank3QuadratureMTTCAP
+import BSDRank2.OmegaDeconvolution
+import BSDRank2.WeierstrassTorsionCAP
+import BSDRank2.ManinModularSymbolCAP
+import BSDRank2.WeierstrassPadicHeightCAP
+import BSDRank2.KuriharaUmbrellaCAP
+import BSDRank2.BSDNonCMPhase1
+import BSDRank2.TateAlgorithmPGe5
+import BSDRank2.TwoIsogeny1088j1
+import BSDRank2.BSDCertificates
+import BSDRank2.BSDCertificatesV2
+import BSDRank2.TwoIsogenyDescent4Curves
+import BSDRank2.TwoIsogenyDescent8Curves
+import BSDRank2.TwoIsogenyDescent12Curves
+import BSDRank2.TwoIsogenyDescent20Curves
+import BSDRank2.TwoIsogenyDescent16Curves
+import BSDRank2.TwoIsogenyDescentWave8_4Curves
+import BSDRank2.TwoIsogenySoundness
+import BSDCert.VerticalSoundness
+import BSDCert.StrongBSDStatements
+import BSDCert.StrictUpgradeV2
+import BSDRank2.TwoIsogeny20Soundness
+import BSDRank2.TwoIsogenyWave8Soundness
+import BSDCert.Audit
+import BSDRank2.HigherRankStrongBSDCAP
+import BSDRank2.BirchFrickeMTTCAP
+import BSDCert.RealComponentsBridgeWave38
+import BSDCert.VeluThreePullbackUniversal
+import BSDCert.GramSchurUniversal
+import BSDCert.AnomalousBlockScaleUniversal
+import BSDCert.AG1FormalGroupReduction
+import BSDCert.AG1FormalGroupFrobenius
+import BSDCert.AG1NagellLutzHeightBezout
+import BSDCert.AG1CanonicalHeightClosure
+import BSDCert.TateKodairaSoundnessWave39
+import BSDCert.StrongBSDScaleFreeWave40
+import BSDCert.WeierstrassGroupLawWave45
+import BSDCert.WeierstrassTangentDoublingWave46
+import BSDCert.VeluTwoIsogenyWave48
+import BSDCert.DivisionPolyPsi3Wave49
+import BSDCert.SilvermanPsi4Wave50
+import BSDCert.VeluThreeIsogenyWave52
+import BSDCert.VeluFiveIsogenyWave53
+import BSDCert.CasselsIsogenyInvarianceWave54
+import BSDCert.VeluSevenIsogenyWave55
+import BSDCert.RegulatorHeightGramWave58
+import BSDCert.VeluFourIsogenyAndCompositeCasselsWave59
+import BSDCert.CasselsTateSquareWave60
+import BSDCert.SilvermanDivisionPolyTowerWave62
+import BSDCert.PadicLFunctionalEqAndExceptionalZeroWave63
+import BSDCert.MazurCompositeVelu689Wave66
+import BSDCert.MazurTenTwelveCompleteWave68
+import BSDCert.MazurNonCyclicCompleteWave70
+import BSDCert.EllipticDivisibilitySomos4AndTriplingWave71
+import BSDCert.MazurNonCyclicChainWave74
+import BSDCert.MazurNonCyclicThreeIsoWave81
+import BSDCert.MazurCompositePullbackWave82
+import BSDCert.MazurX10And12PullbackWave83
+import BSDCert.TwoIsogenyDescentAndMasterWave85
+
+#print axioms BSDRank2.rank2_pinch_forces_semisimple_and_exact_corank
+#print axioms BSDRank2.kato_unit_ratio_kills_sha
+#print axioms BSDRank2.exact_finite_sha_order_from_padic_excess
+#print axioms BSDRank2.odd_padic_excess_impossible
+#print axioms BSDRank2.supersingular_dcris_unit_kills_sha
+#print axioms BSDRank2.kim_rank2_sha_trivial_iff_descent
+#print axioms BSDRank2.kim_coboundary_obstruction_vanishes
+#print axioms BSDRank2.finite_field_local_global_sha_certificate
+#print axioms BSDRank2.wedge_det_invertible_implies_divisible
+#print axioms BSDRank2.shadow_vectors_lie_on_shadow_lines
+#print axioms BSDRank2.shadow_basis_reconstruction
+#print axioms BSDRank2.shadow_lines_transverse
+#print axioms BSDRank2.shadow_lines_integral_direct_sum_mod
+#print axioms BSDRank2.complete_bsd_rank2_resolution_from_two_bridges
+#print axioms BSDRank2.biquadratic_shadow_pins_both_directions
+#print axioms BSDRank2.analytic_rank2_forces_padic_order_ge_two
+#print axioms BSDRank2.banwait_kato_su_cyclotomic_criterion
+#print axioms BSDRank2.no_go_iwasawa_alone_cannot_close_bridge_II
+#print axioms BSDRank2.injective_hom_preserves_nontorsion
+#print axioms BSDRank2.single_strict_motivic_class_forces_rank_ge_two
+#print axioms BSDRank2.single_strict_motivic_class_closes_bsd_rank2
+#print axioms BSDRank2.curve_389a1_projective_triangle_certified
+#print axioms BSDRank2.general_rank_pinch_forces_semisimple
+#print axioms BSDRank2.cramer3x3_elimination_identity
+#print axioms BSDRank2.wedge3_det_invertible_implies_divisible
+#print axioms BSDRank2.complete_bsd_rank3_resolution
+#print axioms BSDRank2.cramer4x4_elimination_identity
+#print axioms BSDRank2.wedge4_det_invertible_implies_divisible
+#print axioms BSDRank2.complete_bsd_rank4_resolution
+#print axioms BSDRank2.curve_234446a1_rank4_wedge_certified
+#print axioms BSDRank2.bdp_castella_stark_chain_closes_bsd_rank2
+#print axioms BSDRank2.symplectic_sha_valuation_eq_twice_half
+#print axioms BSDRank2.symplectic_sha_valuation_even
+#print axioms BSDRank2.skew3x3_det_eq_zero
+#print axioms BSDRank2.skew4x4_det_eq_pfaffian_sq
+#print axioms BSDRank2.upgrade_ordinary_to_symplectic_main_conjecture
+#print axioms BSDRank2.visibility_forces_nontrivial_sha_dim
+#print axioms BSDRank2.cremona_mazur_visibility_congruences_certified
+#print axioms BSDRank2.matrix_bezout_implies_all_divisible
+#print axioms BSDRank2.complete_bsd_arbitrary_rank_resolution
+#print axioms BSDRank2.valid_matrix_bezout_cert_implies_divisible
+#print axioms BSDRank2.curve_19047851a1_rank5_wedge_certified
+#print axioms BSDRank2.upperTri_exact_solve
+#print axioms BSDRank2.quadForm_abs_bound
+#print axioms BSDRank2.precond_height_pos_def
+#print axioms BSDRank2.valid_height_cert_implies_pos_def
+#print axioms BSDRank2.divCount_sq_le_four_mul
+#print axioms BSDRank2.hasse_weil_div_bound_implies_linear
+#print axioms BSDRank2.cert_pi_bracket_consistent
+#print axioms BSDRank2.valid_lavrik_cert_implies_nonzero
+#print axioms BSDRank2.heegner_389a1_kronecker_splits
+#print axioms BSDRank2.valid_mtt_cert_closes_bridge_I
+#print axioms BSDRank2.valid_waldspurger_cert_nonzero
+#print axioms BSDRank2.certified_cap_chain_closes_bsd_rank2
+#print axioms BSDRank2.certified_389a1_heegner_splits_kernel
+#print axioms BSDRank2.consistency_389a1_schema_satisfiable
+#print axioms BSDRank2.certHeight_389a1_pos_def
+#print axioms BSDRank2.certHeight_194040co6_pos_def
+#print axioms BSDRank2.certHeight_194766c4_pos_def
+#print axioms BSDRank2.certHeight_226005g3_pos_def
+#print axioms BSDRank2.certHeight_5077a1_pos_def
+#print axioms BSDRank2.certHeight_234446a1_pos_def
+#print axioms BSDRank2.certHeight_19047851a1_pos_def
+#print axioms BSDRank2.certLavrik_389a1_nonzero
+#print axioms BSDRank2.certLavrik_194040co6_nonzero
+#print axioms BSDRank2.certLavrik_194766c4_nonzero
+#print axioms BSDRank2.certLavrik_226005g3_nonzero
+#print axioms BSDRank2.certLavrik_5077a1_nonzero
+#print axioms BSDRank2.certLavrik_234446a1_nonzero
+#print axioms BSDRank2.certLavrik_19047851a1_nonzero
+#print axioms BSDRank2.certMTT_389a1_valid
+#print axioms BSDRank2.certWaldspurger_389a1_pos5_valid
+#print axioms BSDRank2.certWaldspurger_389a1_neg51_valid
+#print axioms BSDRank2.certified_389a1_analytic_cap_kernel
+#print axioms BSDRank2.certified_389a1_complete_bsd_cap_conditional
+#print axioms BSDRank2.consistency_389a1_complete_bsd_cap_schema
+#print axioms BSDRank2.peano_trapezoid_panel_identity
+#print axioms BSDRank2.six_mul_peano_weight_sum
+#print axioms BSDRank2.panel_trapezoid_abs_error_bound
+#print axioms BSDRank2.composite_trapezoid_refinement_bound
+#print axioms BSDRank2.valid_lavrik_cert_uniform_cauchy_nonzero
+#print axioms BSDRank2.cert389a1_direct_quadrature_positive
+#print axioms BSDRank2.scaled_matrix_bezout_mod_divisible
+#print axioms BSDRank2.scaled_matrix_bezout_kernel_trivial
+#print axioms BSDRank2.valid_padic_reg_cert_implies_nonsingular
+#print axioms BSDRank2.valid_rat_point_satisfies_scaled_weierstrass
+#print axioms BSDRank2.valid_qr_prime_cert_iff_square_mod
+#print axioms BSDRank2.completing_square_weierstrass_bijection_mod_odd
+#print axioms BSDRank2.qrCerts400_all_valid
+#print axioms BSDRank2.valid_hecke_prefix_certifies_dirichlet_coeffs
+#print axioms BSDRank2.valid_weierstrass_wedge_cert_implies_divisible
+#print axioms BSDRank2.general_quadrature_specializes_to_389a1
+#print axioms BSDRank2.cert5077a1_direct_quadrature_gt_170
+#print axioms BSDRank2.analytic_rank3_forces_padic_order_ge_three
+#print axioms BSDRank2.valid_mtt3_cert_closes_rank3_bridge_I
+#print axioms BSDRank2.certMTT3_5077a1_valid
+#print axioms BSDRank2.certified_5077a1_complete_bsd_rank3_cap
+#print axioms BSDRank2.valid_torsion_cert_implies_no_torsion_and_rank
+#print axioms BSDRank2.all_75_unconditional_lower_rank_torsion_free_certified
+#print axioms BSDRank2.all_9_prime_conductors_manin_T2_kernel_certified
+#print axioms BSDRank2.all_prime_conductor_mtt_chunks_derived_in_kernel
+#print axioms BSDRank2.all_75_padic_regulators_from_weierstrass_certified
+#print axioms BSDRank2.all_11_atlas_and_5077_katz_degeneracy_certified
+#print axioms BSDRank2.multi_curve_kurihara_ord2_certified
+#print axioms BSDRank2.ssComp1_709a1_p61_kernel_vanishes
+#print axioms BSDNonCM.nonCM_389a1
+#print axioms BSDNonCM.nonCM_433a1
+#print axioms BSDNonCM.nonCM_446d1
+#print axioms BSDNonCM.nonCM_5077a1
+#print axioms BSDNonCM.torsion_trivial_of_coprime_divisors
+#print axioms BSDNonCM.sha_p_primary_trivial_of_cert
+#print axioms BSDNonCM.sha_trivial_433a1_p13
+#print axioms BSDNonCM.sha_trivial_446d1_p7
+#print axioms BSDNonCM.Tate.tate_389a1_at_389
+#print axioms BSDNonCM.Tate.tate_433a1_at_433
+#print axioms BSDNonCM.Tate.tate_446d1_at_223
+#print axioms BSDNonCM.Tate.tate_5077a1_at_5077
+#print axioms BSDNonCM.Descent1088j1.local_obstructions_mod16
+#print axioms BSDNonCM.Descent1088j1.no_prim_int_sol_of_mod16
+#print axioms BSDNonCM.Certificates.all_five_gate_certs_valid
+#print axioms BSDNonCM.Certificates.sha_trivial_5077a1_p7
+#print axioms BSDNonCM.Certificates.sha_trivial_433a1_p13
+#print axioms BSDNonCM.Certificates.sha_trivial_446d1_p7
+#print axioms BSDCertV2.all_certs_count
+#print axioms BSDCertV2.all_71_certs_verified
+#print axioms TwoIsogenyDescent4.all_obstructions_count
+#print axioms TwoIsogenyDescent4.all_28_obstructions_mod16
+#print axioms TwoIsogenyDescent8.all_obstructions_count
+#print axioms TwoIsogenyDescent8.all_46_obstructions_verified
+#print axioms TwoIsogenyDescent12.all_obstructions_count
+#print axioms TwoIsogenyDescent12.all_88_obstructions_verified
+#print axioms TwoIsogenyDescent20Curves.obstruction_count
+#print axioms TwoIsogenyDescent20Curves.all_134_homogeneous_spaces_obstructed
+#print axioms BSDCert.all_certs_count
+#print axioms BSDCert.all_certs_verified
+#print axioms TwoIsogenyDescent16.all_obstructions_count
+#print axioms TwoIsogenyDescent16.all_108_obstructions_verified
+#print axioms TwoIsogenyDescentWave8.all_obstructions_count
+#print axioms TwoIsogenyDescentWave8.all_32_obstructions_verified
+#print axioms TwoIsogenySoundness.obstructedLocal_arch_sound
+#print axioms TwoIsogenySoundness.obstructedLocal_mod_sound
+#print axioms TwoIsogenyWave8Soundness.wave8_all_32_valid_spec
+#print axioms TwoIsogenyWave8Soundness.wave8_all_32_semantically_sound
+#print axioms TwoIsogeny20Soundness.obstructedLocal20_arch_sound
+#print axioms TwoIsogeny20Soundness.obstructedLocal20_mod_sound
+#print axioms TwoIsogeny20Soundness.curves20_all_134_valid_spec
+#print axioms TwoIsogeny20Soundness.curves20_all_134_semantically_sound
+#print axioms BSDCertStrictV2.all_323_extra_v2_verified
+#print axioms BSDCertStrictV2.all_323_strict_verified
+#print axioms BSDCertStrictV2.total_327_strict_certs_count
+#print axioms BSDCertVertical.isPrimeNat_sound
+#print axioms BSDCertVertical.obstructedLocal_mod_int_sound
+#print axioms BSDCertVertical.weierstrass_disc_nonzero_mod
+#print axioms BSDCertVertical.ap_provenance_sound
+#print axioms BSDCertVertical.singular_counterexample_rejected
+#print axioms BSDCertVertical.wave8_wave11_ap_provenance_verified
+#print axioms BSDCertStatements.cInfFromDisc_sound
+#print axioms BSDCertStatements.certV2_provenance_implies_prime_good_red
+#print axioms BSDCertStatements.strong_bsd_provenance_rejects_singular
+#print axioms BSDCertStatements.strong_bsd_provenance_non_vacuous
+#print axioms BSDCertStatements.arch_flagship_cInf_matches_tateDisc
+#print axioms BSDCertStatements.arch_all9_cInf_matches_tateDisc
+#print axioms BSDCertCoreV2.checkCertV2_implies_anomalous_euler_bound
+#print axioms BSDCertVertical.short_weierstrass_good_red_nonsingular
+#print axioms BSDCertStatements.general_weierstrass_prime_ge5_nonsingular
+#print axioms BSDCertStatements.certV2_provenance_implies_smooth_mod_p
+#print axioms BSDCertStatements.tateDisc_c4_c6_eq
+#print axioms BSDCertStatements.tateDisc_weierstrassShift_invariant
+#print axioms BSDCertStatements.cInfFromDisc_weierstrassShift_invariant
+#print axioms BSDCertStatements.tateDisc_weierstrassScale_eq
+#print axioms BSDCertStatements.cInfFromDisc_weierstrassScale_invariant
+#print axioms BSDCertStatements.cInfFromDisc_weierstrassIso_invariant
+#print axioms BSDCertRealComponents.weierstrass_complete_square_eq
+#print axioms BSDCertRealComponents.depressed_cubic_eq
+#print axioms BSDCertRealComponents.depressedDisc_eq_tateDisc
+#print axioms BSDCertRealComponents.depressedDisc_pos_iff
+#print axioms BSDCertRealComponents.depressedDisc_neg_iff
+#print axioms BSDCertRealComponents.pos_disc_implies_depressedA_neg
+#print axioms BSDCertRealComponents.sturm_div_identity_1
+#print axioms BSDCertRealComponents.sturm_div_identity_2
+#print axioms BSDCertRealComponents.sturm_root_count_eq_three_of_pos_disc
+#print axioms BSDCertRealComponents.sturm_root_count_eq_one_of_neg_disc
+#print axioms BSDCertRealComponents.cInfFromDisc_iff_sturm_roots
+#print axioms BSDCertRealComponents.arch_pos_disc_all5_oval_isolated
+#print axioms BSDCertRealComponents.arch_neg_disc_all4_root_isolated
+#print axioms BSDCertTateKodaira.c4Of_weierstrassShift_invariant
+#print axioms BSDCertTateKodaira.c6Of_weierstrassShift_invariant
+#print axioms BSDCertTateKodaira.c4Of_weierstrassScale_eq
+#print axioms BSDCertTateKodaira.c6Of_weierstrassScale_eq
+#print axioms BSDCertTateKodaira.j_invariant_weierstrassIso_invariant
+#print axioms BSDCertTateKodaira.scale_divisibility_of_dvd
+#print axioms BSDCertTateKodaira.minimal_of_not_all_dvd
+#print axioms BSDCertTateKodaira.ogg_saito_universal_p_ge5
+#print axioms BSDCertTateKodaira.additive_tamagawa_le_four
+#print axioms BSDCertTateKodaira.arch_all9_16_bad_primes_p_ge5_verified
+#print axioms BSDCertScaleFree.strongBSD_isoInvariantSpec_iff
+#print axioms BSDCertScaleFree.hasExactPadicVal_unique
+#print axioms BSDCertScaleFree.prime_not_dvd_mul
+#print axioms BSDCertScaleFree.exactVal_mul
+#print axioms BSDCertScaleFree.strongBSD_cassels_tate_parity_pinch
+#print axioms BSDCertScaleFree.strongArchBSD_sha_unique_sharp
+#print axioms BSDCertScaleFree.arch_all9_full_bridge_and_unique_sha
+#print axioms BSDCertGroupLawWave45.weierstrass_eq_iff_four_mul
+#print axioms BSDCertGroupLawWave45.negY_involutive
+#print axioms BSDCertGroupLawWave45.negY_preserves_weierstrass
+#print axioms BSDCertGroupLawWave45.two_torsion_iff_cubic_root
+#print axioms BSDCertGroupLawWave45.thirty_six_mul_cubicFwDeriv_eq_p1
+#print axioms BSDCertGroupLawWave45.dfdx_at_two_torsion_eq_neg_p1
+#print axioms BSDCertGroupLawWave45.depressed_cubic_bezout_resultant
+#print axioms BSDCertGroupLawWave45.nonsingular_two_torsion_of_disc_ne_zero
+#print axioms BSDCertGroupLawWave45.chord_secant_hom_factor
+#print axioms BSDCertGroupLawWave45.chord_sum_preserves_weierstrass
+#print axioms BSDCertGroupLawWave45.all6_nontrivial_torsion_rational_witnesses
+#print axioms BSDCertDoublingWave46.four_mul_b8_eq
+#print axioms BSDCertDoublingWave46.tangent_X2_eq_phi2_sub
+#print axioms BSDCertDoublingWave46.tangent_duplication_on_curve
+#print axioms BSDCertDoublingWave46.tangent_hom_factor
+#print axioms BSDCertDoublingWave46.tangent_double_preserves_weierstrass
+#print axioms BSDCertDoublingWave46.curve_226005g3_exact_order4_chain
+#print axioms BSDCertVeluWave48.tateDisc_model2Iso_eq
+#print axioms BSDCertVeluWave48.velu2_dual_disc_law
+#print axioms BSDCertVeluWave48.velu2_isogeny_preserves_curve
+#print axioms BSDCertVeluWave48.velu2_double_dual_model_eq
+#print axioms BSDCertVeluWave48.velu2_dual_comp_numerator_eq_double
+#print axioms BSDCertVeluWave48.velu2_image_x_is_square_on_curve
+#print axioms BSDCertVeluWave48.velu2_two_torsion_origin_smooth
+#print axioms BSDCertVeluWave48.curve_1088j1_shifted_2iso_verified
+#print axioms BSDCertDivPolyWave49.phi2_sub_x_mul_cubic_eq_neg_psi3
+#print axioms BSDCertDivPolyWave49.double_x_eq_x_iff_psi3_zero
+#print axioms BSDCertDivPolyWave49.two_mul_fw_d2fw_sub_dfw_sq_eq_16_psi3
+#print axioms BSDCertDivPolyWave49.sixteen_mul_psi3_at_two_torsion
+#print axioms BSDCertDivPolyWave49.two_torsion_and_three_torsion_disjoint
+#print axioms BSDCertDivPolyWave49.psi3_strictly_neg_at_two_torsion
+#print axioms BSDCertDivPolyWave49.flagship_psi3_witnesses
+#print axioms BSDCertPsi4Wave50.psi4_sq_syzygy_abstract
+#print axioms BSDCertPsi4Wave50.cubic_at_phi2_eq_psi4_sq
+#print axioms BSDCertPsi4Wave50.four_torsion_iff_psi4_zero
+#print axioms BSDCertPsi4Wave50.two_torsion_and_psi4_disjoint
+#print axioms BSDCertPsi4Wave50.flagship_psi4_witnesses
+#print axioms BSDCertVelu3Wave52.tate3_disc_eq
+#print axioms BSDCertVelu3Wave52.velu3_dual_disc_law
+#print axioms BSDCertVelu3Wave52.velu3_origin_order3
+#print axioms BSDCertVelu3Wave52.velu3_differential_pullback
+#print axioms BSDCertVelu3Wave52.velu3_isogeny_preserves_curve
+#print axioms BSDCertVelu3Wave52.velu3_dual_psi3_factor
+#print axioms BSDCertVelu3Wave52.velu3_dual_comp_eq_mult3
+#print axioms BSDCertVelu3Wave52.velu3_flagship_witnesses
+#print axioms BSDCertVelu5Wave53.tate5_disc_eq
+#print axioms BSDCertVelu5Wave53.velu5_dual_disc_law
+#print axioms BSDCertVelu5Wave53.velu5_kernel_on_curve
+#print axioms BSDCertVelu5Wave53.velu5_differential_pullback
+#print axioms BSDCertVelu5Wave53.velu5_isogeny_preserves_curve
+#print axioms BSDCertVelu5Wave53.velu5_flagship_witnesses
+#print axioms BSDCertCasselsWave54.prime_dvd_mul_iff
+#print axioms BSDCertCasselsWave54.prime_dvd_pow_iff
+#print axioms BSDCertCasselsWave54.velu_bad_prime_support_eq
+#print axioms BSDCertCasselsWave54.velu_valuation_sum_law
+#print axioms BSDCertCasselsWave54.velu_2_3_5_disc_swap_tower
+#print axioms BSDCertCasselsWave54.cassels_strong_bsd_invariance
+#print axioms BSDCertCasselsWave54.cassels_isogeny_preserves_even_vp
+#print axioms BSDCertCasselsWave54.all6_isogeny_pairs_cassels_bsd_verified
+#print axioms BSDCertCasselsWave54.flagship_pairs_match_universal_tate_families
+#print axioms BSDCertVelu7Wave55.tate7_disc_eq
+#print axioms BSDCertVelu7Wave55.velu7_dual_disc_law
+#print axioms BSDCertVelu7Wave55.velu7_kernel_on_curve
+#print axioms BSDCertVelu7Wave55.mazur_2_3_5_7_disc_duality_tower
+#print axioms BSDCertVelu7Wave55.velu7_bad_prime_support_eq
+#print axioms BSDCertVelu7Wave55.all7_mazur_prime_isogeny_pairs_verified
+#print axioms BSDCertRegGramWave58.quad2_complete_square
+#print axioms BSDCertRegGramWave58.reg2_nonneg_of_pos_semidef
+#print axioms BSDCertRegGramWave58.reg2_pos_of_pos_def
+#print axioms BSDCertRegGramWave58.reg3_schur_complement_identity
+#print axioms BSDCertRegGramWave58.quad3_schur_exact
+#print axioms BSDCertRegGramWave58.reg3_pos_of_pos_def
+#print axioms BSDCertRegGramWave58.reg2_congruence_det
+#print axioms BSDCertRegGramWave58.reg3_congruence_det
+#print axioms BSDCertRegGramWave58.unimodular_reg2_invariant
+#print axioms BSDCertRegGramWave58.p_saturation_preserves_reg_val
+#print axioms BSDCertRegGramWave58.sublattice_reg_val_diff_even
+#print axioms BSDCertRegGramWave58.reg2_and_reg3_isogeny_scale
+#print axioms BSDCertRegGramWave58.cassels_reg_index_elimination
+#print axioms BSDCertRegGramWave58.cassels_flagship_index_laws
+#print axioms BSDCertVelu4Wave59.tate4_disc_eq
+#print axioms BSDCertVelu4Wave59.velu4_dual_disc_law
+#print axioms BSDCertVelu4Wave59.velu4_kernel_on_curve
+#print axioms BSDCertVelu4Wave59.velu4_differential_pullback
+#print axioms BSDCertVelu4Wave59.velu4_isogeny_preserves_curve
+#print axioms BSDCertVelu4Wave59.mazur_2_3_4_5_7_tower
+#print axioms BSDCertVelu4Wave59.cassels_strong_bsd_comp
+#print axioms BSDCertVelu4Wave59.period_scaling_comp
+#print axioms BSDCertVelu4Wave59.composite_isogeny_chains_verified
+#print axioms BSDCertVelu4Wave59.velu4_flagship_witnesses
+#print axioms BSDCertCasselsTateWave60.hyperbolic_split_step
+#print axioms BSDCertCasselsTateWave60.alt_pairing_pexp_card_is_square
+#print axioms BSDCertCasselsTateWave60.alt_pairing_card_is_square
+#print axioms BSDCertCasselsTateWave60.strongBSD_parity_pinch_from_cassels_pairing
+#print axioms BSDCertCasselsTateWave60.sha4_klein_alt_pairing_verified
+#print axioms BSDCertDivPolyWave62.psi4_5_6_7_at_two_torsion
+#print axioms BSDCertDivPolyWave62.two_torsion_disjoint_from_psi3_to_psi7
+#print axioms BSDCertDivPolyWave62.psi_3_4_5_vanish_on_tate_families
+#print axioms BSDCertDivPolyWave62.psi7_vanishes_on_tate7
+#print axioms BSDCertDivPolyWave62.division_poly_flagship_witnesses
+#print axioms BSDCertPadicLWave63.frobenius_euler_norm_identity
+#print axioms BSDCertPadicLWave63.anomalous_criterion_mod_p
+#print axioms BSDCertPadicLWave63.anomalous_euler_exact_vals
+#print axioms BSDCertPadicLWave63.padicL_parity_from_root_number
+#print axioms BSDCertPadicLWave63.even_root_number_vanishing_forces_rank_ge_two
+#print axioms BSDCertPadicLWave63.mtt_exceptional_zero_jump
+#print axioms BSDCertPadicLWave63.mtt_leading_coeff_valuation_law
+#print axioms BSDCertPadicLWave63.flagship_padic_euler_witnesses
+#print axioms BSDCertMazur689Wave66.tate6_disc_eq
+#print axioms BSDCertMazur689Wave66.velu6_dual_disc_law
+#print axioms BSDCertMazur689Wave66.velu6_factorization_disc_laws
+#print axioms BSDCertMazur689Wave66.velu6_kernel_on_curve
+#print axioms BSDCertMazur689Wave66.velu6_differential_pullback
+#print axioms BSDCertMazur689Wave66.tate8_disc_eq
+#print axioms BSDCertMazur689Wave66.velu8_dual_disc_law
+#print axioms BSDCertMazur689Wave66.velu8_mid2_disc_law
+#print axioms BSDCertMazur689Wave66.velu8_kernel_on_curve
+#print axioms BSDCertMazur689Wave66.tate9_disc_eq
+#print axioms BSDCertMazur689Wave66.velu9_dual_disc_law
+#print axioms BSDCertMazur689Wave66.velu9_mid3_disc_law
+#print axioms BSDCertMazur689Wave66.velu9_kernel_on_curve
+#print axioms BSDCertMazur689Wave66.mazur_2_to_9_disc_duality_tower
+#print axioms BSDCertMazur689Wave66.mazur689_flagship_witnesses
+#print axioms BSDCertMazur1012Wave68.tate10_disc_eq
+#print axioms BSDCertMazur1012Wave68.velu10_dual_disc_law
+#print axioms BSDCertMazur1012Wave68.velu10_kernel_on_curve
+#print axioms BSDCertMazur1012Wave68.tate12_disc_eq
+#print axioms BSDCertMazur1012Wave68.velu12_dual_disc_law
+#print axioms BSDCertMazur1012Wave68.velu12_kernel_on_curve
+#print axioms BSDCertMazur1012Wave68.complete_mazur_cyclic_tower_2_to_12
+#print axioms BSDCertMazur1012Wave68.mazur1012_flagship_witnesses
+#print axioms BSDCertMazurNonCyclicWave70.tate22_disc_and_full_2torsion
+#print axioms BSDCertMazurNonCyclicWave70.tate24_disc_and_order4_point
+#print axioms BSDCertMazurNonCyclicWave70.tate26_disc_and_full_splitting
+#print axioms BSDCertMazurNonCyclicWave70.tate28_disc_and_full_splitting
+#print axioms BSDCertMazurNonCyclicWave70.noncyclic_mazur_always_two_real_components
+#print axioms BSDCertMazurNonCyclicWave70.mazur_noncyclic_flagship_witnesses
+#print axioms BSDCertEDSWave71.eds_psi5_psi6_psi7_laws
+#print axioms BSDCertEDSWave71.somos4_n4_and_n5_identities
+#print axioms BSDCertEDSWave71.general_weierstrass_tripling_x_law
+#print axioms BSDCertEDSWave71.eds_389a1_sequence_verified
+#print axioms BSDCertMazurNonCyclicChainWave74.tate24_three_velu2_quotients
+#print axioms BSDCertMazurNonCyclicChainWave74.tate26_exact_order6_point
+#print axioms BSDCertMazurNonCyclicChainWave74.tate28_exact_order8_and_velu2_to_tate24
+#print axioms BSDCertMazurNonCyclicChainWave74.tate24Hom_velu2_to_tate22
+#print axioms BSDCertMazurNonCyclicChainWave74.noncyclic_chain_flagship_witnesses
+#print axioms BSDCertMazurNonCyclicThreeIsoWave81.tate26_dual3_disc_and_splitting
+#print axioms BSDCertMazurNonCyclicThreeIsoWave81.tate26_dual3_always_two_real_components
+#print axioms BSDCertMazurNonCyclicThreeIsoWave81.velu26_3_preserves_curve_and_pullback
+#print axioms BSDCertMazurNonCyclicThreeIsoWave81.velu2_preserves_curve_and_pullback
+#print axioms BSDCertMazurNonCyclicThreeIsoWave81.wave81_30a2_to_30a6_witness
+#print axioms BSDCertMazurCompositePullbackWave82.velu6_mid2_mid3_preserve_and_pullback
+#print axioms BSDCertMazurCompositePullbackWave82.velu6_full_preserves_curve
+#print axioms BSDCertMazurCompositePullbackWave82.velu8_mid2_preserves_curve_and_pullback
+#print axioms BSDCertMazurCompositePullbackWave82.velu9_mid3_preserves_curve_and_pullback
+#print axioms BSDCertMazurCompositePullbackWave82.wave82_composite_pullback_witnesses
+#print axioms BSDCertMazurX10And12PullbackWave83.velu10_mid2_preserves_curve_and_pullback
+#print axioms BSDCertMazurX10And12PullbackWave83.velu12_mid2_preserves_curve_and_pullback
+#print axioms BSDCertMazurX10And12PullbackWave83.velu12_mid3_preserves_curve_and_pullback
+#print axioms BSDCertMazurX10And12PullbackWave83.wave83_x10_x12_mid_witnesses
+#print axioms BSDCertStatements.general_weierstrass_good_red_nonsingular
+#print axioms BSDCert.velu3_differential_pullback_universal
+#print axioms BSDCert.velu3_preserves_curve_and_pullback
+#print axioms BSDCert.schurComp_sym
+#print axioms BSDCert.quadForm_scale
+#print axioms BSDCert.quadForm_schur_complete_square
+#print axioms BSDCert.quadForm_pos_def_of_schur
+
+-- Wave 85 (Exact p-Isogeny Descent Dimension Law & Grand Unified Master Synthesis, CI #218 @ 70a5819):
+#print axioms BSDCertMasterDescentWave85.two_isogeny_descent_exact_law
+#print axioms BSDCertMasterDescentWave85.descent_rank_exact_of_sha_trivial
+#print axioms BSDCertMasterDescentWave85.descent_flagship_witnesses
+#print axioms BSDCertMasterDescentWave85.bsd_atlas_master_synthesis
+
+-- Wave 85 (Exact p-Isogeny Descent Dimension Law & Grand Unified Master Synthesis, CI #218 @ 70a5819):
+#print axioms BSDCertMasterDescentWave85.two_isogeny_descent_exact_law
+#print axioms BSDCertMasterDescentWave85.descent_rank_exact_of_sha_trivial
+#print axioms BSDCertMasterDescentWave85.descent_flagship_witnesses
+#print axioms BSDCertMasterDescentWave85.bsd_atlas_master_synthesis

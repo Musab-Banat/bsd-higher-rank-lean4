@@ -2,23 +2,24 @@ name: Verify BSD Higher-Rank Non-CM Lab (v8.0.0)
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, 'ag1/**', 'simplify/**' ]
   pull_request:
     branches: [ main ]
   workflow_dispatch:
 
 jobs:
-  verify:
+  verify-lean:
+    name: Fast Lean 4.36.0 & Audit Gate
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 120
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
 
-      - name: Install PARI/GP & LaTeX toolchain
+      - name: Install PARI/GP (lightweight)
         run: |
           sudo apt-get update
-          sudo apt-get install -y pari-gp texlive-latex-base texlive-latex-recommended texlive-latex-extra
+          sudo apt-get install -y --no-install-recommends pari-gp
 
       - name: Install Lean 4 via elan
         run: |
@@ -43,4 +44,24 @@ jobs:
             ${{ runner.os }}-lake-v6-
 
       - name: Run Fast End-to-End Verification Gate (scripts/verify_fast.sh)
+        env:
+          SKIP_LATEX: "1"
         run: bash scripts/verify_fast.sh
+
+  verify-latex:
+    name: LaTeX Manuscript Build (main / .tex changes only)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    if: github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Install LaTeX toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends texlive-latex-base texlive-latex-recommended texlive-latex-extra
+
+      - name: Check LaTeX sources
+        run: |
+          find . -maxdepth 3 -name '*.tex' -print

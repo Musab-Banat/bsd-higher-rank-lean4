@@ -1,0 +1,343 @@
+/-
+  BSDCert/CensusAudit.lean — Finite-Curve Atlas & Census Certificates Axiom Audit
+  Mechanically split from BSDRank2.lean to isolate Class-C/D finite-set witnesses.
+-/
+
+import BSDRank2.CensusCertificates
+import BSDRank2.AnalyticCAP50Census
+import BSDRank2.Rank3Weierstrass20Census
+import BSDRank2.PrimeConductorAtlasCAP
+import BSDRank2.StrongArchimedeanBSDCAP
+import BSDRank2.HigherRankAtlasCAP
+import BSDCert.Wave11AnomBatch
+import BSDCert.Wave12Batch
+import BSDCert.Wave13Batch
+import BSDCert.Wave14Batch
+import BSDCert.Wave15Batch
+import BSDCert.Wave16Batch
+import BSDCert.Wave17Batch
+import BSDCert.WeierstrassProvenanceWave12_17
+import BSDCert.StrongArchimedeanExpandedWave41
+import BSDCert.StrongArchimedean75Wave43
+import BSDCert.HigherRankEndToEndWave42
+import BSDCert.Curve75TorsionWave44
+import BSDCert.Wave18Batch
+import BSDCert.WeierstrassProvenanceWave18
+import BSDCert.StrongArchimedean101Wave47
+import BSDCert.Wave19Batch
+import BSDCert.WeierstrassProvenanceWave19
+import BSDCert.Wave20Batch
+import BSDCert.WeierstrassProvenanceWave20
+import BSDCert.StrongArchimedean190Wave51
+import BSDCert.StrongArchimedean252Wave56
+import BSDCert.WeierstrassProvenanceClosureWave57
+import BSDCert.WildRamificationTateTwoThreeWave61
+import BSDCert.HeightMatrixRank4AndFlagshipWave64
+import BSDCert.Wave21Batch
+import BSDCert.WeierstrassProvenanceWave21
+import BSDCert.StrongArchimedean263Wave65
+import BSDCert.Rank2CompositeCasselsWave67
+import BSDCert.StrongArchimedean291Wave69
+import BSDCert.NontrivialShaSpectrumWave72
+import BSDCert.StrongArchimedean303Wave73
+import BSDCert.Rank2Degree3And5CasselsWave75
+import BSDCert.StrongArchimedean332Wave76
+import BSDCert.Rank2AllTwoIsoCompleteWave77
+import BSDCert.StrongArchimedean454Wave78
+import BSDCert.ShaSpectrumComplete64Wave79
+import BSDCert.StrongArchimedean464Wave80
+import BSDCert.Rank5HeightGramAndFlagshipMWWave84
+
+#print axioms BSDRank2.all_12_rank2_curves_wedge_certified
+#print axioms BSDRank2.curve_389a1_shadow_lines_certified
+#print axioms BSDRank2.curve_5077a1_rank3_wedge_certified
+#print axioms BSDRank2.all_6_rank3_curves_wedge_certified
+#print axioms BSDRank2.curve_5077a1_supersingular_sha3_vanishes
+#print axioms BSDRank2.all_3_rank2_nontrivial_sha4_certified
+#print axioms BSDRank2.padic_excess_two_certifies_sha_order_p_squared
+#print axioms BSDRank2.all_7_flagship_padic_regulators_certified
+#print axioms BSDRank2.all_3_rank2_sha4_complete_analytic_padic_certified
+#print axioms BSDRank2.all_50_rank2_height_pos_certified
+#print axioms BSDRank2.all_50_rank2_padic_reg_certified
+#print axioms BSDRank2.all_50_rank2_lavrik_l2_nonzero_certified
+#print axioms BSDRank2.all_12_rank2_mtt_bridge_I_certified
+#print axioms BSDRank2.nontrivial_sha_padic_excess_family_certified
+#print axioms BSDRank2.all_20_rank3_weierstrass_wedge_certified
+#print axioms BSDRank2.all_20_rank3_height_pos_certified
+#print axioms BSDRank2.all_20_rank3_padic_reg_certified
+#print axioms BSDRank2.all_20_rank3_lavrik_l3_nonzero_certified
+#print axioms BSDRank2.all_20_rank3_hecke_from_weierstrass_certified
+#print axioms BSDRank2.all_50_rank2_hecke_from_weierstrass_certified
+#print axioms BSDRank2.all_50_rank2_weierstrass_wedge_certified
+#print axioms BSDRank2.high_rank_and_sha4_weierstrass_hecke_wedge_certified
+#print axioms BSDRank2.all_7_prime_conductors_lt1000_prime
+#print axioms BSDRank2.prime_conductor_8_census_heights_valid
+#print axioms BSDRank2.prime_conductor_8_census_padic_regs_valid
+#print axioms BSDRank2.prime_conductor_8_census_lavrik_valid
+#print axioms BSDRank2.prime_conductor_8_census_weierstrass_wedge_valid
+#print axioms BSDRank2.prime_conductor_8_census_hecke_valid
+#print axioms BSDRank2.all_11_settled_degenerate_ordinary_regs_certified
+#print axioms BSDRank2.double_zero_709a1_p7_nonsingular
+#print axioms BSDRank2.all_11_exceptional_atlas_entries_consistent
+#print axioms BSDRank2.phase_vi_atlas_and_deep_389a1_kernel_certified
+#print axioms BSDRank2.regulator_double_zero_vs_genuine_sha_separation
+#print axioms BSDRank2.all_kolyvagin_p3_non3divisible_certified
+#print axioms BSDRank2.ssComp2_709a1_p61_kills_sha
+#print axioms BSDRank2.all_11_higher_rank_landmarks_certified
+#print axioms BSDRank2.phase_vii_higher_rank_and_atlas_certified
+#print axioms BSDCertWave11.wave11_anom_count
+#print axioms BSDCertWave11.wave11_anom_verified
+#print axioms BSDCertWave12.wave12_count
+#print axioms BSDCertWave12.wave12_verified
+#print axioms BSDCertWave13.wave13_count
+#print axioms BSDCertWave13.wave13_verified
+#print axioms BSDCertWave14.wave14_count
+#print axioms BSDCertWave14.wave14_verified
+#print axioms BSDCertWave15.wave15_count
+#print axioms BSDCertWave15.wave15_verified
+#print axioms BSDCertWave16.wave16_count
+#print axioms BSDCertWave16.wave16_verified
+#print axioms BSDCertWave17.wave17_count
+#print axioms BSDCertWave17.wave17_verified
+#print axioms BSDCertProvWave12_17.provBatch1_verified
+#print axioms BSDCertProvWave12_17.provBatch2_verified
+#print axioms BSDCertProvWave12_17.provBatch3_verified
+#print axioms BSDCertProvWave12_17.provBatch4_verified
+#print axioms BSDCertProvWave12_17.wave12_17_provenance_count
+#print axioms BSDCertProvWave12_17.wave12_17_all_89_ap_provenance_verified
+#print axioms BSDCertArchWave41.wave41_all14_full_bridge_and_unique_sha
+#print axioms BSDCertArchWave41.wave41_pos_disc_oval_isolated
+#print axioms BSDCertArchWave41.wave41_neg_disc_root_isolated
+#print axioms BSDCertArchWave41.wave41_all_bad_primes_p_ge5_verified
+#print axioms BSDCertArchWave41.wave41_all23_arch_strong_bsd_certified
+#print axioms BSDCertArchWave43.wave43_count
+#print axioms BSDCertArchWave43.wave43_all52_full_bridge_verified
+#print axioms BSDCertArchWave43.wave43_pos_sturm_all_eq_three
+#print axioms BSDCertArchWave43.wave43_neg_sturm_all_eq_one
+#print axioms BSDCertArchWave43.wave43_pos_iso_count
+#print axioms BSDCertArchWave43.wave43_all_pos_oval_isolated
+#print axioms BSDCertArchWave43.wave43_neg_iso_count
+#print axioms BSDCertArchWave43.wave43_all_neg_root_isolated
+#print axioms BSDCertArchWave43.wave43_bad_primes_count
+#print axioms BSDCertArchWave43.wave43_all_bad_primes_p_ge5_verified
+#print axioms BSDCertArchWave43.wave43_total_75_curve_atlas
+#print axioms BSDCertHigherRankWave42.exists_smallest_prime_dvd
+#print axioms BSDCertHigherRankWave42.torsion_trivial_of_good_red_pair
+#print axioms BSDCertHigherRankWave42.checkTorsFreePair_sound
+#print axioms BSDCertHigherRankWave42.rank3_wave41_all5_tors_free_witnesses
+#print axioms BSDCertHigherRankWave42.all8_heightV8_and_arch_full_bridge
+#print axioms BSDCertHigherRankWave42.all20_pRegV7_unified_with_arch_strong_bsd
+#print axioms BSDCertTorsionWave44.tfBatch1_verified
+#print axioms BSDCertTorsionWave44.tfBatch2_verified
+#print axioms BSDCertTorsionWave44.tfBatch3_verified
+#print axioms BSDCertTorsionWave44.wave44_all69_count
+#print axioms BSDCertTorsionWave44.wave44_all69_plus_6_eq_75
+#print axioms BSDCertTorsionWave44.wave44_all69_tors_free_verified
+#print axioms BSDCertWave18.wave18_count
+#print axioms BSDCertWave18.wave18_verified
+#print axioms BSDCertProvWave18.wave18_all_tateDisc_match
+#print axioms BSDCertProvWave18.w18ProvB1_verified
+#print axioms BSDCertProvWave18.w18ProvB2_verified
+#print axioms BSDCertProvWave18.w18ProvB3_verified
+#print axioms BSDCertProvWave18.w18ProvB4_verified
+#print axioms BSDCertProvWave18.wave18_provenance_count
+#print axioms BSDCertProvWave18.wave18_all_ap_provenance_verified
+#print axioms BSDCertArchWave47.wave47_count
+#print axioms BSDCertArchWave47.wave47_total_101_curve_atlas
+#print axioms BSDCertArchWave47.wave47_all26_full_bridge_verified
+#print axioms BSDCertArchWave47.wave47_pos_oval_isolated
+#print axioms BSDCertArchWave47.wave47_neg_root_isolated
+#print axioms BSDCertArchWave47.wave47_pos_sturm_all_eq_three
+#print axioms BSDCertArchWave47.wave47_neg_sturm_all_eq_one
+#print axioms BSDCertArchWave47.wave47_bad_primes_count
+#print axioms BSDCertArchWave47.wave47_all_bad_primes_p_ge5_verified
+#print axioms BSDCertArchWave47.wave47_all26_tors_free_verified
+#print axioms BSDCertArchWave47.wave47_unified_wave18_arch_and_padic
+#print axioms BSDCertWave19.wave19_count
+#print axioms BSDCertWave19.wave19_verified
+#print axioms BSDCertProvWave19.wave19_all_tateDisc_match
+#print axioms BSDCertProvWave19.w19ProvB1_verified
+#print axioms BSDCertProvWave19.w19ProvB2_verified
+#print axioms BSDCertProvWave19.w19ProvB3_verified
+#print axioms BSDCertProvWave19.w19ProvB4_verified
+#print axioms BSDCertProvWave19.w19ProvB5_verified
+#print axioms BSDCertProvWave19.w19ProvB6_verified
+#print axioms BSDCertProvWave19.wave19_provenance_count
+#print axioms BSDCertProvWave19.wave19_all_ap_provenance_verified
+#print axioms BSDCertWave20.wave20_count
+#print axioms BSDCertWave20.wave20_verified
+#print axioms BSDCertProvWave20.wave20_all_tateDisc_match
+#print axioms BSDCertProvWave20.w20ProvB1_verified
+#print axioms BSDCertProvWave20.w20ProvB2_verified
+#print axioms BSDCertProvWave20.w20ProvB3_verified
+#print axioms BSDCertProvWave20.w20ProvB4_verified
+#print axioms BSDCertProvWave20.w20ProvB5_verified
+#print axioms BSDCertProvWave20.w20ProvB6_verified
+#print axioms BSDCertProvWave20.w20ProvB7_verified
+#print axioms BSDCertProvWave20.wave20_provenance_count
+#print axioms BSDCertProvWave20.wave20_all_ap_provenance_verified
+#print axioms BSDCertArchWave51.wave51_count
+#print axioms BSDCertArchWave51.wave51_total_190_curve_atlas
+#print axioms BSDCertArchWave51.wave51_all89_full_bridge_verified
+#print axioms BSDCertArchWave51.wave51_pos_oval_isolated
+#print axioms BSDCertArchWave51.wave51_neg_root_isolated
+#print axioms BSDCertArchWave51.wave51_pos_sturm_all_eq_three
+#print axioms BSDCertArchWave51.wave51_neg_sturm_all_eq_one
+#print axioms BSDCertArchWave51.wave51_bad_primes_count
+#print axioms BSDCertArchWave51.wave51_total_275_bad_primes
+#print axioms BSDCertArchWave51.wave51_all_bad_primes_p_ge5_verified
+#print axioms BSDCertArchWave51.wave51_all89_tors_free_verified
+#print axioms BSDCertArchWave51.wave51_unified_wave19_20_arch_and_padic
+#print axioms BSDCertArchWave56.wave56_all_tateDisc_match
+#print axioms BSDCertArchWave56.wave56_count
+#print axioms BSDCertArchWave56.wave56_total_252_curve_atlas
+#print axioms BSDCertArchWave56.wave56_all62_full_bridge_verified
+#print axioms BSDCertArchWave56.wave56_pos_oval_isolated
+#print axioms BSDCertArchWave56.wave56_neg_root_isolated
+#print axioms BSDCertArchWave56.wave56_pos_sturm_all_eq_three
+#print axioms BSDCertArchWave56.wave56_neg_sturm_all_eq_one
+#print axioms BSDCertArchWave56.wave56_bad_primes_count
+#print axioms BSDCertArchWave56.wave56_total_363_bad_primes
+#print axioms BSDCertArchWave56.wave56_all_bad_primes_p_ge5_verified
+#print axioms BSDCertArchWave56.wave56_all62_tors_free_verified
+#print axioms BSDCertProvWave57.w57ProvB1_verified
+#print axioms BSDCertProvWave57.w57ProvB2_verified
+#print axioms BSDCertProvWave57.w57ProvB3_verified
+#print axioms BSDCertProvWave57.w57ProvB4_verified
+#print axioms BSDCertProvWave57.w57ProvB5_verified
+#print axioms BSDCertProvWave57.w57ProvB6_verified
+#print axioms BSDCertProvWave57.w57ProvB7_verified
+#print axioms BSDCertProvWave57.w57ProvB8_verified
+#print axioms BSDCertProvWave57.w57ProvB9_verified
+#print axioms BSDCertProvWave57.w57ProvB10_verified
+#print axioms BSDCertProvWave57.w57ProvB11_verified
+#print axioms BSDCertProvWave57.w57ProvB12_verified
+#print axioms BSDCertProvWave57.w57ProvB13_verified
+#print axioms BSDCertProvWave57.w57ProvB14_verified
+#print axioms BSDCertProvWave57.w57ProvB15_verified
+#print axioms BSDCertProvWave57.w57ProvB16_verified
+#print axioms BSDCertProvWave57.w57ProvB17_verified
+#print axioms BSDCertProvWave57.w57ProvB18_verified
+#print axioms BSDCertProvWave57.w57ProvB19_verified
+#print axioms BSDCertProvWave57.w57ProvB20_verified
+#print axioms BSDCertProvWave57.w57ProvB21_verified
+#print axioms BSDCertProvWave57.wave57_provenance_count
+#print axioms BSDCertProvWave57.wave57_total_1015_provenance_tuples
+#print axioms BSDCertProvWave57.wave57_all_512_ap_provenance_verified
+#print axioms BSDCertWildWave61.wild_ogg_saito_implies_excess_bound
+#print axioms BSDCertWildWave61.wild_check_implies_exact_vD
+#print axioms BSDCertWildWave61.wild_count_180
+#print axioms BSDCertWildWave61.wild_split_p2_p3
+#print axioms BSDCertWildWave61.wild_strictly_wild_excess_counts
+#print axioms BSDCertWildWave61.wild_atlas_grand_total_543_bad_primes
+#print axioms BSDCertWildWave61.wild_all180_verified
+#print axioms BSDCertWildWave61.wild_sharp_p3_ceiling_witness
+#print axioms BSDCertWildWave61.silverman_pge5_criterion_fails_at_p2
+#print axioms BSDCertHeight4Wave64.reg4_schur_complement_identity
+#print axioms BSDCertHeight4Wave64.quad4_schur_exact
+#print axioms BSDCertHeight4Wave64.reg4_pos_of_pos_def
+#print axioms BSDCertHeight4Wave64.reg4_isogeny_scale
+#print axioms BSDCertHeight4Wave64.flagship_9_curves_height_matrices_sylvester_verified
+#print axioms BSDCertHeight4Wave64.rank2_3iso_height_matrix_scaling_verified
+#print axioms BSDCertWave21.wave21_count
+#print axioms BSDCertWave21.wave21_total_512_certs
+#print axioms BSDCertWave21.wave21_verified
+#print axioms BSDCertProvWave21.wave21_all_tateDisc_match
+#print axioms BSDCertProvWave21.wave21_provenance_count
+#print axioms BSDCertProvWave21.wave21_total_provenance_tuples
+#print axioms BSDCertProvWave21.wave21_all_ap_provenance_verified
+#print axioms BSDCertArchWave65.wave65_count
+#print axioms BSDCertArchWave65.wave65_total_263_curve_atlas
+#print axioms BSDCertArchWave65.wave65_all11_full_bridge_verified
+#print axioms BSDCertArchWave65.wave65_pos_oval_isolated
+#print axioms BSDCertArchWave65.wave65_neg_root_isolated
+#print axioms BSDCertArchWave65.wave65_pos_sturm_all_eq_three
+#print axioms BSDCertArchWave65.wave65_neg_sturm_all_eq_one
+#print axioms BSDCertArchWave65.wave65_bad_primes_count
+#print axioms BSDCertArchWave65.wave65_total_384_tame_564_all_bad_primes
+#print axioms BSDCertArchWave65.wave65_all_bad_primes_p_ge5_verified
+#print axioms BSDCertArchWave65.wave65_all11_tors_free_verified
+#print axioms BSDCertArchWave65.wave65_all11_good_at_2_and_3
+#print axioms BSDCertArchWave65.wave65_unified_wave21_arch_and_padic
+#print axioms BSDCertRank2IsoWave67.wave67_count_30
+#print axioms BSDCertRank2IsoWave67.wave67_all30_full_bridge_verified
+#print axioms BSDCertRank2IsoWave67.wave67_all23_exact_isogeny_edges_verified
+#print axioms BSDCertRank2IsoWave67.wave67_period_index_absorption_verified
+#print axioms BSDCertRank2IsoWave67.wave67_reg_scaling_ratios_verified
+#print axioms BSDCertArchWave69.wave69_curve_counts
+#print axioms BSDCertArchWave69.wave69_pos_oval_isolated
+#print axioms BSDCertArchWave69.wave69_neg_root_isolated
+#print axioms BSDCertArchWave69.wave69_pos_sturm_all_eq_three
+#print axioms BSDCertArchWave69.wave69_neg_sturm_all_eq_one
+#print axioms BSDCertArchWave69.wave69_tame_count
+#print axioms BSDCertArchWave69.wave69_all_tame_verified
+#print axioms BSDCertArchWave69.wave69_wild_count
+#print axioms BSDCertArchWave69.wave69_grand_total_649_bad_primes
+#print axioms BSDCertArchWave69.wave69_all_wild_verified
+#print axioms BSDCertArchWave69.wave69_1856d_tors_free_verified
+#print axioms BSDCertArchWave69.wave69_1862a2_katz_torsion_free_verified
+#print axioms BSDCertShaSpectrumWave72.wave72_count_and_303_total
+#print axioms BSDCertShaSpectrumWave72.wave72_all12_full_bridge_and_sharp_sha_verified
+#print axioms BSDCertShaSpectrumWave72.wave72_sha_spectrum_exact
+#print axioms BSDCertShaSpectrumWave72.symp2Group_card
+#print axioms BSDCertShaSpectrumWave72.sha_4_9_25_49_symplectic_witnesses
+#print axioms BSDCertArchWave73.wave73_counts_303
+#print axioms BSDCertArchWave73.wave73_pos_oval_isolated
+#print axioms BSDCertArchWave73.wave73_neg_root_isolated
+#print axioms BSDCertArchWave73.wave73_pos_sturm_all_eq_three
+#print axioms BSDCertArchWave73.wave73_neg_sturm_all_eq_one
+#print axioms BSDCertArchWave73.wave73_tame_count
+#print axioms BSDCertArchWave73.wave73_all_tame_verified
+#print axioms BSDCertArchWave73.wave73_wild_count
+#print axioms BSDCertArchWave73.wave73_grand_total_679_bad_primes
+#print axioms BSDCertArchWave73.wave73_all_wild_verified
+#print axioms BSDCertRank2IsoWave75.wave75_count_30_and_332_total
+#print axioms BSDCertRank2IsoWave75.wave75_all30_full_bridge_verified
+#print axioms BSDCertRank2IsoWave75.wave75_exact_period_ratio_d_edges_verified
+#print axioms BSDCertRank2IsoWave75.wave75_period_index_1_edges_verified
+#print axioms BSDCertRank2IsoWave75.wave75_four_new_3iso_9x_reg_drops_verified
+#print axioms BSDCertArchWave76.wave76_counts_332
+#print axioms BSDCertArchWave76.wave76_pos_oval_isolated
+#print axioms BSDCertArchWave76.wave76_neg_root_isolated
+#print axioms BSDCertArchWave76.wave76_pos_sturm_all_eq_three
+#print axioms BSDCertArchWave76.wave76_neg_sturm_all_eq_one
+#print axioms BSDCertArchWave76.wave76_tame_count
+#print axioms BSDCertArchWave76.wave76_all_tame_verified
+#print axioms BSDCertArchWave76.wave76_wild_count
+#print axioms BSDCertArchWave76.wave76_grand_total_751_bad_primes
+#print axioms BSDCertArchWave76.wave76_all_wild_verified
+#print axioms BSDCertRank2IsoWave77.wave77_count_122_and_454_total
+#print axioms BSDCertRank2IsoWave77.wave77_edge_counts_61
+#print axioms BSDCertRank2IsoWave77.wave77_all122_full_bridge_verified
+#print axioms BSDCertRank2IsoWave77.wave77_all61_cassels_edges_verified
+#print axioms BSDCertRank2IsoWave77.wave77_reg_4x_scaling_verified
+#print axioms BSDCertArchWave78.wave78_counts_454
+#print axioms BSDCertArchWave78.wave78_pos_oval_isolated
+#print axioms BSDCertArchWave78.wave78_neg_root_isolated
+#print axioms BSDCertArchWave78.wave78_pos_sturm_all_eq_three
+#print axioms BSDCertArchWave78.wave78_neg_sturm_all_eq_one
+#print axioms BSDCertArchWave78.wave78_tame_count
+#print axioms BSDCertArchWave78.wave78_all_tame_verified
+#print axioms BSDCertArchWave78.wave78_wild_count
+#print axioms BSDCertArchWave78.wave78_grand_total_1139_bad_primes
+#print axioms BSDCertArchWave78.wave78_all_wild_verified
+#print axioms BSDCertShaSpectrum64Wave79.wave79_count_10_and_464_total
+#print axioms BSDCertShaSpectrum64Wave79.wave79_all10_full_bridge_and_sharp_sha_verified
+#print axioms BSDCertShaSpectrum64Wave79.wave79_unbroken_spectrum_1_to_64
+#print axioms BSDCertShaSpectrum64Wave79.wave79_symplectic_card_1_to_8
+#print axioms BSDCertArchWave80.wave80_counts_464
+#print axioms BSDCertArchWave80.wave80_pos_oval_isolated
+#print axioms BSDCertArchWave80.wave80_neg_root_isolated
+#print axioms BSDCertArchWave80.wave80_pos_sturm_all_eq_three
+#print axioms BSDCertArchWave80.wave80_neg_sturm_all_eq_one
+#print axioms BSDCertArchWave80.wave80_tame_count
+#print axioms BSDCertArchWave80.wave80_all_tame_verified
+#print axioms BSDCertArchWave80.wave80_wild_count
+#print axioms BSDCertArchWave80.wave80_grand_total_1179_bad_primes
+#print axioms BSDCertArchWave80.wave80_all_wild_verified
+#print axioms BSDCertRegGramRank5Wave84.quad5_schur_exact
+#print axioms BSDCertRegGramRank5Wave84.reg5_schur_complement_identity
+#print axioms BSDCertRegGramRank5Wave84.reg5_pos_of_pos_def
+#print axioms BSDCertRegGramRank5Wave84.reg5_isogeny_scale
+#print axioms BSDCertRegGramRank5Wave84.flagship_19047851a1_rank5_gram_and_sylvester_verified
+#print axioms BSDCertRegGramRank5Wave84.flagship_ranks_2_to_5_integral_mw_bases_on_curve

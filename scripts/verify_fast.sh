@@ -51,6 +51,8 @@ printf "5 -2\n16231 128\n" | ./bin/hunt_sibling >/dev/null && echo "  [OK] bin/h
 ./bin/birch_mtt_fft --selftest >/dev/null && echo "  [OK] bin/birch_mtt_fft --selftest (3/3)"
 
 echo "[4/7] Building & auditing Lean 4.36.0 unified 4-Tier TCB + Wave 6 BSDCert..."
+python3 scripts/audit_static_hygiene.py
+python3 scripts/audit_axioms.py --selftest
 lake -d lean_formalization build BSDRank2 BSD2 Audit OpenConjecture BSDCert bsdrank2
 
 AUDIT_OUT="$(lake -d lean_formalization env lean lean_formalization/Audit.lean 2>&1)"
@@ -62,8 +64,8 @@ fi
 printf '%s\n' "${AUDIT_OUT}" | python3 scripts/audit_axioms.py --allow-bsd2-tier3
 echo "  [OK] Audit.lean passed grep guard + documented BSD2 Tier-3 allowlist (catches _native.*)"
 
-BSDRANK2_OUT="$(lake -d lean_formalization env lean lean_formalization/BSDRank2.lean 2>&1)"
-printf '%s\n' "${BSDRANK2_OUT}" | python3 scripts/audit_axioms.py
+BSDRANK2_OUT="$(lake -d lean_formalization env lean lean_formalization/BSDCert/CoreAudit.lean 2>&1 && lake -d lean_formalization env lean lean_formalization/BSDCert/CensusAudit.lean 2>&1 && lake -d lean_formalization env lean lean_formalization/BSDRank2.lean 2>&1)"
+printf '%s\n' "${BSDRANK2_OUT}" | python3 scripts/audit_axioms.py --min-count 660
 echo "  [OK] BSDRank2.lean passed strict allowlist {propext, Classical.choice, Quot.sound}"
 
 BSDCERT_OUT="$(lake -d lean_formalization env lean lean_formalization/BSDCert/Audit.lean 2>&1)"
@@ -79,7 +81,9 @@ echo "  [OK] OpenConjecture.lean isolates Tier-4 open conjecture"
 lake -d lean_formalization exe bsdrank2 >/dev/null && echo "  [OK] lake exe bsdrank2 (Stages [1]..[24])"
 
 echo "[5/7] Compiling & verifying all three LaTeX manuscripts..."
-if command -v pdflatex >/dev/null 2>&1; then
+if [[ "${SKIP_LATEX:-0}" == "1" ]]; then
+  echo "  [SKIP] LaTeX check skipped (SKIP_LATEX=1; handled by verify-latex job)"
+elif command -v pdflatex >/dev/null 2>&1; then
   make papers
   for doc in bsd_higher_rank_pinch math_comp_noncm_bsd cpp_lean4_bsd_kernel; do
     test -s "paper/${doc}.pdf"
