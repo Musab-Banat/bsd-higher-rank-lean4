@@ -73,6 +73,7 @@ $(BIN_DIR)/birch_mtt_fft: src/cpp/birch_mtt_fft.cpp | $(BIN_DIR)
 
 hygiene:
 	@python3 scripts/audit_static_hygiene.py
+	@python3 scripts/audit_static_hygiene.py --selftest
 	@python3 scripts/audit_axioms.py --selftest
 
 lean: hygiene

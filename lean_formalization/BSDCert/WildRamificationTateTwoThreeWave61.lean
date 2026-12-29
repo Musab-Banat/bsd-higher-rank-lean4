@@ -389,5 +389,11 @@ theorem silverman_pge5_criterion_fails_at_p2 :
 #print axioms wild_all180_verified
 #print axioms wild_sharp_p3_ceiling_witness
 #print axioms silverman_pge5_criterion_fails_at_p2
+#print axioms wildB1_all_verified
+#print axioms wildB2_all_verified
+#print axioms wildB3_all_verified
+#print axioms wildB4_all_verified
+#print axioms wildB5_all_verified
+#print axioms wildB6_all_verified
 
 end BSDCertWildWave61

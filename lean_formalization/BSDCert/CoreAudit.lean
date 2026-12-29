@@ -469,9 +469,3 @@ import BSDCert.TwoIsogenyDescentAndMasterWave85
 #print axioms BSDCertMasterDescentWave85.descent_rank_exact_of_sha_trivial
 #print axioms BSDCertMasterDescentWave85.descent_flagship_witnesses
 #print axioms BSDCertMasterDescentWave85.bsd_atlas_master_synthesis
-
--- Wave 85 (Exact p-Isogeny Descent Dimension Law & Grand Unified Master Synthesis, CI #218 @ 70a5819):
-#print axioms BSDCertMasterDescentWave85.two_isogeny_descent_exact_law
-#print axioms BSDCertMasterDescentWave85.descent_rank_exact_of_sha_trivial
-#print axioms BSDCertMasterDescentWave85.descent_flagship_witnesses
-#print axioms BSDCertMasterDescentWave85.bsd_atlas_master_synthesis

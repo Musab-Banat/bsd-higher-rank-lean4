@@ -1080,5 +1080,26 @@ theorem sha4_klein_alt_pairing_verified :
 #print axioms alt_pairing_card_is_square
 #print axioms strongBSD_parity_pinch_from_cassels_pairing
 #print axioms sha4_klein_alt_pairing_verified
+#print axioms FinAbGroup.add_zero
+#print axioms FinAbGroup.neg_add
+#print axioms FinAbGroup.add_left_cancel
+#print axioms FinAbGroup.neg_zero
+#print axioms FinAbGroup.nsmul_zero
+#print axioms FinAbGroup.nsmul_add
+#print axioms FinAbGroup.nsmul_add_nat
+#print axioms FinAbGroup.nsmul_mul
+#print axioms FinAbGroup.neg_add_dist
+#print axioms FinAbGroup.nsmul_neg
+#print axioms FinAbGroup.nsmul_mod_eq
+#print axioms FinAbGroup.card_pos
+#print axioms AltPairing.zero_left
+#print axioms AltPairing.zero_right
+#print axioms AltPairing.skew
+#print axioms AltPairing.nsmul_left
+#print axioms AltPairing.nsmul_right
+#print axioms AltPairing.neg_left
+#print axioms AltPairing.neg_left_eq_right
+#print axioms AltPairing.neg_right_eq_left
+#print axioms AltPairing.M_nsmul_eq_zero
 
 end BSDCertCasselsTateWave60

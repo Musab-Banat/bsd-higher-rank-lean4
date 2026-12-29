@@ -3,7 +3,9 @@
 > **Honesty Gate:** «لم أثبت المسألة» — Strong Birch and Swinnerton-Dyer (the exact leading-coefficient formula over $\mathbb{Q}$ for non-CM elliptic curves of rank $r \ge 2$) **remains open**.
 
 ## 1. December 2026 Literature Baseline & Strict Scope
-- **What IS covered in December 2026 (external to this repo):** OpenAI Family 386 in Lean 4 (independently checked in `48/48` verification checks by Andrew Sutherland, MIT; full human peer review still pending per Clay Mathematics Institute's December 23, 2026 update) addresses **Weak BSD over $\mathbb{Q}$**, **finiteness of $\mathrm{Sha}(E/\mathbb{Q})$**, and **finiteness of $\mathrm{Sha}$ for abelian varieties**.
+- **What IS covered in December 2026 (external to this repo):**
+  - OpenAI Family 386 in Lean 4 (independently checked in `48/48` verification checks by Andrew Sutherland, MIT) addresses **Weak BSD over $\mathbb{Q}$**, **finiteness of $\mathrm{Sha}(E/\mathbb{Q})$**, and **finiteness of $\mathrm{Sha}$ for abelian varieties**.
+  - OpenAI Scope 387 (`openai/math@0364b3e06d1c`, Lean `v4.34.1`, Mathlib `v4.34.1`, standard axioms only): on **2026-12-29 06:46 UTC**, Andrew Sutherland (MIT, `full-bsd`) reported **all `88/88` independent kernel checks passed** across all `11` comparator challenges — including `NumberFieldBSD.lean` (`OAI.AlgebraicGeometry.AbelianVariety.birchSwinnertonDyer`, `8/8` checks at `2026-12-29 02:31 UTC`; `2` challenges on the published commit and `9` with two author patches applied for export-check memory limits). Independent human peer review, formal-statement audit, and Clay Mathematics Institute adjudication remain separate from machine checking.
 - **What REMAINS OPEN:** **Strong BSD** — the exact leading-coefficient formula over $\mathbb{Q}$ (determining $|\mathrm{Sha}(E/\mathbb{Q})|$, exact $p$-adic leading terms, and non-CM higher-rank $r \ge 2$ invariants) remains open in general.
 - **What THIS repository does (strictly separated in `RESEARCH_CLAIMS.csv`, Classes A–E):**
   - **Class A (`CI-VERIFIED`, unconditional pure Lean `4.36.0` Core, `0` Mathlib):** `BSDCert/CoreV2.lean` (`anomalous_hasse_lt_sq`, `anomalous_euler_vp_le_one`, `checkCertV2_implies_anomalous_euler_bound`), `BSDCert/VerticalSoundness.lean` (`isPrimeNat_sound`, `obstructedLocal_mod_int_sound`, `weierstrass_disc_nonzero_mod`, `ap_provenance_sound`), `BSDCert/StrongBSDStatements.lean` (`cInfFromDisc_sound`, `certV2_provenance_implies_prime_good_red`, anti-vacuity guards, and `9/9` `cInf`-to-`tateDisc` bridge), and `BSDRank2/HeightPositivity.lean` (`precond_height_pos_def`, `valid_height_cert_implies_pos_def`).
@@ -20,11 +22,11 @@
 git clone https://github.com/Musab-Banat/bsd-higher-rank-lean4
 cd bsd-higher-rank-lean4
 sha256sum -c MANIFEST.sha256
-cd lean_formalization && lake build BSDRank2 Audit BSDCert
-python3 ../scripts/audit_axioms.py --help
+make hygiene
+make verify-lean
 ```
 1. **Zero `sorry`:** Checked across all audited modules (`OpenConjecture.lean` is isolated by design).
 2. **Zero custom axioms:** `0` in `BSDRank2` and `BSDCert` (`23` explicit Tier-3 axioms for `389a1` documented in `BSD2/Core.lean`).
-3. **Standard axioms only:** Strict `{propext, Classical.choice, Quot.sound}` allowlist enforced by `scripts/audit_axioms.py` across **`220/220`** `#print axioms` declarations in `BSDRank2.lean` and `46` in `BSDCert/Audit.lean` (`0 sorryAx`, `0 native_decide`, `0 _native.*`, `0 ofReduceBool`, `0 trustCompiler`).
-4. **CI-verified baseline:** Latest green GitHub Actions run **`CI #153`** (`51764855292`, `main@dae3cbf`, `Success`, `2m 43s`, `leanprover/lean4:v4.36.0`).
+3. **Standard axioms only:** Strict `{propext, Classical.choice, Quot.sound}` allowlist enforced by `scripts/audit_axioms.py --min-count 666` across **`666/666`** unique `#print axioms` (`373` in `BSDCert/CoreAudit.lean` [Class A] + `293` in `BSDCert/CensusAudit.lean` [Class C], `0` import overlap) and `46` in `BSDCert/Audit.lean`, plus `make hygiene` (`93` strict modules, `0` Tier-3/4 leaks across `192` `BSDRank2` modules, `13/13` selftests; `0 sorryAx`, `0 native_decide`, `0 _native.*`, `0 ofReduceBool`, `0 trustCompiler`).
+4. **CI-verified baseline:** `main@70a5819` (**`CI #218`**, run `52335641009`, `Wave 85`, `Success`) and `simplify/waves1-25-rebased-70a5819@ea3ce35` (**`CI #219`**, run `52360154925`, `Fast Lean 4.36.0 & Audit Gate`, `79s`, `Success`).
 5. **Semantic match & transparency:** Every claim is machine-indexed in `RESEARCH_CLAIMS.csv` (Classes A–E). Developed and audited with assistance from Google Gemini and Google Antigravity; all formal proofs are checked exclusively by the Lean `4.36.0` kernel.

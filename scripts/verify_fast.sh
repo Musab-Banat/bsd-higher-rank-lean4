@@ -51,8 +51,7 @@ printf "5 -2\n16231 128\n" | ./bin/hunt_sibling >/dev/null && echo "  [OK] bin/h
 ./bin/birch_mtt_fft --selftest >/dev/null && echo "  [OK] bin/birch_mtt_fft --selftest (3/3)"
 
 echo "[4/7] Building & auditing Lean 4.36.0 unified 4-Tier TCB + Wave 6 BSDCert..."
-python3 scripts/audit_static_hygiene.py
-python3 scripts/audit_axioms.py --selftest
+make hygiene
 lake -d lean_formalization build BSDRank2 BSD2 Audit OpenConjecture BSDCert bsdrank2
 
 AUDIT_OUT="$(lake -d lean_formalization env lean lean_formalization/Audit.lean 2>&1)"
@@ -65,7 +64,7 @@ printf '%s\n' "${AUDIT_OUT}" | python3 scripts/audit_axioms.py --allow-bsd2-tier
 echo "  [OK] Audit.lean passed grep guard + documented BSD2 Tier-3 allowlist (catches _native.*)"
 
 BSDRANK2_OUT="$(lake -d lean_formalization env lean lean_formalization/BSDCert/CoreAudit.lean 2>&1 && lake -d lean_formalization env lean lean_formalization/BSDCert/CensusAudit.lean 2>&1 && lake -d lean_formalization env lean lean_formalization/BSDRank2.lean 2>&1)"
-printf '%s\n' "${BSDRANK2_OUT}" | python3 scripts/audit_axioms.py --min-count 660
+printf '%s\n' "${BSDRANK2_OUT}" | python3 scripts/audit_axioms.py --min-count 666
 echo "  [OK] BSDRank2.lean passed strict allowlist {propext, Classical.choice, Quot.sound}"
 
 BSDCERT_OUT="$(lake -d lean_formalization env lean lean_formalization/BSDCert/Audit.lean 2>&1)"
