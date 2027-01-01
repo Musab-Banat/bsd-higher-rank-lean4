@@ -6,9 +6,9 @@
 
 | Branch | Tip Commit | Date | Status & Contents | Recommended Action |
 | :--- | :--- | :--- | :--- | :--- |
-| `main` | `70a5819` | 2026-12-28 | Canonical release line — **Wave 85** (`179` `.lean` files, `660` axioms, `CI #218` green) | Keep as canonical `main` |
-| `simplify/waves1-25-rebased-70a5819` | `51a6d22` | 2026-12-29 | Rebased simplification of Waves 1–25 + Waves 26–38 delta (`197` `.lean` files, `CI #220` green) | Primary PR candidate into `main` after review |
-| `fix/bsd-hygiene-and-branch-audit` | *(this branch)* | 2027-01-01 | Adds `BRANCH_AUDIT.md`, `pre_push_audit.py`, and README sync off `70a5819` | Review & merge into `main` |
+| `main` | `8304f19` *(incl. merges)* | 2027-01-01 | Canonical release line — **Wave 85 + Waves 1–25/26–38 simplification + hygiene** (`197` `.lean` files, `681/681` strict axioms, `335/335` manifest) | Canonical `main` |
+| `simplify/waves1-25-rebased-70a5819` | `51a6d22` | 2026-12-29 | Rebased simplification of Waves 1–25 + Waves 26–38 delta (`CI #220` green) | **Merged into `main`** |
+| `fix/bsd-hygiene-and-branch-audit` | `244e77e` | 2027-01-01 | Adds `BRANCH_AUDIT.md`, `pre_push_audit.py`, and README sync | **Merged into `main`** |
 
 ## OpenAI Family 386 / 387 Research Branches
 
