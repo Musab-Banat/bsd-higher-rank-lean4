@@ -267,8 +267,10 @@ $$\therefore\; \#\Sha(389\mathrm{a}1/\mathbb{Q}) = 1.$$
 | موجبية مضاعفة `389a1` و`4P,4Q,4(P-Q)` | `BSDRank2/OpenAIStrongBSD389Knockout.lean` | `dupNum_exact_sos_identity`, `curve_389a1_duplication_4T_exact` | **A** |
 | صندوق غرام والضربة القاضية `#Sha=1` | `BSDRank2/OpenAIStrongBSD389Knockout.lean` | `gram4_min_at_lower_corner`, `curve_389a1_sha_knockout_eq_1` | **A** |
 | تنصيف التباين لتثبيت إشارة `+` | `BSDRank2/OpenAIStrongBSD389Knockout.lean` | `nf_bsd_variance_halving_identity` | **A** |
+| قوانين أسس أويلر لـ `U(s)` وفخ `sinc` وأفخاخ المعايرة | `BSDRank2/StrongBSDFamily387StressTest.lean` | `eulerDeltaExp_zero_iff`, `perturbed_preserves_symmetry_and_samples` (`29/29`) | **A** |
+| رصد `#Sha ∈ {4,25,49}` بالوحدة الـ `p`-آدية و`v_7 = 4` و`6/6` `p ≤ 79` ورباعيات `#Sha[2]=4` للرتبة `3` | `BSDRank2/NontrivialShaAndMediumPPadicBSD.lean` | `all_9_nontrivial_sha_pbsd_reject_sha_eq_1`, `all_6_medium_p_rank3_degen_strong_pbsd_certified` (`25/25`) | **A/B** |
 | فك التلاشي \(\omega_m\) وأصفار `p`-آدية | `BSDRank2/OmegaDeconvolution.lean` | `choose_prime_pow_at_p_mod_prime_pow` | **A/B** |
-| شهادات `p`-آدية للرتب `2..5` | `BSDCert/CoreAudit.lean` & `CensusAudit.lean` | `688` مبرهنة فريدة بصفر `sorry` | **A/B/C** |
+| شهادات `p`-آدية للرتب `2..5` | `BSDCert/CoreAudit.lean` & `CensusAudit.lean` | `742` مبرهنة فريدة بصفر `sorry` | **A/B/C** |
 
 ---
 

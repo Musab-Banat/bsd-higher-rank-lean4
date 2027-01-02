@@ -6,7 +6,7 @@
 
 | Branch | Tip Commit | Date | Status & Contents | Recommended Action |
 | :--- | :--- | :--- | :--- | :--- |
-| `main` | `268493a` *(CI #221 green)* | 2027-01-01 | Canonical release line — **Wave 85 + Waves 1–38 simplification + hygiene** (`197` `.lean` files, `681/681` strict axioms, `337/337` manifest after Wave 41) | Canonical `main` |
+| `main` | `9bb0af5` *(CI #222 green)* + Phase X | 2027-01-02 | Canonical release line — **Wave 85 + Waves 1–53 simplification + Arabic human guide & referee critique + Family 387 `29/29` stress-test + Phase X `#Sha>1` & `6/6` medium-`p` `p`-adic BSD** (`742` unique `#print axioms` across `CoreAudit` + `CensusAudit`) | Canonical `main` |
 | `simplify/waves1-25-rebased-70a5819` | `51a6d22` | 2026-12-29 | Rebased simplification of Waves 1–25 + Waves 26–38 delta (`CI #220` green) | **Merged into `main`** |
 | `fix/bsd-hygiene-and-branch-audit` | `244e77e` | 2027-01-01 | Adds `BRANCH_AUDIT.md`, `pre_push_audit.py`, and README sync | **Merged into `main`** |
 
@@ -14,8 +14,8 @@
 
 | Branch | Tip Commit | Location | Contents | Recommended Action |
 | :--- | :--- | :--- | :--- | :--- |
-| `ag1/openai-bsd-core-distillation` | `d47c89d` | Remote + local | Standalone pure Lean `4.36.0` Core distillation of core mechanisms of OpenAI BSD Families 386 & 387 (`17/17` verified) | Keep intact (frozen research snapshot) |
-| `ag1/strong-bsd-family387-stress-test` | `14539d0` | Remote + local | 5-battery PARI/GP `2.15.4` stress-test of Family 387 (19 curves `r=0..4`, 5 `U(s)` triples, Gamma-free FE, `NumberFieldBSD`) + pure Lean `4.36.0` Core (`26/29` axioms; cleaned to `29/29` in audit bundle) | Keep separate from `main` (apply audit cleanup when updating) |
+| `ag1/openai-bsd-core-distillation` | `d47c89d` | Remote + local | Standalone pure Lean `4.36.0` Core distillation of core mechanisms of OpenAI BSD Families 386 & 387 (`17/17` verified; hardened `23/23` + `22/22` `389a1` knockout on `main`) | **Promoted to `main`** (keep snapshot intact) |
+| `ag1/strong-bsd-family387-stress-test` | `14539d0` | Remote + local | 5-battery PARI/GP `2.15.4` stress-test of Family 387 (19 curves `r=0..4`, 5 `U(s)` triples, Gamma-free FE, `NumberFieldBSD`) + pure Lean `4.36.0` Core (upgraded to `29/29` axioms on `main`) | **Promoted to `main`** (keep snapshot intact) |
 
 ## Historical Cumulative `ag1/*` Branches (Frozen Snapshots)
 

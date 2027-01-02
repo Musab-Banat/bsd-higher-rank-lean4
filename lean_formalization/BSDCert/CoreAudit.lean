@@ -22,6 +22,7 @@ import BSDRank2.AG1AnomalousHKDepthTheorem
 import BSDRank2.AG1FormalAnomalousPoleProof
 import BSDRank2.OpenAIBSDCoreDistillation
 import BSDRank2.OpenAIStrongBSD389Knockout
+import BSDRank2.StrongBSDFamily387StressTest
 import BSDRank2.Rank3Generalization
 import BSDRank2.Rank4Generalization
 import BSDRank2.ExplicitReciprocityBridge
@@ -60,6 +61,7 @@ import BSDRank2.TwoIsogeny20Soundness
 import BSDRank2.TwoIsogenyWave8Soundness
 import BSDCert.Audit
 import BSDRank2.HigherRankStrongBSDCAP
+import BSDRank2.NontrivialShaAndMediumPPadicBSD
 import BSDRank2.BirchFrickeMTTCAP
 import BSDCert.RealComponentsBridgeWave38
 import BSDCert.VeluThreePullbackUniversal
@@ -494,3 +496,61 @@ import BSDCert.TwoIsogenyDescentAndMasterWave85
 #print axioms OpenAIStrongBSD389Knockout.curve_389a1_sha_knockout_eq_1
 #print axioms OpenAIStrongBSD389Knockout.nf_bsd_variance_halving_identity
 #print axioms OpenAIStrongBSD389Knockout.nf_bsd_self_vs_cross_variance_factor
+
+-- Family 387 Stress-Test Invariants & 5 Three-Curve Local Certificates (29/29):
+#print axioms StrongBSDFamily387StressTest.gamma_exponent_cancels
+#print axioms StrongBSDFamily387StressTest.zero_order_cancels
+#print axioms StrongBSDFamily387StressTest.signNegOnePow_sq
+#print axioms StrongBSDFamily387StressTest.root_number_of_U_is_pos_one
+#print axioms StrongBSDFamily387StressTest.one_pow_eq_one
+#print axioms StrongBSDFamily387StressTest.root_number_U_always_one
+#print axioms StrongBSDFamily387StressTest.eulerDeltaExp_pp
+#print axioms StrongBSDFamily387StressTest.eulerDeltaExp_mp
+#print axioms StrongBSDFamily387StressTest.eulerDeltaExp_pm
+#print axioms StrongBSDFamily387StressTest.eulerDeltaExp_mm
+#print axioms StrongBSDFamily387StressTest.euler_mult_sum_zero
+#print axioms StrongBSDFamily387StressTest.eulerDeltaExp_zero_iff
+#print axioms StrongBSDFamily387StressTest.fe_log_symmetry
+#print axioms StrongBSDFamily387StressTest.symmetric_central_diff_zero
+#print axioms StrongBSDFamily387StressTest.discreteSinc_even
+#print axioms StrongBSDFamily387StressTest.perturbed_preserves_symmetry_and_samples
+#print axioms StrongBSDFamily387StressTest.two_pow_pos
+#print axioms StrongBSDFamily387StressTest.silverman_height_trap_strict
+#print axioms StrongBSDFamily387StressTest.silverman_factors_r2_r3_r4
+#print axioms StrongBSDFamily387StressTest.nonminimal_scaling_defect
+#print axioms StrongBSDFamily387StressTest.nonminimal_11a1_disc_factors
+#print axioms StrongBSDFamily387StressTest.torsion_sq_vs_linear_defect
+#print axioms StrongBSDFamily387StressTest.numberfield_389a1_base_change_ratios
+#print axioms StrongBSDFamily387StressTest.all_five_conductor_ratios
+#print axioms StrongBSDFamily387StressTest.triple1_389a1_pairA_local
+#print axioms StrongBSDFamily387StressTest.triple2_389a1_pairB_local
+#print axioms StrongBSDFamily387StressTest.triple3_433a1_local
+#print axioms StrongBSDFamily387StressTest.triple4_446d1_local
+#print axioms StrongBSDFamily387StressTest.triple5_5077a1_r3_local
+
+-- Phase X: Nontrivial-#Sha Unit Detection, Compound v_7=4 Law, 6/6 Medium-p Rank-3 DEGEN_ORD (p<=79) & 3 Rank-3 #Sha[2]=4 Quartets (25/25):
+#print axioms BSDRank2PhaseX.compound_padic_bsd_valuation_law
+#print axioms BSDRank2PhaseX.cassels_tate_even_sha_excludes_odd_compound_val
+#print axioms BSDRank2PhaseX.unit_sha_factor_rejects_sha_one
+#print axioms BSDRank2PhaseX.pRegV10_18097b1_p43_valid
+#print axioms BSDRank2PhaseX.pRegV10_20888a1_p47_valid
+#print axioms BSDRank2PhaseX.pRegV10_24646b1_p61_valid
+#print axioms BSDRank2PhaseX.pRegV10_11197a1_p67_valid
+#print axioms BSDRank2PhaseX.pRegV10_13766a1_p73_valid
+#print axioms BSDRank2PhaseX.pRegV10_24646b1_p79_valid
+#print axioms BSDRank2PhaseX.pRegV10_194766c4_p5_valid
+#print axioms BSDRank2PhaseX.pRegV10_194766c4_p7_valid
+#print axioms BSDRank2PhaseX.pRegV10_226005g3_p11_valid
+#print axioms BSDRank2PhaseX.pRegV10_194040co6_p13_valid
+#print axioms BSDRank2PhaseX.pRegV10_E42486_p5_valid
+#print axioms BSDRank2PhaseX.pRegV10_E42486_p13_valid
+#print axioms BSDRank2PhaseX.pRegV10_E68839_p5_valid
+#print axioms BSDRank2PhaseX.pRegV10_E68839_p13_valid
+#print axioms BSDRank2PhaseX.pRegV10_E1020773_p5_valid
+#print axioms BSDRank2PhaseX.all_9_nontrivial_sha_pbsd_certified
+#print axioms BSDRank2PhaseX.all_9_nontrivial_sha_pbsd_reject_sha_eq_1
+#print axioms BSDRank2PhaseX.all_6_medium_p_rank3_degen_strong_pbsd_certified
+#print axioms BSDRank2PhaseX.cassels_quartet_bsd_invariance_under_sha_jump
+#print axioms BSDRank2PhaseX.rank3_sha4_three_discoveries_points_and_2descent_certified
+#print axioms BSDRank2PhaseX.rank3_sha4_all_three_2isogeny_quartets_invariant
+#print axioms BSDRank2PhaseX.all_15_phase_x_padic_regulators_certified
