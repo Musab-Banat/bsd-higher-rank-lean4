@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الخريطة التفاعلية لبرهان BSD (`Families 386 & 387` و`389a1`)</title>
+  <style>
+  :root {
+    --background: #f8fafc; --card: #ffffff; --content: #f1f5f9;
+    --border: #cbd5e1; --card-border: #e2e8f0;
+    --foreground: #0f172a; --muted-foreground: #475569;
+    --primary: #0f766e; --primary-foreground: #ffffff;
+    --success: #15803d; --warning: #b45309; --error: #b91c1c;
+    --chart-1: #0284c7; --chart-2: #7c3aed; --chart-3: #0f766e; --chart-4: #dc2626;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --background: #0b1120; --card: #111827; --content: #1e293b;
+      --border: #334155; --card-border: #273449;
+      --foreground: #f1f5f9; --muted-foreground: #94a3b8;
+      --primary: #2dd4bf; --primary-foreground: #042f2e;
+      --success: #4ade80; --warning: #fbbf24; --error: #f87171;
+      --chart-1: #38bdf8; --chart-2: #a78bfa; --chart-3: #2dd4bf; --chart-4: #fb7185;
+    }
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; background: var(--background); color: var(--foreground); line-height: 1.5; }
+  .max-w-6xl { max-width: 72rem; } .mx-auto { margin: 0 auto; } .px-4 { padding-left: 1rem; padding-right: 1rem; } .py-5 { padding-top: 1.25rem; padding-bottom: 1.25rem; }
+  .p-2\.5 { padding: .625rem; } .p-3 { padding: .75rem; } .p-3\.5 { padding: .875rem; } .p-4 { padding: 1rem; } .px-2 { padding-left: .5rem; padding-right: .5rem; } .px-2\.5 { padding-left: .625rem; padding-right: .625rem; } .px-3 { padding-left: .75rem; padding-right: .75rem; } .px-3\.5 { padding-left: .875rem; padding-right: .875rem; } .py-0\.5 { padding-top: .125rem; padding-bottom: .125rem; } .py-1\.5 { padding-top: .375rem; padding-bottom: .375rem; } .py-2 { padding-top: .5rem; padding-bottom: .5rem; }
+  .pt-1 { padding-top: .25rem; } .pt-2 { padding-top: .5rem; } .pt-3 { padding-top: .75rem; } .mt-0\.5 { margin-top: .125rem; } .mt-1 { margin-top: .25rem; } .mb-0\.5 { margin-bottom: .125rem; }
+  .space-y-1 > * + * { margin-top: .25rem; } .space-y-2 > * + * { margin-top: .5rem; } .space-y-2\.5 > * + * { margin-top: .625rem; } .space-y-3 > * + * { margin-top: .75rem; } .space-y-4 > * + * { margin-top: 1rem; } .space-y-5 > * + * { margin-top: 1.25rem; }
+  .flex { display: flex; } .flex-wrap { flex-wrap: wrap; } .flex-1 { flex: 1 1 0%; } .items-start { align-items: flex-start; } .items-center { align-items: center; } .justify-between { justify-content: space-between; } .shrink-0 { flex-shrink: 0; }
+  .gap-1\.5 { gap: .375rem; } .gap-2 { gap: .5rem; } .gap-2\.5 { gap: .625rem; } .gap-3 { gap: .75rem; } .gap-4 { gap: 1rem; }
+  .grid { display: grid; } .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+  @media (min-width: 640px) { .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .sm\:p-5 { padding: 1.25rem; } .sm\:text-2xl { font-size: 1.5rem; } }
+  @media (min-width: 1024px) { .lg\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } .lg\:col-span-2 { grid-column: span 2 / span 2; } }
+  .rounded { border-radius: .25rem; } .rounded-lg { border-radius: .5rem; } .rounded-xl { border-radius: .75rem; } .rounded-full { border-radius: 9999px; }
+  .border { border: 1px solid var(--border); } .border-t { border-top: 1px solid var(--card-border); } .border-b { border-bottom: 1px solid var(--card-border); } .border-collapse { border-collapse: collapse; }
+  .w-full { width: 100%; } .w-2\.5 { width: .625rem; } .w-3 { width: .75rem; } .w-16 { width: 4rem; } .w-28 { width: 7rem; } .h-2\.5 { height: .625rem; } .h-3 { height: .75rem; } .h-4 { height: 1rem; } .h-full { height: 100%; } .h-auto { height: auto; }
+  .min-w-0 { min-width: 0; } .overflow-x-auto { overflow-x: auto; } .overflow-hidden { overflow: hidden; } .whitespace-nowrap { white-space: nowrap; } .hidden { display: none; } .block { display: block; } .inline-block { display: inline-block; }
+  .text-xs { font-size: .75rem; } .text-sm { font-size: .875rem; } .text-base { font-size: 1rem; } .text-xl { font-size: 1.25rem; } .font-bold { font-weight: 700; } .font-semibold { font-weight: 600; }
+  .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; } .tabular-nums { font-variant-numeric: tabular-nums; }
+  .text-right { text-align: right; } .text-left { text-align: left; } .text-center { text-align: center; } .cursor-pointer { cursor: pointer; }
+  .leading-relaxed { line-height: 1.625; } .leading-snug { line-height: 1.375; }
+  button { background: transparent; color: inherit; font: inherit; }
+  .bg-\[var\(--background\)\] { background: var(--background); } .bg-\[var\(--card\)\] { background: var(--card); } .bg-\[var\(--content\)\] { background: var(--content); }
+  .text-\[var\(--foreground\)\] { color: var(--foreground); } .text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground); }
+  .text-\[var\(--primary\)\] { color: var(--primary); } .text-\[var\(--success\)\] { color: var(--success); } .text-\[var\(--warning\)\] { color: var(--warning); } .text-\[var\(--error\)\] { color: var(--error); }
+  .border-\[var\(--border\)\] { border-color: var(--border); } .border-\[var\(--card-border\)\] { border-color: var(--card-border); } .border-\[var\(--success\)\] { border-color: var(--success); }
+</style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-6xl mx-auto px-4 py-5 space-y-5 min-w-0">
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-3">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div class="space-y-1 min-w-0">
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span class="px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--content)] text-[var(--muted-foreground)] font-mono">Lean 4.36.0 · 0 Mathlib</span>
+            <span class="px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--content)] text-[var(--success)]">Family 387: MIT 88/88 · Waterloo 18,108/18,108</span>
+            <span class="px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--content)] text-[var(--warning)]">التحكيم البشري: مفتوح</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-[var(--foreground)]">
+            الخريطة التفاعلية لحدسية بيرتش وسوينرتون-داير (BSD)
+          </h1>
+          <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
+            تفكيك بصري وتفاعلي لمخطوطات OpenAI الإحدى عشرة (<span class="font-mono">372,585</span> سطر LaTeX)، وحيلة المنحنيات الثلاثة <span class="font-mono">U(s)</span>، والضربة القاضية <span class="font-mono">#Sha(389a1/ℚ) = 1</span>، وحدود ما بعد <span class="font-mono">Strong BSD</span>.
+          </p>
+        </div>
+        <div class="text-xs px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--foreground)] shrink-0">
+          <div class="text-[var(--muted-foreground)]">بوابة الصدق (حرفيًا)</div>
+          <div class="font-bold mt-0.5">«لم أثبت المسألة»</div>
+        </div>
+      </div>
+
+      <!-- Tab Strip -->
+      <nav class="flex gap-2 overflow-x-auto whitespace-nowrap pt-2 border-t border-[var(--card-border)]" role="tablist">
+        <button data-tab="dag" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold border transition cursor-pointer">
+          1. خريطة الـ 11 ورقة
+        </button>
+        <button data-tab="triple" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold border transition cursor-pointer">
+          2. مختبر المنحنيات الثلاثة U(s)
+        </button>
+        <button data-tab="knockout" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold border transition cursor-pointer">
+          3. الضربة القاضية #Sha(389a1) = 1
+        </button>
+        <button data-tab="traps" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold border transition cursor-pointer">
+          4. أفخاخ المعايرة وحدود p-adic BSD
+        </button>
+      </nav>
+    </header>
+
+    <!-- TAB 1: DAG -->
+    <section id="tab-dag" class="tab-panel space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div class="lg:col-span-2 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 min-w-0">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-base font-bold">شجرة الاعتماد (اضغط على أي ورقة لفحصها)</h2>
+            <span class="text-xs text-[var(--muted-foreground)]">إجمالي: 372,585 سطرًا (44% في sac_I..IV)</span>
+          </div>
+          <div class="overflow-x-auto">
+            <svg viewBox="0 0 760 400" class="w-full min-w-[600px] h-auto" role="img" aria-label="مخطط اعتماد أوراق OpenAI الإحدى عشرة">
+              <defs>
+                <marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                  <path d="M0,1 L7,4 L0,7 Z" fill="var(--muted-foreground)" />
+                </marker>
+              </defs>
+              <!-- Edges -->
+              <g stroke="var(--muted-foreground)" stroke-width="1.5" fill="none" opacity="0.7" marker-end="url(#arr)">
+                <path d="M 105 68 L 195 142" />
+                <path d="M 380 68 L 380 120" />
+                <path d="M 605 68 L 430 124" />
+                <path d="M 595 68 L 535 215" />
+                <path d="M 195 178 L 285 218" />
+                <path d="M 215 178 L 435 220" />
+                <path d="M 380 178 L 220 296" />
+                <path d="M 505 268 L 505 296" />
+                <path d="M 260 330 L 320 330" />
+                <path d="M 480 330 L 545 330" />
+                <path d="M 630 330 L 660 280" />
+                <path d="M 505 268 L 620 296" />
+              </g>
+              <!-- Nodes populated by JS -->
+              <g id="dag-nodes"></g>
+            </svg>
+          </div>
+          <div class="flex flex-wrap gap-3 text-xs text-[var(--muted-foreground)] pt-2 border-t border-[var(--card-border)]">
+            <span class="flex items-center gap-1.5"><span class="inline-block w-3 h-3 rounded" style="background: var(--chart-1)"></span> Family 386 (Weak/ShaFin)</span>
+            <span class="flex items-center gap-1.5"><span class="inline-block w-3 h-3 rounded" style="background: var(--chart-2)"></span> بنية SAC (I–IV)</span>
+            <span class="flex items-center gap-1.5"><span class="inline-block w-3 h-3 rounded" style="background: var(--chart-3)"></span> Family 387 (Strong/NF/Equiv)</span>
+          </div>
+        </div>
+
+        <aside id="dag-detail" class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 min-w-0">
+          <!-- Filled by JS -->
+        </aside>
+      </div>
+
+      <!-- Line count distribution bar -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm font-bold">توزيع الحجم (عدد أسطر LaTeX) — أين يسكن التعقيد؟</h3>
+          <span class="text-xs text-[var(--muted-foreground)] font-mono">sac_I + II + III + IV = 165,142 (44.3%)</span>
+        </div>
+        <div id="line-bars" class="space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: THREE CURVE U(s) -->
+    <section id="tab-triple" class="tab-panel hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-bold">مختبر حيلة المنحنيات الثلاثة <span class="font-mono">U(s) = L(E,s)·L(T₀,s)^(r-1) / L(T₁,s)^r</span></h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">بيانات مدقَّقة إلى 38 خانة عشرية في <span class="font-mono">PARI/GP</span> (`ag1_strong_bsd_f387_audit_output.txt`).</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="triple-buttons"></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3" id="triple-kpis"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="border border-[var(--card-border)] rounded-lg p-3.5 bg-[var(--content)] space-y-2 min-w-0">
+            <h3 class="text-sm font-bold">نِسَب أويلر المحلية <span class="font-mono">u_p(1)</span> عند أول 5 أعداد أولية</h3>
+            <p class="text-xs text-[var(--muted-foreground)]">لاحظ أنها <strong>لا تساوي 1 محليًا</strong> أبدًا — الإلغاء يحدث شاملًا عبر صيغة الجداء فقط!</p>
+            <div id="euler-chart" class="w-full overflow-x-auto pt-2"></div>
+          </div>
+          <div class="border border-[var(--card-border)] rounded-lg p-3.5 bg-[var(--content)] space-y-2 min-w-0">
+            <h3 class="text-sm font-bold">التقارب نحو 1 عند الأعداد الصحيحة <span class="font-mono">s = 1..6</span></h3>
+            <p class="text-xs text-[var(--muted-foreground)]">لاحظ فخ <span class="font-mono">Re sin(πz)</span>: تطابق <span class="font-mono">s ≥ 2</span> لا يكفي وحده دون رول وينسن!</p>
+            <div id="s-chart" class="w-full overflow-x-auto pt-2"></div>
+          </div>
+        </div>
+
+        <div id="triple-notes" class="text-xs text-[var(--muted-foreground)] border-t border-[var(--card-border)] pt-3 leading-relaxed"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: 389a1 KNOCKOUT -->
+    <section id="tab-knockout" class="tab-panel hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4 min-w-0">
+          <div>
+            <h2 class="text-base font-bold">صندوق غرام التفاعلي (<span class="font-mono">strong_bsd_Q.tex §22, Prop. 22.1</span>)</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">حرّك الارتفاعات الثلاثة داخل صندوق المبرهنة <span class="font-mono">OpenAIStrongBSD389Knockout.lean</span> لترى أن الحد الأدنى يقع دائمًا عند الزاوية السفلى <span class="font-mono">(0.324, 0.468, 0.677)</span>!</p>
+          </div>
+          <div class="space-y-3 text-xs">
+            <label class="block space-y-1">
+              <div class="flex justify-between"><span><span class="font-mono">h = H(P)</span> — النطاق <span class="font-mono">[0.324, 0.360]</span></span><span id="val-h" class="font-mono font-bold">0.324</span></div>
+              <input id="sl-h" type="range" min="324" max="360" value="324" class="w-full accent-[var(--primary)]" />
+            </label>
+            <label class="block space-y-1">
+              <div class="flex justify-between"><span><span class="font-mono">k = H(Q)</span> — النطاق <span class="font-mono">[0.468, 0.520]</span></span><span id="val-k" class="font-mono font-bold">0.468</span></div>
+              <input id="sl-k" type="range" min="468" max="520" value="468" class="w-full accent-[var(--primary)]" />
+            </label>
+            <label class="block space-y-1">
+              <div class="flex justify-between"><span><span class="font-mono">l = H(P − Q)</span> — النطاق <span class="font-mono">[0.677, 0.740]</span></span><span id="val-l" class="font-mono font-bold">0.677</span></div>
+              <input id="sl-l" type="range" min="677" max="740" value="677" class="w-full accent-[var(--primary)]" />
+            </label>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button id="btn-corner" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:opacity-85 cursor-pointer font-semibold">الزاوية الدنيا (البرهان)</button>
+              <button id="btn-actual" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:opacity-85 cursor-pointer font-semibold">القيم الفعلية لـ 389a1</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2 border-t border-[var(--card-border)]" id="gram-kpis"></div>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4 min-w-0">
+          <h2 class="text-base font-bold">إلغاء حجم لي (<span class="font-mono">§20.2</span>) + المضاعفة البدئية (<span class="font-mono">§22</span>)</h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs border-collapse">
+              <thead>
+                <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                  <th class="text-right py-2 px-2">الموضع <span class="font-mono">v</span></th>
+                  <th class="text-center py-2 px-2 font-mono">p = 3</th>
+                  <th class="text-center py-2 px-2 font-mono">p = 2</th>
+                  <th class="text-center py-2 px-2 font-mono">∞</th>
+                  <th class="text-center py-2 px-2">المحصلة</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="border-b border-[var(--card-border)]">
+                  <td class="py-2 px-2 font-semibold">إزاحة حجم لي (<span class="font-mono">det J² = -1/8</span>)</td>
+                  <td class="text-center py-2 px-2 font-mono">0</td>
+                  <td class="text-center py-2 px-2 font-mono">+(3/2) log 2</td>
+                  <td class="text-center py-2 px-2 font-mono">-(3/2) log 2</td>
+                  <td class="text-center py-2 px-2 font-mono font-bold text-[var(--success)]">0 ✓</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-2 font-semibold">عامل أويلر المحلي لـ <span class="font-mono">U(1)</span></td>
+                  <td class="text-center py-2 px-2 font-mono text-[var(--error)] font-bold">1/9</td>
+                  <td class="text-center py-2 px-2 font-mono text-[var(--warning)] font-bold">2/5</td>
+                  <td class="text-center py-2 px-2 text-[var(--muted-foreground)]">محذوف</td>
+                  <td class="text-center py-2 px-2 text-[var(--muted-foreground)]">≠ 1 محليًا</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="border-t border-[var(--card-border)] pt-3 space-y-2">
+            <h3 class="text-sm font-bold">إحداثيات المضاعفة البدئية المُبرهَنة في Lean <span class="font-mono">4.36.0</span> (<span class="font-mono">gcd = 1</span>)</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+              <div class="rounded-lg border border-[var(--card-border)] bg-[var(--content)] p-2.5">
+                <div class="font-bold">P = (0, 0)</div>
+                <div class="font-mono text-[var(--muted-foreground)] mt-1">2P: [3 : 1]</div>
+                <div class="font-mono font-bold mt-0.5">4P: [114 : 121]</div>
+              </div>
+              <div class="rounded-lg border border-[var(--card-border)] bg-[var(--content)] p-2.5">
+                <div class="font-bold">Q = (1, 0)</div>
+                <div class="font-mono text-[var(--muted-foreground)] mt-1">2Q: [6 : 1]</div>
+                <div class="font-mono font-bold mt-0.5">4Q: [1431 : 961]</div>
+              </div>
+              <div class="rounded-lg border border-[var(--card-border)] bg-[var(--content)] p-2.5">
+                <div class="font-bold">P − Q = (−1, −1)</div>
+                <div class="font-mono text-[var(--muted-foreground)] mt-1">2(P−Q): [10 : 9]</div>
+                <div class="font-mono font-bold mt-0.5">4(P−Q): [47503 : 16641]</div>
+              </div>
+            </div>
+            <p class="text-xs text-[var(--muted-foreground)]">
+              متطابقة الصفر المربّع: <span class="font-mono">36·dupNum − 4(3A²+4D²)² = D²(3(4A−3D)² + 17D²) ≥ 0</span> — تضمن الإشباع بـ <span class="font-mono">6</span> نقاط فقط (<span class="font-mono">±P, ±Q, ±(P−Q)</span>) وتلغي الالتواء!
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Knockout chain -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-2">
+        <h3 class="text-sm font-bold">سلسلة الحسم الأخيرة (<span class="font-mono">odd_square_lt_9_eq_1</span>)</h3>
+        <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
+          <span class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)]">L*(389a1,1) &lt; 389 / (4π²e)</span>
+          <span>÷</span>
+          <span class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)]">Ω_E &gt; 4.4 (nc=2)</span>
+          <span>÷</span>
+          <span class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)]" id="chip-reg">Reg_E &gt; 0.147</span>
+          <span>⇒</span>
+          <span class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--content)] text-[var(--primary)] font-bold" id="chip-sha">#Sha &lt; 5.603 &lt; 9</span>
+          <span>+ (Sha[2]=0, مربع كامل) ⇒</span>
+          <span class="px-3 py-1.5 rounded-lg border border-[var(--success)] bg-[var(--content)] text-[var(--success)] font-bold">#Sha(389a1/ℚ) = 1</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: TRAPS & OPEN FRONTIERS -->
+    <section id="tab-traps" class="tab-panel hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 min-w-0">
+          <h2 class="text-base font-bold">أفخاخ المعايرة الأربعة التي فُحِصت في <span class="font-mono">Battery 1</span></h2>
+          <div class="space-y-2.5 text-xs">
+            <div class="p-3 rounded-lg border border-[var(--card-border)] bg-[var(--content)]">
+              <div class="font-bold text-[var(--error)]">1. نموذج غير أصغري (<span class="font-mono">u² , u¹²</span>)</div>
+              <p class="text-[var(--muted-foreground)] mt-1">تكبير نموذج <span class="font-mono">11a1</span> بعامل <span class="font-mono">u=5</span> يضرب المميّز بـ <span class="font-mono">244,140,625 = 5¹²</span> ويُقسّم <span class="font-mono">Ω_E</span> على <span class="font-mono">5</span>! تفرض <span class="font-mono">StrongBSD.lean</span> وجود <span class="font-mono">IsGloballyMinimal</span>.</p>
+            </div>
+            <div class="p-3 rounded-lg border border-[var(--card-border)] bg-[var(--content)]">
+              <div class="font-bold text-[var(--error)]">2. عامل سيلفرمان <span class="font-mono">2^r</span> في الارتفاع القانوني</div>
+              <p class="text-[var(--muted-foreground)] mt-1">الخلط بين ارتفاع <span class="font-mono">[0]</span> و<span class="font-mono">2[0]</span> يضاعف المنظّم بـ <span class="font-mono">4×</span> في <span class="font-mono">389a1</span>، و<span class="font-mono">8×</span> في <span class="font-mono">5077a1</span>، و<span class="font-mono">16×</span> في <span class="font-mono">234446a1</span>! نص <span class="font-mono">StrongBSD.lean</span> يحدد <span class="font-mono">2[0]</span> بدقة.</p>
+            </div>
+            <div class="p-3 rounded-lg border border-[var(--card-border)] bg-[var(--content)]">
+              <div class="font-bold text-[var(--error)]">3. نسيان المركّبة الحقيقية الثانية (<span class="font-mono">nc = 2</span>)</div>
+              <p class="text-[var(--muted-foreground)] mt-1">عند <span class="font-mono">Δ &gt; 0</span> للمنحنى مركّبتان حقيقيتان (<span class="font-mono">15a1, 32a2, 389a1, 446d1, 5077a1</span>)؛ إهمال الثانية يقلب النسبة إلى <span class="font-mono">2.0</span> بدل <span class="font-mono">1.0</span>.</p>
+            </div>
+            <div class="p-3 rounded-lg border border-[var(--card-border)] bg-[var(--content)]">
+              <div class="font-bold text-[var(--error)]">4. الالتواء <span class="font-mono">|E_tors|</span> بدل <span class="font-mono">|E_tors|²</span></div>
+              <p class="text-[var(--muted-foreground)] mt-1">على <span class="font-mono">15a1</span> (<span class="font-mono">tor = 8</span>) الخطأ هو <span class="font-mono">0.125 = 1/8</span> تمامًا.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 min-w-0">
+          <h2 class="text-base font-bold">ما أُغلِق مقابل ما لا يزال مفتوحًا (`2027-01-02`)</h2>
+          <div class="space-y-2 text-xs" id="frontier-list"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const PAPERS = [
+      { id: 'artin', label: 'artin_interp', lines: 2840, x: 30, y: 20, w: 150, h: 48, group: 1,
+        title: 'استيفاء أرتين الإيجابي (artin_interp.tex)',
+        role: 'بناء دوال اختبار ملساء موجبة بضبط مصفوفات فورييه عند أصفار أرتين حتى رتبة m−1.',
+        opacity: 'منخفضة نسبيًا (6 أقسام، 2,840 سطرًا).',
+        lean: 'يدعم sac_I مباشرةً.' },
+      { id: 'ell_rh', label: 'ell_rh', lines: 47907, x: 295, y: 20, w: 170, h: 48, group: 1,
+        title: 'فرضية ريمان الإهليلجية (ell_rh.tex)',
+        role: 'يثبت RH لمنحنيات E/ℚ (وقوى Sym^m E على الورق فقط).',
+        opacity: 'مرتفعة: ميزة Sym^m (m≥2) مستبعدة صراحةً من صَورَنة Lean 386.md!',
+        lean: 'OpenAIBSDCoreDistillation.lean (بصمة التداخل).' },
+      { id: 'sha_fin', label: 'sha_fin', lines: 51043, x: 525, y: 20, w: 170, h: 48, group: 1,
+        title: 'تناهي زمرة Sha (sha_fin.tex)',
+        role: 'يثبت تناهي Sha(A/K) لكل صنف أبيلي + حزم الاستيفاء المتزامن (§§17–18).',
+        opacity: 'متوسطة–مرتفعة (30 قسمًا، أساس أساسي لـ Weak BSD وSAC II).',
+        lean: 'ShaAV.lean / ShaFiniteness.lean في OpenAI.' },
+      { id: 'sac_I', label: 'sac_I', lines: 37905, x: 110, y: 128, w: 165, h: 50, group: 2,
+        title: 'SAC I: ريمان–روخ التركيبية (sac_I.tex)',
+        role: 'يبني فضاءات المقاطع التركيبية ويثبت χ = det(العرض | طاقة الأزواج).',
+        opacity: 'عالية جدًا (57 قسمًا ومفردات جديدة خاصة).',
+        lean: 'يُختَصر بشريًا بواجهة أراكيلوف قياسية.' },
+      { id: 'weak', label: 'weak_bsd_Q', lines: 62370, x: 295, y: 124, w: 170, h: 54, group: 1,
+        title: 'الرتبة الضعيفة (weak_bsd_Q.tex)',
+        role: 'أضخم مخطوطة! تثبت r_alg = r_an فوق ℚ بميزانية الأعلام والطور الكواترنيوني SU(2) واختبار القطر u^ℓ.',
+        opacity: 'عالية (62,370 سطرًا، 51 قسمًا).',
+        lean: 'OpenAIBSDCoreDistillation.lean (الركائز 1–3 كاملة!).' },
+      { id: 'sac_II', label: 'sac_II', lines: 45983, x: 200, y: 218, w: 165, h: 50, group: 2,
+        title: 'SAC II: المقارنة مع غالوا (sac_II.tex)',
+        role: 'مقارنة الكومر/غالوا وبناء خطوط الحجم النووية (Def 58.8).',
+        opacity: 'عالية جدًا (74 قسمًا).',
+        lean: 'القلب التقني لحساب المحدّدات المحلية.' },
+      { id: 'sac_III', label: 'sac_III', lines: 54150, x: 420, y: 218, w: 170, h: 50, group: 2,
+        title: 'SAC III: نسب الأحجام (sac_III.tex)',
+        role: 'إقران مع طور بلوخ 𝔾_m^r لاستخلاص Ω_E وReg_E معًا داخل محدّد واحد.',
+        opacity: 'عالية جدًا (93 قسمًا، §87.1 لتوحيد الاختيارات S₀).',
+        lean: 'نواة الارتباط بـ Strong BSD.' },
+      { id: 'strong', label: 'strong_bsd_Q', lines: 16442, x: 100, y: 296, w: 165, h: 52, group: 3,
+        title: 'Strong BSD فوق ℚ (strong_bsd_Q.tex)',
+        role: 'حيلة U(s)، المعايرة 32a2→T₀→T₁→E، عبور فخ sin(πz)، مثال 389a1 الكامل (§§20,22)، وCor. 21.4.',
+        opacity: 'الأفضل قابلية للقراءة! لكن Thm 1.4 (§§3–15) تلتهم 44% منه.',
+        lean: 'OpenAIStrongBSD389Knockout.lean (22/22 مبرهنة!).' },
+      { id: 'sac_IV', label: 'sac_IV', lines: 27104, x: 320, y: 296, w: 165, h: 52, group: 2,
+        title: 'SAC IV: الأصناف الأبيلية (sac_IV.tex)',
+        role: 'يمدّد |L*(A/K,1)| = B(A/K) لكل صنف أبيلي عبر صيغة الجداء على إحداثيات لي.',
+        opacity: 'عالية (52 قسمًا).',
+        lean: 'Lie-volume loop في OpenAIStrongBSD389Knockout.lean.' },
+      { id: 'nf', label: 'nf_bsd', lines: 8790, x: 545, y: 296, w: 155, h: 52, group: 3,
+        title: 'حقول الأعداد (nf_bsd.tex)',
+        role: 'تثبيت الإشارة الموجبة (+) بلا معادلة دالية عبر تنصيف تباين آثار فروبينيوس (1 → 1/2).',
+        opacity: 'متوسطة (12 قسمًا واضحة نسبيًا).',
+        lean: 'nf_bsd_variance_halving_identity.' },
+      { id: 'equiv', label: 'equiv_bsd', lines: 18051, x: 590, y: 222, w: 145, h: 50, group: 3,
+        title: 'التكافؤ وكاتو (equiv_bsd.tex)',
+        role: 'رتبة أرتين الملتوية، Kato MC (p≠2)، وPrescribedSha.',
+        opacity: 'متفاوتة: المعامل الرائد الملتوي ومطابقة كاتو الأصلية خارج Lean 387.md!',
+        lean: 'مرتبط بمختبرنا p-adic BSD.' },
+    ];
+
+    const GROUP_COLOR = { 1: 'var(--chart-1)', 2: 'var(--chart-2)', 3: 'var(--chart-3)' };
+    let selectedPaper = 'strong';
+
+    function renderDAG() {
+      const g = document.getElementById('dag-nodes');
+      g.innerHTML = PAPERS.map(p => {
+        const active = p.id === selectedPaper;
+        return `
+          <g class="cursor-pointer" onclick="selectPaper('${p.id}')">
+            <rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="10"
+              fill="${active ? GROUP_COLOR[p.group] : 'var(--content)'}"
+              stroke="${GROUP_COLOR[p.group]}" stroke-width="${active ? '2.5' : '1.5'}" />
+            <text x="${p.x + p.w/2}" y="${p.y + p.h/2 - 4}" text-anchor="middle" font-size="12" font-weight="700"
+              fill="${active ? 'var(--primary-foreground)' : 'var(--foreground)'}">${p.label}</text>
+            <text x="${p.x + p.w/2}" y="${p.y + p.h/2 + 13}" text-anchor="middle" font-size="12"
+              fill="${active ? 'var(--primary-foreground)' : 'var(--muted-foreground)'}">${p.lines.toLocaleString()} سطر</text>
+          </g>`;
+      }).join('');
+
+      const p = PAPERS.find(x => x.id === selectedPaper);
+      document.getElementById('dag-detail').innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <span class="px-2 py-0.5 rounded-full text-xs font-mono border border-[var(--border)] bg-[var(--content)]">${p.lines.toLocaleString()} سطر</span>
+          <span class="text-xs text-[var(--muted-foreground)]">${p.group === 1 ? 'Family 386' : p.group === 2 ? 'SAC I–IV' : 'Family 387'}</span>
+        </div>
+        <h3 class="text-base font-bold leading-snug">${p.title}</h3>
+        <div class="space-y-2.5 text-xs leading-relaxed">
+          <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)]">
+            <div class="font-bold mb-0.5">الدور الجوهري</div>
+            <div class="text-[var(--muted-foreground)]">${p.role}</div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)]">
+            <div class="font-bold mb-0.5 text-[var(--warning)]">تقييم العتامة ونطاق Lean</div>
+            <div class="text-[var(--muted-foreground)]">${p.opacity}</div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)]">
+            <div class="font-bold mb-0.5 text-[var(--success)]">التقاطع مع مستودعنا</div>
+            <div class="font-mono text-[var(--muted-foreground)]">${p.lean}</div>
+          </div>
+        </div>
+      `;
+    }
+    window.selectPaper = (id) => { selectedPaper = id; renderDAG(); };
+
+    function renderLineBars() {
+      const sorted = [...PAPERS].sort((a, b) => b.lines - a.lines);
+      const maxL = sorted[0].lines;
+      document.getElementById('line-bars').innerHTML = sorted.map(p => `
+        <button onclick="selectPaper('${p.id}')" class="w-full flex items-center gap-3 text-xs cursor-pointer hover:opacity-85">
+          <span class="w-28 text-right font-mono shrink-0">${p.label}</span>
+          <div class="flex-1 h-4 rounded bg-[var(--content)] overflow-hidden border border-[var(--card-border)]">
+            <div class="h-full rounded" style="width:${(p.lines/maxL*100).toFixed(1)}%; background:${GROUP_COLOR[p.group]}"></div>
+          </div>
+          <span class="w-16 text-left font-mono tabular-nums text-[var(--muted-foreground)] shrink-0">${p.lines.toLocaleString()}</span>
+        </button>
+      `).join('');
+    }
+
+    const TRIPLES = [
+      { id: '389A', label: '389a1 (Pair A)', r: 2, d0: -8, d1: -4, Q: '1/4', shaInfo: 'E(1), T₀(1), T₁(1)',
+        u1: '0.074325405759842600', diff: '1.18e-38', feErr: '5.88e-38',
+        euler: [['2','2/5',0.4],['3','1/9',0.111],['5','3',3.0],['7','3/13',0.231],['11','1/4',0.25]],
+        sVals: [[1,0.0743],[2,0.2651],[3,0.5886],[4,0.8035],[5,0.9102],[6,0.9589]],
+        note: 'الزوج المرجعي داخل ورقة OpenAI (`§20`). فرق زوجَي 389a1 (A مقابل B) هو 1.469e-38!' },
+      { id: '389B', label: '389a1 (Pair B)', r: 2, d0: -3, d1: -7, Q: '9/2401', shaInfo: 'E(1), T₀(1, c=2), T₁(1)',
+        u1: '0.176717733637181262', diff: '0.00e-38', feErr: '1.97e-37',
+        euler: [['2','5',5.0],['3','2/9',0.222],['5','1/3',0.333],['7','49/169',0.290],['11','2',2.0]],
+        sVals: [[1,0.1767],[2,0.9189],[3,1.2211],[4,1.1757],[5,1.1027],[6,1.0553]],
+        note: 'زوج بديل مستقل تمامًا على 389a1 يؤكد استقلال المعامل الرائد المستخلص عن اختيار الالتفافين (T₀, T₁).' },
+      { id: '433', label: '433a1 (#Sha₀=4)', r: 2, d0: -7, d1: -3, Q: '49/81', shaInfo: 'E(1), T₀(#Sha=4), T₁(c=2)',
+        u1: '0.140622610075100795', diff: '1.18e-38', feErr: '4.70e-38',
+        euler: [['2','1/4',0.25],['3','3/4',0.75],['5','1/5',0.2],['7','11/7',1.571],['11','1/4',0.25]],
+        sVals: [[1,0.1406],[2,0.3071],[3,0.5773],[4,0.7704],[5,0.8805],[6,0.9390]],
+        note: 'اختبار حرج يتضمن زمرة شافاريفيتش غير تافهة #Sha(T₀) = 4! التطابق قائم بدقة 1.18e-38.' },
+      { id: '446', label: '446d1 (2|N, tam=4)', r: 2, d0: -3, d1: -19, Q: '9/130321', shaInfo: 'E(c=2), T₀(c=2), T₁(c=4)',
+        u1: '0.024599936363402665', diff: '2.35e-38', feErr: '8.23e-38',
+        euler: [['2','1/3',0.333],['3','1/21',0.048],['5','5',5.0],['7','1',1.0],['11','17/7',2.429]],
+        sVals: [[1,0.0246],[2,0.2843],[3,0.5913],[4,0.7994],[5,0.9075],[6,0.9578]],
+        note: 'موصل زوجي (2|N) مع أعداد تاماغاوا عالية (c=2,2,4) واختلاف شاسع في Q_U = 9/130321.' },
+      { id: '5077', label: '5077a1 (r=3, #Sha₀=4)', r: 3, d0: -3, d1: -8, Q: '81/262144', shaInfo: 'E(r=3), T₀(#Sha=4), T₁(1)',
+        u1: '0.187898749071810837', diff: '1.18e-38', feErr: '4.41e-37',
+        euler: [['2','8/5',1.6],['3','49/9',5.444],['5','1/5',0.2],['7','1/27',0.037],['11','9',9.0]],
+        sVals: [[1,0.1879],[2,1.4100],[3,1.4028],[4,1.1928],[5,1.0868],[6,1.0395]],
+        note: 'منحنى الرتبة الثالثة الأصغري! لاحظ أن U(s) يصعد فوق 1 عند s=2..6 ثم يهبط إلى 0.1879 عند s=1.' },
+    ];
+    let activeTriple = '389A';
+
+    function renderTriple() {
+      const t = TRIPLES.find(x => x.id === activeTriple);
+      document.getElementById('triple-buttons').innerHTML = TRIPLES.map(x => `
+        <button onclick="setTriple('${x.id}')" class="px-2.5 py-1.5 rounded-lg text-xs border cursor-pointer font-semibold transition"
+          style="${x.id === activeTriple ? 'background:var(--primary);color:var(--primary-foreground);border-color:var(--primary)' : 'background:var(--content);color:var(--foreground);border-color:var(--border)'}">
+          ${x.label}
+        </button>`).join('');
+
+      document.getElementById('triple-kpis').innerHTML = [
+        ['الرتبة / الالتفافان', `r=${t.r} · d₀=${t.d0}, d₁=${t.d1}`, 'text-[var(--foreground)]'],
+        ['نسبة الموصلات Q_U', t.Q, 'text-[var(--primary)]'],
+        ['U_an(1) = U_ar(1)', `${t.u1.slice(0,12)}…`, 'text-[var(--success)]'],
+        ['الخطأ الأقصى (38 خانة)', `Δ=${t.diff} · FE=${t.feErr}`, 'text-[var(--success)]'],
+      ].map(([k, v, cls]) => `
+        <div class="rounded-lg border border-[var(--card-border)] bg-[var(--content)] p-3">
+          <div class="text-xs text-[var(--muted-foreground)]">${k}</div>
+          <div class="text-sm font-mono font-bold mt-1 ${cls}">${v}</div>
+        </div>`).join('');
+
+      // Euler ratio SVG bar chart
+      const maxE = Math.max(...t.euler.map(e => e[2]), 1.2);
+      const bars = t.euler.map(([p, frac, val], idx) => {
+        const bh = Math.max(6, (val / maxE) * 110);
+        const bx = 42 + idx * 72;
+        const by = 135 - bh;
+        const col = Math.abs(val - 1) < 0.01 ? 'var(--success)' : (val > 1 ? 'var(--chart-2)' : 'var(--chart-4)');
+        return `
+          <rect x="${bx}" y="${by}" width="42" height="${bh}" rx="4" fill="${col}" />
+          <text x="${bx+21}" y="${by-6}" text-anchor="middle" font-size="12" font-family="monospace" fill="var(--foreground)">${frac}</text>
+          <text x="${bx+21}" y="156" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">p=${p}</text>`;
+      }).join('');
+      const y1 = 135 - (1 / maxE) * 110;
+      document.getElementById('euler-chart').innerHTML = `
+        <svg viewBox="0 0 410 170" class="w-full min-w-[300px] h-auto">
+          <line x1="25" y1="${y1}" x2="395" y2="${y1}" stroke="var(--warning)" stroke-dasharray="4,4" stroke-width="1.2" />
+          <text x="12" y="${y1+4}" font-size="12" fill="var(--warning)">1</text>
+          <line x1="25" y1="135" x2="395" y2="135" stroke="var(--border)" stroke-width="1.2" />
+          ${bars}
+        </svg>`;
+
+      // U(s) curve s=1..6
+      const maxS = Math.max(...t.sVals.map(d => d[1]), 1.1);
+      const pts = t.sVals.map(([s, v], idx) => {
+        const px = 44 + idx * 64;
+        const py = 135 - (v / maxS) * 112;
+        return [px, py, s, v];
+      });
+      const poly = pts.map(p => `${p[0]},${p[1]}`).join(' ');
+      const y1s = 135 - (1 / maxS) * 112;
+      document.getElementById('s-chart').innerHTML = `
+        <svg viewBox="0 0 410 170" class="w-full min-w-[300px] h-auto">
+          <line x1="25" y1="${y1s}" x2="395" y2="${y1s}" stroke="var(--muted-foreground)" stroke-dasharray="4,4" stroke-width="1" />
+          <text x="12" y="${y1s+4}" font-size="12" fill="var(--muted-foreground)">1</text>
+          <line x1="25" y1="135" x2="395" y2="135" stroke="var(--border)" stroke-width="1.2" />
+          <polyline fill="none" stroke="var(--chart-1)" stroke-width="2.5" points="${poly}" />
+          ${pts.map(([px, py, s, v]) => `
+            <circle cx="${px}" cy="${py}" r="${s===1 ? 6 : 4.5}" fill="${s===1 ? 'var(--success)' : 'var(--chart-1)'}" stroke="var(--card)" stroke-width="1.5" />
+            <text x="${px}" y="${py-9}" text-anchor="middle" font-size="12" font-family="monospace" fill="var(--foreground)">${v.toFixed(2)}</text>
+            <text x="${px}" y="156" text-anchor="middle" font-size="12" fill="var(--muted-foreground)">s=${s}</text>`).join('')}
+        </svg>`;
+
+      document.getElementById('triple-notes').innerHTML =
+        `<strong>البيانات الحسابية:</strong> <span class="font-mono">${t.shaInfo}</span> — ${t.note}`;
+    }
+    window.setTriple = (id) => { activeTriple = id; renderTriple(); };
+
+    // Knockout sliders
+    function updateGram() {
+      const h = parseInt(document.getElementById('sl-h').value, 10);
+      const k = parseInt(document.getElementById('sl-k').value, 10);
+      const l = parseInt(document.getElementById('sl-l').value, 10);
+      document.getElementById('val-h').textContent = (h / 1000).toFixed(3);
+      document.getElementById('val-k').textContent = (k / 1000).toFixed(3);
+      document.getElementById('val-l').textContent = (l / 1000).toFixed(3);
+      const gram4 = 4 * h * k - (h + k - l) * (h + k - l);
+      const reg = gram4 / 4000000;
+      const shaBound = 389 / (4 * Math.PI * Math.PI * Math.E * 4.4 * reg);
+      document.getElementById('gram-kpis').innerHTML = `
+        <div class="rounded-lg border border-[var(--card-border)] bg-[var(--content)] p-2.5">
+          <div class="text-xs text-[var(--muted-foreground)]">gram4 المقيَّس</div>
+          <div class="text-sm font-mono font-bold mt-0.5">${gram4.toLocaleString()}</div>
+        </div>
+        <div class="rounded-lg border border-[var(--card-border)] bg-[var(--content)] p-2.5">
+          <div class="text-xs text-[var(--muted-foreground)]">Reg_E ≥</div>
+          <div class="text-sm font-mono font-bold text-[var(--success)] mt-0.5">${reg.toFixed(6)}</div>
+        </div>
+        <div class="rounded-lg border border-[var(--card-border)] bg-[var(--content)] p-2.5">
+          <div class="text-xs text-[var(--muted-foreground)]">سقف #Sha &lt;</div>
+          <div class="text-sm font-mono font-bold text-[var(--primary)] mt-0.5">${shaBound.toFixed(3)} &lt; 9</div>
+        </div>`;
+      document.getElementById('chip-reg').textContent = `Reg_E ≥ ${reg.toFixed(3)}`;
+      document.getElementById('chip-sha').textContent = `#Sha < ${shaBound.toFixed(3)} < 9`;
+    }
+    ['sl-h','sl-k','sl-l'].forEach(id => document.getElementById(id).addEventListener('input', updateGram));
+    document.getElementById('btn-corner').addEventListener('click', () => {
+      document.getElementById('sl-h').value = 324;
+      document.getElementById('sl-k').value = 468;
+      document.getElementById('sl-l').value = 677;
+      updateGram();
+    });
+    document.getElementById('btn-actual').addEventListener('click', () => {
+      document.getElementById('sl-h').value = 327;
+      document.getElementById('sl-k').value = 477;
+      document.getElementById('sl-l').value = 687;
+      updateGram();
+    });
+
+    function renderFrontier() {
+      const items = [
+        ['Strong BSD فوق ℚ وK (Family 387)', 'مُتحقَّق آليًا 100% (MIT 88/88، Waterloo 18,108/18,108)', 'var(--success)'],
+        ['التحكيم البشري لـ 2,478+ صفحة', 'مفتوح — ضغط البرهان لـ 150–250 صفحة لا يزال مطلوبًا', 'var(--warning)'],
+        ['BSD الـ p-آدية للرتب r ≥ 2 والأصفار الشاذة', 'مفتوحة! مختبرنا يقدّم شهادات 24546a1@5, 709a1@7, 19047851a1@5', 'var(--error)'],
+        ['المعامل الرائد الملتوي لتمثيلات أرتين (eTNC)', 'مفتوح — Lean غطّى الرتبة فقط في EquivariantBSDRank.lean', 'var(--error)'],
+        ['فرضية ريمان للقوى Sym^m E (m ≥ 2) وTate > 2', 'خارج نطاق صَورَنة Lean الرسمية (`386.md`)', 'var(--warning)'],
+        ['Family 389 (The arithmetic tensor curve)', 'نُشرت 2026-12-31 وغير متحقَّق منها خارجيًا بعد', 'var(--warning)'],
+      ];
+      document.getElementById('frontier-list').innerHTML = items.map(([t, s, c]) => `
+        <div class="p-3 rounded-lg border border-[var(--card-border)] bg-[var(--content)] flex items-start gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full mt-1 shrink-0" style="background:${c}"></span>
+          <div>
+            <div class="font-bold">${t}</div>
+            <div class="text-[var(--muted-foreground)] mt-0.5">${s}</div>
+          </div>
+        </div>`).join('');
+    }
+
+    // Tabs
+    function setTab(name) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`tab-${name}`).classList.remove('hidden');
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        const active = b.dataset.tab === name;
+        b.style.background = active ? 'var(--primary)' : 'var(--content)';
+        b.style.color = active ? 'var(--primary-foreground)' : 'var(--foreground)';
+        b.style.borderColor = active ? 'var(--primary)' : 'var(--border)';
+      });
+    }
+    document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
+
+    renderDAG();
+    renderLineBars();
+    renderTriple();
+    updateGram();
+    renderFrontier();
+    setTab('dag');
+  </script>
+</body>
+</html>

@@ -21,6 +21,7 @@ import BSDRank2.AG1AnomalousE2KernelTheorem
 import BSDRank2.AG1AnomalousHKDepthTheorem
 import BSDRank2.AG1FormalAnomalousPoleProof
 import BSDRank2.OpenAIBSDCoreDistillation
+import BSDRank2.OpenAIStrongBSD389Knockout
 import BSDRank2.Rank3Generalization
 import BSDRank2.Rank4Generalization
 import BSDRank2.ExplicitReciprocityBridge
@@ -469,3 +470,27 @@ import BSDCert.TwoIsogenyDescentAndMasterWave85
 #print axioms BSDCertMasterDescentWave85.descent_rank_exact_of_sha_trivial
 #print axioms BSDCertMasterDescentWave85.descent_flagship_witnesses
 #print axioms BSDCertMasterDescentWave85.bsd_atlas_master_synthesis
+
+-- Pure-Core Distillation of OpenAI Family 387 (strong_bsd_Q.tex §§1, 20, 22 & nf_bsd.tex §1):
+#print axioms OpenAIStrongBSD389Knockout.int_sq_nonneg
+#print axioms OpenAIStrongBSD389Knockout.int_pow4_eq
+#print axioms OpenAIStrongBSD389Knockout.three_curve_dimension_and_rank_balance
+#print axioms OpenAIStrongBSD389Knockout.rank1_calibration_quartet_balance
+#print axioms OpenAIStrongBSD389Knockout.single_twist_variant_balance
+#print axioms OpenAIStrongBSD389Knockout.leading_coeff_determined_by_quotient
+#print axioms OpenAIStrongBSD389Knockout.lie_volume_det_minus_one_eighth_balance
+#print axioms OpenAIStrongBSD389Knockout.curve_389a1_p3_counts_and_local_ratio
+#print axioms OpenAIStrongBSD389Knockout.dupNum_exact_sos_identity
+#print axioms OpenAIStrongBSD389Knockout.dupNum_lower_bound
+#print axioms OpenAIStrongBSD389Knockout.curve_389a1_duplication_4T_exact
+#print axioms OpenAIStrongBSD389Knockout.saturation_box_only_six_points
+#print axioms OpenAIStrongBSD389Knockout.gram4_diff_h
+#print axioms OpenAIStrongBSD389Knockout.gram4_diff_l
+#print axioms OpenAIStrongBSD389Knockout.gram4_symm_hk
+#print axioms OpenAIStrongBSD389Knockout.gram4_min_at_lower_corner
+#print axioms OpenAIStrongBSD389Knockout.curve_389a1_regulator_box_gt_147_thousandths
+#print axioms OpenAIStrongBSD389Knockout.sha_389a1_rational_upper_bound_lt_9
+#print axioms OpenAIStrongBSD389Knockout.odd_square_lt_9_eq_1
+#print axioms OpenAIStrongBSD389Knockout.curve_389a1_sha_knockout_eq_1
+#print axioms OpenAIStrongBSD389Knockout.nf_bsd_variance_halving_identity
+#print axioms OpenAIStrongBSD389Knockout.nf_bsd_self_vs_cross_variance_factor
