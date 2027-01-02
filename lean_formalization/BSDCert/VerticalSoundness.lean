@@ -17,7 +17,6 @@ Closes the three Red-Team vertical gaps identified at `main@4ebae26` (`CI #97`):
      `wave8_wave11_ap_provenance_verified`): verifies `ap`, `al1`, `al2` directly from
      the minimal Weierstrass equations modulo `q` guarded by `disc ≢ 0 (mod q)`,
      rejecting the singular counterexample `y² = x³ mod 5`.
-STATUS: UNCOMPILED (Layer-1 static-audited; awaiting CI)
 -/
 
 namespace BSDCertVertical

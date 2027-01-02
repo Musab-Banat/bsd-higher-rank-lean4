@@ -1,3 +1,5 @@
+import BSDRank2.TwoIsogenyDescent16Curves
+
 /-!
 # Exact 2-Isogeny Descent Local Obstructions over Z/16Z (4 Rank-2 Non-CM Curves)
 Pure Lean 4.36.0 (zero Mathlib imports, zero `sorryAx`, zero `native_decide`).
@@ -10,22 +12,9 @@ no primitive solution (not both z, t even) modulo 16.
 
 namespace TwoIsogenyDescent4
 
-def mod16 (x : Int) : Nat := ((x % 16 + 16) % 16).toNat
-
 /-- Returns true iff w^2 = d*z^4 + a*z^2*t^2 + c*t^4 has NO primitive solution mod 16. -/
 def obstructedMod16 (d a c : Int) : Bool :=
-  let dm := mod16 d
-  let am := mod16 a
-  let cm := mod16 c
-  let zs := List.range 16
-  zs.all fun z =>
-    zs.all fun t =>
-      if z % 2 == 0 && t % 2 == 0 then true
-      else
-        let z2 := (z * z) % 16
-        let t2 := (t * t) % 16
-        let rhs := (dm * z2 * z2 + am * z2 * t2 + cm * t2 * t2) % 16
-        zs.all fun w => (w * w) % 16 != rhs
+  TwoIsogenyDescent16.obstructedLocal d a c 16 2
 
 structure HomSpace where
   curve : String

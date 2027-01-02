@@ -32,44 +32,13 @@ cpp: $(CPP_SRCS) $(CPP_SCALAR)
 $(BIN_DIR):
 	@mkdir -p $(BIN_DIR)
 
-$(BIN_DIR)/ordinary_50k: src/cpp/ordinary_50k.cpp | $(BIN_DIR)
-	$(CXX) $(CXXFLAGS_AVX2) $< -o $@
+$(BIN_DIR)/birch_mtt_general $(BIN_DIR)/birch_mtt_fft: CXXFLAGS_AVX2 += -std=c++17
 
-$(BIN_DIR)/supersing_all: src/cpp/supersing_all.cpp | $(BIN_DIR)
-	$(CXX) $(CXXFLAGS_AVX2) $< -o $@
-
-$(BIN_DIR)/ordinary_50k_scalar: src/cpp/ordinary_50k.cpp | $(BIN_DIR)
+$(BIN_DIR)/%_scalar: src/cpp/%.cpp | $(BIN_DIR)
 	$(CXX) $(CXXFLAGS_SCALAR) $< -o $@
 
-$(BIN_DIR)/supersing_all_scalar: src/cpp/supersing_all.cpp | $(BIN_DIR)
-	$(CXX) $(CXXFLAGS_SCALAR) $< -o $@
-
-$(BIN_DIR)/ps_16231: src/cpp/ps_16231.cpp | $(BIN_DIR)
+$(BIN_DIR)/%: src/cpp/%.cpp | $(BIN_DIR)
 	$(CXX) $(CXXFLAGS_AVX2) $< -o $@
-
-$(BIN_DIR)/ps_general: src/cpp/ps_general.cpp | $(BIN_DIR)
-	$(CXX) $(CXXFLAGS_AVX2) $< -o $@
-
-$(BIN_DIR)/harvey_e2_and_anomalous: src/cpp/harvey_e2_and_anomalous.cpp | $(BIN_DIR)
-	$(CXX) $(CXXFLAGS_AVX2) $< -o $@
-
-$(BIN_DIR)/hunt_sibling: src/cpp/hunt_sibling.cpp | $(BIN_DIR)
-	$(CXX) $(CXXFLAGS_AVX2) $< -o $@
-
-$(BIN_DIR)/atlas_supersing_ord: src/cpp/atlas_supersing_ord.cpp | $(BIN_DIR)
-	$(CXX) $(CXXFLAGS_AVX2) $< -o $@
-
-$(BIN_DIR)/multirank_reg_scan: src/cpp/multirank_reg_scan.cpp | $(BIN_DIR)
-	$(CXX) $(CXXFLAGS_AVX2) $< -o $@
-
-$(BIN_DIR)/ps_rank3: src/cpp/ps_rank3.cpp | $(BIN_DIR)
-	$(CXX) $(CXXFLAGS_AVX2) $< -o $@
-
-$(BIN_DIR)/birch_mtt_general: src/cpp/birch_mtt_general.cpp | $(BIN_DIR)
-	$(CXX) $(CXXFLAGS_AVX2) -std=c++17 $< -o $@
-
-$(BIN_DIR)/birch_mtt_fft: src/cpp/birch_mtt_fft.cpp | $(BIN_DIR)
-	$(CXX) $(CXXFLAGS_AVX2) -std=c++17 $< -o $@
 
 hygiene:
 	@python3 scripts/audit_static_hygiene.py
@@ -77,7 +46,7 @@ hygiene:
 	@python3 scripts/audit_axioms.py --selftest
 
 lean: hygiene
-	export PATH="$$HOME/.elan/bin:$$PATH" && lake -d lean_formalization build BSDRank2 BSD2 BSDCert.Audit Audit OpenConjecture bsdrank2
+	export PATH="$$HOME/.elan/bin:$$PATH" && lake -d lean_formalization build BSDRank2 BSD2 Audit OpenConjecture BSDCert bsdrank2
 
 papers:
 	cd paper && for doc in bsd_higher_rank_pinch math_comp_noncm_bsd cpp_lean4_bsd_kernel; do \

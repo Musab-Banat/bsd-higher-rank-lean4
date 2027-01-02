@@ -165,10 +165,15 @@ def run_audit(root: Path) -> tuple[list[str], str]:
         for m in imp_ms:
             import_graph[mod].append(m.group(1))
         if rel not in EXEMPT_FROM_BANNED:
+            if re.search(r"STATUS:\s*UNCOMPILED", txt):
+                errors.append(f"{rel}: stale STATUS: UNCOMPILED docstring marker")
             try:
                 stripped = strip_lean_comments(txt)
             except ValueError:
                 continue
+            m_dep = re.search(r"\b(if_pos|if_neg)\b", stripped)
+            if m_dep:
+                errors.append(f"{rel}: deprecated Lean 4.37 lemma `{m_dep.group(1)}` (use `simp [...]` or `ite_eq_left/right`)")
             ns_stack: list[str] = []
             for line in stripped.splitlines():
                 s = line.strip()
@@ -449,7 +454,27 @@ def run_selftest() -> int:
         assert any("unauthorized custom axiom" in e for e in errs), f"Selftest 9 failed: {errs}"
         passed += 1
 
-    print(f"  [OK] audit_static_hygiene.py --selftest: {passed}/9 positive & negative guards passed")
+    # 10. Stale STATUS: UNCOMPILED docstring marker in non-exempt .lean file rejected
+    with tempfile.TemporaryDirectory() as td:
+        r = Path(td)
+        _make_mini_repo(r)
+        p = r / "lean_formalization/BSDCert/CoreMod.lean"
+        p.write_text("/-! STATUS: UNCOMPILED -/\n" + p.read_text(encoding="utf-8"), encoding="utf-8")
+        errs, _ = run_audit(r)
+        assert any("stale STATUS: UNCOMPILED" in e for e in errs), f"Selftest 10 failed: {errs}"
+        passed += 1
+
+    # 11. Deprecated `if_pos` / `if_neg` lemma in Lean code rejected
+    with tempfile.TemporaryDirectory() as td:
+        r = Path(td)
+        _make_mini_repo(r)
+        p = r / "lean_formalization/BSDCert/CoreMod.lean"
+        p.write_text(p.read_text(encoding="utf-8") + "theorem bad_dep (h : True) : (if True then 1 else 0) = 1 := by rw [if_pos h]\n", encoding="utf-8")
+        errs, _ = run_audit(r)
+        assert any("deprecated Lean 4.37 lemma" in e for e in errs), f"Selftest 11 failed: {errs}"
+        passed += 1
+
+    print(f"  [OK] audit_static_hygiene.py --selftest: {passed}/11 positive & negative guards passed")
     return 0
 
 

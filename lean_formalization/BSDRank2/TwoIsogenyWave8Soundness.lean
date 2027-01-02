@@ -9,7 +9,6 @@ Imports placed strictly before the module docstring per Lean 4.36.0 Layer-1 gate
 Closes the final hypothesis gap by kernel-verifying `s.m = 0 ∨ (0 < s.p ∧ s.p ∣ s.m)`
 for all 32 entries of `TwoIsogenyDescentWave8.allObstructions`, and composing it with
 `TwoIsogenySoundness.obstructedLocal_arch_sound` / `obstructedLocal_mod_sound`.
-STATUS: UNCOMPILED (Layer-1 static-audited; awaiting CI #74)
 -/
 
 namespace TwoIsogenyWave8Soundness

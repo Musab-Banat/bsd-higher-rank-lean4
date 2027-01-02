@@ -1,4 +1,5 @@
 import BSDRank2.TwoIsogenyDescentWave8_4Curves
+import BSDRank2.HeightPositivity
 
 /-!
 # Semantic Soundness of 2-Isogeny Local Obstruction Verifier (Pure Lean 4.36.0)
@@ -12,21 +13,11 @@ semantically rules out every primitive local solution `w² = d·z⁴ + a·z²·t
     the modular quartic congruence fails mod `s.m`.
   - Red-Team counterexample if `s.p ∣ s.m` is omitted: `m = 16, p = 3, z = t = 19`
     (`19 % 3 = 1 ≠ 0` yet `(19 % 16) % 3 = 3 % 3 = 0`).
-  - STATUS: UNCOMPILED (Layer-1 static-audited; awaiting Lean 4.36.0 CI #68)
 -/
 
 namespace TwoIsogenySoundness
 
 open TwoIsogenyDescentWave8
-
-/-- Every integer square is non-negative (pure Lean 4.36.0 kernel proof). -/
-private theorem int_sq_nonneg (x : Int) : 0 ≤ x * x := by
-  by_cases hx : 0 ≤ x
-  · exact Int.mul_nonneg hx hx
-  · have hnx : 0 ≤ -x := by omega
-    have h := Int.mul_nonneg hnx hnx
-    rw [Int.neg_mul_neg] at h
-    exact h
 
 /-- Every nonzero integer has a strictly positive square. -/
 private theorem int_sq_pos_of_ne_zero {x : Int} (hx : x ≠ 0) : 0 < x * x := by
@@ -60,11 +51,11 @@ theorem obstructedLocal_arch_sound (s : ObsSpec) (hm : s.m = 0)
   unfold obstructedLocal at hobs
   simp [hm] at hobs
   rcases hobs with ⟨⟨hd, hc⟩, ha⟩
-  have hw : 0 ≤ w * w := int_sq_nonneg w
-  have hz2 : 0 ≤ z * z := int_sq_nonneg z
-  have ht2 : 0 ≤ t * t := int_sq_nonneg t
-  have hz4 : 0 ≤ (z * z) * (z * z) := int_sq_nonneg (z * z)
-  have ht4 : 0 ≤ (t * t) * (t * t) := int_sq_nonneg (t * t)
+  have hw : 0 ≤ w * w := BSDRank2.int_sq_nonneg w
+  have hz2 : 0 ≤ z * z := BSDRank2.int_sq_nonneg z
+  have ht2 : 0 ≤ t * t := BSDRank2.int_sq_nonneg t
+  have hz4 : 0 ≤ (z * z) * (z * z) := BSDRank2.int_sq_nonneg (z * z)
+  have ht4 : 0 ≤ (t * t) * (t * t) := BSDRank2.int_sq_nonneg (t * t)
   have hmid : s.a * (z * z) * (t * t) ≤ 0 := by
     have h1 : s.a * (z * z) ≤ 0 := int_mul_nonpos_of_nonpos_of_nonneg ha hz2
     exact int_mul_nonpos_of_nonpos_of_nonneg h1 ht2

@@ -11,7 +11,6 @@ Certifies 4 new ordinary pairs (`356 -> 360` total certificates) on prime conduc
   - `997b1@19` (`sat` primes `13, 229`, `satDet = 16 mod 19`)
   - `997c1@17` (`sat` primes `29, 37`, `satDet = 16 mod 17`)
   - `997c1@19` (`sat` primes `103, 107`, `satDet = 14 mod 19`)
-STATUS: UNCOMPILED (Layer-1 static-audited; awaiting CI)
 -/
 
 namespace BSDCertWave16

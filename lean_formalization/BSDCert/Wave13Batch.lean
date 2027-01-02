@@ -15,7 +15,6 @@ prime frontier through `p = 37`, `p = 41`, and `p = 43` in PARI/GP 2.15.2:
   - `571b1@29` (`sat` primes `443, 557`, `satDet = 1 mod 29`)
   - `643a1@29` (`sat` primes `773, 1237`, `satDet = 28 mod 29`)
   - `707a1@23` (`sat` primes `157, 439`, `satDet = 20 mod 23`)
-STATUS: UNCOMPILED (Layer-1 static-audited; awaiting CI)
 -/
 
 namespace BSDCertWave13

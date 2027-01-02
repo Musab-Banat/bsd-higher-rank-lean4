@@ -12,7 +12,6 @@ Upgrades `BSDCert/Core.lean` to support:
   - Coprimality guards `N % l_i != 0` and `l_i != p`
   - Kernel-verified `anomalous_hasse_lt_sq` and `anomalous_euler_vp_le_one` (`v_p(p+1-ap) <= 1`)
   - Activates the 4 Wave-8 anomalous TamPole certificates (`1466b1@5`, `1594a1@5`, `1957a1@5`, `2757a1@5`)
-  - STATUS: UNCOMPILED (Layer-1 static-audited; awaiting Lean 4.36.0 CI #68)
 -/
 
 namespace BSDCertCoreV2

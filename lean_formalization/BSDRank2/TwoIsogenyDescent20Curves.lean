@@ -1,3 +1,5 @@
+import BSDRank2.TwoIsogenyDescentWave8_4Curves
+
 /-
   Pure Lean 4.36.0 (Zero Mathlib, Zero sorryAx, Zero native_decide)
   Unconditional 2-Isogeny Local-Obstruction Descent for 20 Minimal-Conductor
@@ -10,40 +12,7 @@
 
 namespace TwoIsogenyDescent20Curves
 
-structure ObsSpec where
-  curve : String
-  side  : String
-  d     : Int
-  a     : Int
-  c     : Int
-  m     : Nat
-  p     : Nat
-  deriving Repr
-
-def modNat (x : Int) (m : Nat) : Nat :=
-  (x % (m : Int)).toNat
-
-def obstructedLocal (s : ObsSpec) : Bool :=
-  if s.m == 0 then
-    s.d < 0 && s.c < 0 && s.a <= 0
-  else
-    let m := s.m
-    let p := s.p
-    let sqs : List Nat := (List.range m).map (fun w => (w * w) % m)
-    let dm := modNat s.d m
-    let am := modNat s.a m
-    let cm := modNat s.c m
-    (List.range m).all fun z =>
-      let z2 := (z * z) % m
-      let z4 := (z2 * z2) % m
-      (List.range m).all fun t =>
-        if z % p == 0 && t % p == 0 then
-          true
-        else
-          let t2 := (t * t) % m
-          let t4 := (t2 * t2) % m
-          let rhs := (dm * z4 + am * z2 * t2 + cm * t4) % m
-          !(sqs.contains rhs)
+open TwoIsogenyDescentWave8 (ObsSpec modNat obstructedLocal)
 
 def allObstructions : List ObsSpec := [
   { curve := "1088j1", side := "E'", d := -1, a := -20, c := -68, m := 16, p := 2 },

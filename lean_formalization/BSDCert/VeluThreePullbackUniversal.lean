@@ -26,7 +26,7 @@ def velu3QuotientModel (e : WeierstrassModel) (x3 y3 : Int) : WeierstrassModel :
   let vx := 2 * gx - e.a1 * gy
   let u := gy ^ 2
   let w := u + x3 * vx
-  let b2 := e.a1 * e.a1 + 4 * e.a2
+  let b2 := b2Of e
   { label := "velu3_universal"
     a1 := e.a1
     a2 := e.a2

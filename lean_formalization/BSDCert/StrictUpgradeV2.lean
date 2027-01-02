@@ -10,7 +10,6 @@ Imports placed strictly before the module docstring per Lean 4.36.0 Layer-1 gate
 Upgrades all 323 legacy certificates in `BSDCert.Batch01..20` to satisfy the three strict
 `BSDCertCoreV2` guards (odd-step `isPrimeNat`, Hasse bounds `ap² ≤ 4p` / `al_i² ≤ 4l_i`,
 and coprimality `N % p ≠ 0`, `N % l_i ≠ 0`, `l_i ≠ p`) without duplicating certificate data.
-STATUS: UNCOMPILED (Layer-1 static-audited; awaiting CI #74)
 -/
 
 namespace BSDCertStrictV2

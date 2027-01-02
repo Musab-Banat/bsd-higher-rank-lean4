@@ -1,3 +1,6 @@
+import BSDCert.Core
+import BSDCert.CoreV2
+
 /-!
 # Computable Tate's Algorithm for Primes `p ≥ 5` (Lean 4 v4.36.0)
 
@@ -7,6 +10,9 @@ IV*, III*, II*`) with 0 mismatches.
 -/
 
 namespace BSDNonCM.Tate
+
+open BSDCert (powMod modPos)
+open BSDCertCoreV2 (isPrimeNat)
 
 inductive KodairaType where
   | I0
@@ -27,18 +33,6 @@ structure LocalRedResult where
   c_p     : Nat
   deriving DecidableEq, Repr
 
-def isPrimeNat (p : Nat) : Bool :=
-  if p < 2 then false
-  else
-    let rec loop (d fuel : Nat) : Bool :=
-      match fuel with
-      | 0 => true
-      | f + 1 =>
-        if d * d > p then true
-        else if p % d == 0 then false
-        else loop (d + 1) f
-    loop 2 p
-
 def padicValOpt (p : Nat) (z : Int) : Option Nat :=
   if z == 0 then none
   else if p < 2 then some 0
@@ -51,21 +45,8 @@ def padicValOpt (p : Nat) (z : Int) : Option Nat :=
     let a := z.natAbs
     some (go a a 0)
 
-def powMod (a e m : Nat) : Nat :=
-  let rec go (base exp acc fuel : Nat) : Nat :=
-    match fuel with
-    | 0 => acc
-    | fuel' + 1 =>
-      if exp == 0 then acc
-      else
-        let acc'  := if exp % 2 == 1 then (acc * base) % m else acc
-        let base' := (base * base) % m
-        go base' (exp / 2) acc' fuel'
-  go (a % m) e 1 (e + 1)
-
 def isQuadraticResidue (a : Int) (p : Nat) : Bool :=
-  let m : Int := p
-  let r := ((a % m + m) % m).toNat
+  let r := modPos a p
   r != 0 && powMod r ((p - 1) / 2) p == 1
 
 private def polyTrim (a : Array Nat) (p : Nat) : Array Nat :=

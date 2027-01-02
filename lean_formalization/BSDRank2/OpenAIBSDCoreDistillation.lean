@@ -26,7 +26,7 @@ mechanisms** inside OpenAI's December 2026 BSD manuscripts:
      Frobenius tests can be injective under global budget `B` — i.e., `∃ i` fails
      injectivity (forcing a nontrivial kernel in characteristic `0`).
 
-2. **Family 387 (`Strong BSD`, Dec 25 — MIT Sutherland `full-bsd` partial: 70/88 checks passed as of 2026-12-27 17:27 UTC; `StrongBSD`/`FCStrongBSD`/`NumberFieldBSD` still running):**
+2. **Family 387 (`Strong BSD`, Dec 25 — MIT Sutherland `full-bsd`: 88/88 checks passed as of 2026-12-29 06:46 UTC incl. `NumberFieldBSD.lean`, with 2 author patches on 9 challenges; machine checking ≠ human peer review / Clay adjudication):**
    - **Three-Curve Quotient Order Cancellation:**
      For every `r : Nat`, `r + (r - 1)·0 = r·1` (zero orders cancel in
      `U(s) = L(E, s)·L(T₀, s)^{r-1} / L(T₁, s)^r`).
@@ -49,8 +49,8 @@ TCB & Semantic Classification (Wave 5 Simplification Audit):
   `sampling_trap_at_center` (elementary `Nat`/`Int` witnesses illustrating proof architecture).
 - **Kernel `𝔽₃` Point-Count Witness:** `curve_389a1_p3_local_ratio_is_9` (upgraded from a bare
   `(6*6) = 9*(2*2)` tautology to direct `countPointsF3` enumeration on `389a1`, `389a1_{-8}`, `389a1_{-4}`).
-- **Integration Note:** Standalone pure-Core file (0 imports); wire into `BSDCert/CoreAudit.lean`
-  (or `BSDRank2.lean`) upon merging `ag1/openai-bsd-core-distillation` into `main` so it is not orphaned.
+- **Integration Note:** Standalone pure-Core file (0 imports), wired into `BSDCert/CoreAudit.lean`
+  with 100% `#print axioms` coverage and CI-verified on `simplify/waves1-25-rebased-70a5819` (`CI #219`/`#220`).
 
 Honesty Gate: «لم أثبت المسألة» — These are standalone, human-readable distillations
 of the elementary algebraic/arithmetic cores of Families 386 & 387, not a reproduction

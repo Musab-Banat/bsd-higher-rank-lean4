@@ -12,7 +12,6 @@ Certifies 5 new ordinary pairs (`351 -> 356` total certificates) across `718b1`,
   - `817a1@23` (`sat` primes `37, 149`, `satDet = 2 mod 23`)
   - `916c1@17` (`sat` primes `83, 167`, `satDet = 2 mod 17`)
   - `944e1@17` (`sat` primes `43, 71`, `satDet = 2 mod 17`)
-STATUS: UNCOMPILED (Layer-1 static-audited; awaiting CI)
 -/
 
 namespace BSDCertWave15

@@ -6,7 +6,7 @@
 
 | Branch | Tip Commit | Date | Status & Contents | Recommended Action |
 | :--- | :--- | :--- | :--- | :--- |
-| `main` | `8304f19` *(incl. merges)* | 2027-01-01 | Canonical release line — **Wave 85 + Waves 1–25/26–38 simplification + hygiene** (`197` `.lean` files, `681/681` strict axioms, `335/335` manifest) | Canonical `main` |
+| `main` | `268493a` *(CI #221 green)* | 2027-01-01 | Canonical release line — **Wave 85 + Waves 1–38 simplification + hygiene** (`197` `.lean` files, `681/681` strict axioms, `337/337` manifest after Wave 41) | Canonical `main` |
 | `simplify/waves1-25-rebased-70a5819` | `51a6d22` | 2026-12-29 | Rebased simplification of Waves 1–25 + Waves 26–38 delta (`CI #220` green) | **Merged into `main`** |
 | `fix/bsd-hygiene-and-branch-audit` | `244e77e` | 2027-01-01 | Adds `BRANCH_AUDIT.md`, `pre_push_audit.py`, and README sync | **Merged into `main`** |
 
@@ -15,7 +15,7 @@
 | Branch | Tip Commit | Location | Contents | Recommended Action |
 | :--- | :--- | :--- | :--- | :--- |
 | `ag1/openai-bsd-core-distillation` | `d47c89d` | Remote + local | Standalone pure Lean `4.36.0` Core distillation of core mechanisms of OpenAI BSD Families 386 & 387 (`17/17` verified) | Keep intact (frozen research snapshot) |
-| `ag1/strong-bsd-family387-stress-test` | `14539d0` | **Local only (unpushed)** | 5-battery PARI/GP `2.15.4` stress-test of Family 387 (19 curves `r=0..4`, 5 `U(s)` triples, Gamma-free FE, `NumberFieldBSD`) + pure Lean `4.36.0` Core (`26/26` verified) | Push to origin when GitHub is connected; keep separate from `main` |
+| `ag1/strong-bsd-family387-stress-test` | `14539d0` | Remote + local | 5-battery PARI/GP `2.15.4` stress-test of Family 387 (19 curves `r=0..4`, 5 `U(s)` triples, Gamma-free FE, `NumberFieldBSD`) + pure Lean `4.36.0` Core (`26/29` axioms; cleaned to `29/29` in audit bundle) | Keep separate from `main` (apply audit cleanup when updating) |
 
 ## Historical Cumulative `ag1/*` Branches (Frozen Snapshots)
 

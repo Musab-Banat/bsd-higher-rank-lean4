@@ -12,7 +12,6 @@ across `563a1`, `571b1`, `643a1` and adding `655a1@23`, `664a1@19` in PARI/GP 2.
   - `643a1@31` (`sat` primes `89, 197`, `satDet = 3 mod 31`)
   - `655a1@23` (`sat` primes `37, 61`, `satDet = 8 mod 23`)
   - `664a1@19` (`sat` primes `127, 211`, `satDet = 13 mod 19`)
-STATUS: UNCOMPILED (Layer-1 static-audited; awaiting CI)
 -/
 
 namespace BSDCertWave14

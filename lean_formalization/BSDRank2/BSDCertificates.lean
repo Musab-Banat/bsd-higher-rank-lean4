@@ -1,3 +1,6 @@
+import BSDCert.Core
+import BSDCert.CoreV2
+
 /-!
 # Higher-Rank Non-CM BSD — 5-Gate Certified Dataset (Lean 4 v4.36.0)
 
@@ -17,32 +20,12 @@ Every certificate below passes all 5 publication gates:
 
 namespace BSDNonCM.Certificates
 
-/-- Non-negative residue `z mod p` in `{0, ..., p - 1}`. -/
-def isPrimeNat (p : Nat) : Bool :=
-  if p < 2 then false
-  else
-    let rec loop (d fuel : Nat) : Bool :=
-      match fuel with
-      | 0 => true
-      | f + 1 =>
-        if d * d > p then true
-        else if p % d == 0 then false
-        else loop (d + 1) f
-    loop 2 p
-
-def powMod (b e m : Nat) : Nat :=
-  let rec go (base exp acc fuel : Nat) : Nat :=
-    match fuel with
-    | 0 => acc
-    | f + 1 => if exp == 0 then acc else go ((base * base) % m) (exp / 2) (if exp % 2 == 1 then (acc * base) % m else acc) f
-  if m <= 1 then 0 else go (b % m) e 1 (e + 1)
+open BSDCert (powMod modPos)
+open BSDCertCoreV2 (isPrimeNat)
 
 def allDistinctPrimesOk (N p : Nat) : List Nat → Bool
   | [] => true
   | q :: qs => isPrimeNat q && N % q != 0 && q != p && !qs.contains q && allDistinctPrimesOk N p qs
-
-def modPos (z : Int) (p : Nat) : Nat :=
-  ((z % (p : Int) + (p : Int)) % (p : Int)).toNat
 
 /-- Kernel-checkable 5-Gate non-CM `p`-adic BSD certificate record. -/
 structure FiveGateCert where

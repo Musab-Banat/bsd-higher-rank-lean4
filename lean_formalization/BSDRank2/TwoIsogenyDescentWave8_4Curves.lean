@@ -4,7 +4,6 @@
   Non-CM Rank-2 Elliptic Curves over Q (2725d1, 2736h1, 2742c1, 2793a1; 32 spaces).
   100% Pure-Python discovered & verified (zero PARI/GP).
   Each curve achieves the sharp bound |S^(phi)| * |S^(phi_hat)| <= 16 = 2^(2+2).
-  STATUS: UNCOMPILED_LOCALLY (pending GitHub Actions CI on Lean 4.36.0).
 -/
 
 namespace TwoIsogenyDescentWave8

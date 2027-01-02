@@ -1,3 +1,5 @@
+import BSDRank2.TwoIsogenyDescent16Curves
+
 /-!
 # Exact 2-Isogeny Descent Local Obstructions Across 8 Minimal Non-CM Rank-2 Curves
 Pure Lean 4.36.0 (zero Mathlib imports, zero `sorryAx`, zero `native_decide`).
@@ -9,34 +11,11 @@ via finite-modulus local obstructions over Z/16Z, Z/9Z, and Z/5Z.
 
 namespace TwoIsogenyDescent8
 
-def modN (x : Int) (m : Nat) : Nat :=
-  let mi : Int := Int.ofNat m
-  ((x % mi + mi) % mi).toNat
+open TwoIsogenyDescent16 (ObsSpec)
 
 /-- Returns true iff w^2 = d*z^4 + a*z^2*t^2 + c*t^4 has NO p-primitive solution mod m. -/
 def obstructedMod (d a c : Int) (m p : Nat) : Bool :=
-  let dm := modN d m
-  let am := modN a m
-  let cm := modN c m
-  let rng := List.range m
-  rng.all fun z =>
-    rng.all fun t =>
-      if z % p == 0 && t % p == 0 then true
-      else
-        let z2 := (z * z) % m
-        let t2 := (t * t) % m
-        let rhs := (dm * z2 * z2 + am * z2 * t2 + cm * t2 * t2) % m
-        rng.all fun w => (w * w) % m != rhs
-
-structure ObsSpec where
-  curve : String
-  side  : String
-  d     : Int
-  a     : Int
-  c     : Int
-  m     : Nat
-  p     : Nat
-  deriving Repr, DecidableEq
+  TwoIsogenyDescent16.obstructedLocal d a c m p
 
 def allObstructions : List ObsSpec := [
   { curve := "1088j1", side := "E'", d := -1, a := -20, c := -68, m := 16, p := 2 },

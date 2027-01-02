@@ -2,7 +2,7 @@ name: Verify BSD Higher-Rank Non-CM Lab (v8.0.0)
 
 on:
   push:
-    branches: [ main, 'ag1/**', 'simplify/**' ]
+    branches: [ main, 'ag1/**', 'simplify/**', 'fix/**' ]
   pull_request:
     branches: [ main ]
   workflow_dispatch:

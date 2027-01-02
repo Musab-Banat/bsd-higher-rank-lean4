@@ -1,4 +1,5 @@
 import BSDCert.StrongBSDStatements
+import BSDRank2.HeightPositivity
 
 /-!
 # Wave 38: Universal Sturm-Sequence Real-Component Bridge & 9/9 Oval Isolation (Pure Lean 4.36.0)
@@ -57,13 +58,6 @@ def depressedA (w : WeierstrassModel) : Int := -3 * c4Of w
 def depressedB (w : WeierstrassModel) : Int := -2 * c6Of w
 def depressedDisc (w : WeierstrassModel) : Int :=
   -4 * (depressedA w) * (depressedA w) * (depressedA w) - 27 * (depressedB w) * (depressedB w)
-
-private theorem int_sq_nonneg' (a : Int) : 0 ≤ a * a := by
-  if h : 0 ≤ a then exact Int.mul_nonneg h h
-  else
-    have hn : 0 ≤ -a := by omega
-    have heq : a * a = (-a) * (-a) := (Int.neg_mul_neg a a).symm
-    rw [heq]; exact Int.mul_nonneg hn hn
 
 private theorem int_cube_nonneg_of_nonneg {a : Int} (h : 0 ≤ a) : 0 ≤ a * a * a :=
   Int.mul_nonneg (Int.mul_nonneg h h) h
@@ -144,7 +138,7 @@ theorem pos_disc_implies_depressedA_neg (w : WeierstrassModel) (hd : 0 < tateDis
     depressedA w < 0 ∧ 0 < c4Of w := by
   have hdd : 0 < depressedDisc w := (depressedDisc_pos_iff w).mpr hd
   unfold depressedDisc at hdd
-  have hb2 : 0 ≤ depressedB w * depressedB w := int_sq_nonneg' (depressedB w)
+  have hb2 : 0 ≤ depressedB w * depressedB w := BSDRank2.int_sq_nonneg (depressedB w)
   have hA3 : depressedA w * depressedA w * depressedA w < 0 := by
     have h27 : 0 ≤ 27 * (depressedB w * depressedB w) := Int.mul_nonneg (by decide) hb2
     grind

@@ -1,3 +1,6 @@
+import BSDCert.Core
+import BSDCert.CoreV2
+
 /-!
 # Strong p-adic BSD 5-Gate Certificate Ledger (Wave 3 — 71 Live Certificates)
 Pure Lean 4.36.0 (zero Mathlib imports, zero `sorryAx`, zero `native_decide`).
@@ -15,47 +18,8 @@ distinguished for anomalous 5077a1@5 where v_p((1-alpha^-1)^2)=2) and Schneider 
 
 namespace BSDCertV2
 
-/-- Convert a positive Nat to LSB-first bit list (structural recursion, zero WellFounded.fix). -/
-def toBitsAux : Nat -> Nat -> List Bool
-  | 0, _ => []
-  | _ + 1, 0 => []
-  | fuel + 1, n => (n % 2 == 1) :: toBitsAux fuel (n / 2)
-
-def toBits (n : Nat) : List Bool := toBitsAux n n
-
-/-- Modular exponentiation via structural recursion over LSB-first bits. -/
-def powModBits (base : Nat) : List Bool -> Nat -> Nat -> Nat
-  | [], _, acc => acc
-  | b :: bs, m, acc =>
-    let acc' := if b then (acc * base) % m else acc
-    powModBits ((base * base) % m) bs m acc'
-
-def powMod (base exp m : Nat) : Nat :=
-  if m <= 1 then 0 else powModBits (base % m) (toBits exp) m 1
-
-def modPos (a : Int) (p : Nat) : Nat :=
-  let m : Int := Int.ofNat p
-  ((a % m + m) % m).toNat
-
-/-- Legendre symbol (a/p) for odd prime p, returning 0, 1, or -1. -/
-def isPrimeNat (p : Nat) : Bool :=
-  if p < 2 then false
-  else
-    let rec loop (d fuel : Nat) : Bool :=
-      match fuel with
-      | 0 => true
-      | f + 1 =>
-        if d * d > p then true
-        else if p % d == 0 then false
-        else loop (d + 1) f
-    loop 2 p
-
-def legendre (a : Int) (p : Nat) : Int :=
-  let r := modPos a p
-  if r == 0 then 0
-  else
-    let e := powMod r ((p - 1) / 2) p
-    if e == 1 then 1 else if e == p - 1 then -1 else 0
+open BSDCert (powMod modPos legendre)
+open BSDCertCoreV2 (isPrimeNat)
 
 structure FiveGateCert where
   label    : String

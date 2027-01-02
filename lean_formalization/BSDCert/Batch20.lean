@@ -9,7 +9,6 @@ Pure Lean 4.36.0 kernel verification via `by decide` (zero `native_decide`, zero
 Oracle provenance: `vLp` and `vReg` computed via PARI/GP `ellpadicL` / `ellpadicregulator`;
 all finite arithmetic gates (`ap`, `al1..al3`, Legendre, `u3`, `vtam`) independently
 cross-checked in pure Python (zero PARI/GP). Conditional on BCS/Schneider for `Sha[p^inf]=0`.
-STATUS: UNCOMPILED_LOCALLY (pending GitHub Actions CI on Lean 4.36.0).
 -/
 
 namespace BSDCert

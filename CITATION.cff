@@ -12,7 +12,7 @@ abstract: >-
   pure-Core theorems in CoreV2, VerticalSoundness, StrongBSDStatements incl. 9/9
   Archimedean cInf-to-tateDisc bridge, and HeightPositivity; Class B: 366 unique
   5-gate p-adic Sha[p^inf] = 0 certificates (p >= 5 ordinary; conditional on non-CM Iwasawa/p-adic BSD frameworks, a priori Sha finiteness & Reg_p != 0, and
-  PARI/GP; Class C: 166/166 local 2-isogeny obstructions and 100 unique minimal
+  PARI/GP); Class C: 166/166 local 2-isogeny obstructions and 100 unique minimal
   Weierstrass Frobenius-trace provenance tuples; Class D: 9 Archimedean
   numerical brackets; Class E: isolated open Strong BSD conjecture in
   OpenConjecture.lean, excluded from Audit.lean). Strong BSD over Q for general

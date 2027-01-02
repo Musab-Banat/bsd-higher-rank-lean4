@@ -956,10 +956,10 @@ theorem cInfFromDisc_weierstrassScale_invariant (w : WeierstrassModel) (u : Int)
           Int.mul_pos hu12 (by omega)
         rw [Int.mul_neg] at hneg
         omega
-    rw [if_pos hd]
+    simp [hd]
   · rename_i hnpos
     have hnd : ¬ (0 < tateDisc w) := fun hd => hnpos (Int.mul_pos hu12 hd)
-    rw [if_neg hnd]
+    simp [hnd]
 
 /-- **Full Weierstrass Isomorphism Invariance of `cInfFromDisc` (`c∞`):**
     Combines `weierstrassShift` and `weierstrassScale` to prove `c∞` is invariant under
